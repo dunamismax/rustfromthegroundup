@@ -61,3 +61,15 @@ version = "0.1.0"
 [[package]]
 name = "x05-3-first-square-over"
 version = "0.1.0"
+
+[[package]]
+name = "x06-1-parse-or-default"
+version = "0.1.0"
+
+[[package]]
+name = "x06-2-sum-valid-lines"
+version = "0.1.0"
+
+[[package]]
+name = "x06-3-e0284-fix-parse"
+version = "0.1.0"

@@ -18,6 +18,8 @@ the lesson where it first appears.
   holding either `true` or `false`.
 - **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
   path in an `if` / `else if` / `else` expression.
+- **Buffer** ([Lesson 6](chapters/06-reading-input.md)): A mutable container
+  (such as `String::new()`) that holds data read from input.
 
 ## C
 
@@ -48,6 +50,9 @@ the lesson where it first appears.
 
 ## E
 
+- **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
+  signal (`Ok(0)` bytes read from `read_line`) indicating that no more input
+  will arrive.
 - **Expression** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   piece of code that evaluates to a value (such as `2 + 3`, a function call, or
   a `{ ... }` block ending without a semicolon).
@@ -105,6 +110,12 @@ the lesson where it first appears.
   and test.
 - **Parameter** ([Lesson 4](chapters/04-functions-and-expressions.md)): A named
   input variable declared with an explicit type in a function's signature.
+- **Parsing** ([Lesson 6](chapters/06-reading-input.md)): Converting text (such
+  as `"42"`) into a typed value (such as the `i32` integer `42`) using
+  `.parse::<T>()`.
+- **Pattern matching** ([Lesson 6](chapters/06-reading-input.md)): Inspecting a
+  value with `match` and running the arm whose pattern matches its shape (such
+  as `Ok(value)` or `Err(_)`).
 
 ## R
 
@@ -126,6 +137,9 @@ the lesson where it first appears.
 - **Shadowing** ([Lesson 2](chapters/02-variables-and-mutability.md)):
   Declaring a new variable with `let` using the same name as an earlier one,
   hiding the previous binding inside the current scope (even with a new type).
+- **Standard input** ([Lesson 6](chapters/06-reading-input.md)): The default
+  input stream (`std::io::stdin()`) where a program reads lines typed at the
+  terminal or piped from another command.
 - **Statement** ([Lesson 1](chapters/01-hello-world.md)): An instruction that
   performs an action and usually ends with a semicolon (`;`).
 - **String literal** ([Lesson 1](chapters/01-hello-world.md)): Fixed text
@@ -137,6 +151,9 @@ the lesson where it first appears.
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
   behaves as expected.
+- **Turbofish** ([Lesson 6](chapters/06-reading-input.md)): The `::<Type>`
+  syntax (such as `.parse::<i32>()`) used to tell the compiler which concrete
+  type a generic function should produce.
 - **Type** ([Lesson 3](chapters/03-numbers-and-types.md)): The kind of data a
   value represents (such as `i32`, `f64`, `bool`, or `char`), determining what
   operations are valid on it.

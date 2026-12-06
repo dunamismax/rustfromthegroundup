@@ -1,0 +1,77 @@
+lesson = "06-reading-input"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0284"
+options = [
+  "Yes, it prints true",
+  "No -- fails with E0284 because `.parse()` needs a target type",
+  "Yes, `.parse()` defaults to `i32`",
+  "No -- fails with E0308 because `\"42\"` is not an integer",
+]
+correct_option = 1
+explanation = """
+Unlike integer literals, `.parse()` has no default type -- it can parse into `i32`,
+`u8`, `f64`, `bool`, and many other types. Without a turbofish like `.parse::<i32>()`
+or a type annotation on the binding, rustc rejects the call with `E0284`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "err\n"
+options = [
+  "ok: 42",
+  "err",
+  "42",
+  "Nothing; it panics on the newline",
+]
+correct_option = 1
+explanation = """
+`read_line` keeps the trailing newline (`"42\n"`). Calling `.parse::<i32>()`
+without `.trim()` fails with `Err(_)` because `'\n'` is not a digit, so the
+`Err(_)` arm runs and prints `err`. Always call `.trim()` before `.parse()`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "ok: 42\n"
+options = [
+  "ok: 42",
+  "err",
+  "ok: 42\\r",
+  "Nothing; \\r\\n only works on Windows",
+]
+correct_option = 0
+explanation = """
+`.trim()` removes all leading and trailing whitespace, including spaces, `\\r`, and
+`\\n` on every operating system. That is why `.trim()` is safer than
+`.trim_end_matches('\\n')`, which would leave a stray `\\r` on Windows input.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "eof\n"
+options = [
+  "read 1",
+  "eof",
+  "io error",
+  "Nothing; `read_line` panics on empty input",
+]
+correct_option = 1
+explanation = """
+When input has no bytes left (EOF), `read_line` returns `Ok(0)` -- it is NOT an
+`Err`. Checking `Ok(0)` lets a program stop cleanly instead of looping forever.
+"""

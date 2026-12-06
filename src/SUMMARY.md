@@ -10,6 +10,7 @@
 - [Lesson 3: Numbers and Types](chapters/03-numbers-and-types.md)
 - [Lesson 4: Functions and Expressions](chapters/04-functions-and-expressions.md)
 - [Lesson 5: Control Flow](chapters/05-control-flow.md)
+- [Lesson 6: Reading Input](chapters/06-reading-input.md)
 
 # Part 2: Ownership
 

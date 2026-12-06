@@ -1,0 +1,11 @@
+[package]
+name = "x06-3-e0284-fix-parse"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

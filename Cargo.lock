@@ -23,5 +23,9 @@ name = "l05-control-flow"
 version = "0.1.0"
 
 [[package]]
+name = "l06-reading-input"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"
