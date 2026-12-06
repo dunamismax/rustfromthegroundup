@@ -49,3 +49,15 @@ version = "0.1.0"
 [[package]]
 name = "x04-3-e0308-trailing-semicolon"
 version = "0.1.0"
+
+[[package]]
+name = "x05-1-ticket-price"
+version = "0.1.0"
+
+[[package]]
+name = "x05-2-sum-of-multiples"
+version = "0.1.0"
+
+[[package]]
+name = "x05-3-first-square-over"
+version = "0.1.0"

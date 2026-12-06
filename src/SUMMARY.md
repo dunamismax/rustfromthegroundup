@@ -9,6 +9,7 @@
 - [Lesson 2: Variables and Mutability](chapters/02-variables-and-mutability.md)
 - [Lesson 3: Numbers and Types](chapters/03-numbers-and-types.md)
 - [Lesson 4: Functions and Expressions](chapters/04-functions-and-expressions.md)
+- [Lesson 5: Control Flow](chapters/05-control-flow.md)
 
 # Part 2: Ownership
 

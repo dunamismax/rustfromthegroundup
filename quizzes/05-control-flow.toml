@@ -1,0 +1,77 @@
+lesson = "05-control-flow"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "1\n"
+options = [
+  "1",
+  "-1",
+  "0",
+  "Nothing; `if` cannot appear on the right-hand side of `let`",
+]
+correct_option = 0
+explanation = """
+Because `if` is an expression in Rust, its chosen branch evaluates to `1` and binds
+directly to `sign`. Both branches return `i32`, so the types match cleanly.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "6\n"
+options = [
+  "10",
+  "6",
+  "4",
+  "3",
+]
+correct_option = 1
+explanation = """
+The range `1..4` is exclusive of the upper bound, so `i` takes the values `1`, `2`,
+and `3` (`1 + 2 + 3 = 6`). Choosing `10` assumes `4` was included, which requires
+the inclusive range `1..=4`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "30\n"
+options = [
+  "20",
+  "30",
+  "40",
+  "Nothing; `break` cannot return a value",
+]
+correct_option = 1
+explanation = """
+`count` increments `0 -> 1 -> 2 -> 3`. On the third iteration, `count == 3` is true
+and `break count * 10;` exits the loop while producing `30` as the value of the
+`loop` expression.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "4\n"
+options = [
+  "4",
+  "6",
+  "9",
+  "3",
+]
+correct_option = 0
+explanation = """
+For `row = 1`, `col` runs through `1, 2, 3` (3 steps). For `row = 2`, `col = 1`
+increments `steps` to `4`, then `row == 2 && col == 1` triggers `break 'outer;`,
+exiting both loops immediately. Without the `'outer` label, `break` would only exit
+the inner loop and `row = 3` would still run (giving `7`).
+"""

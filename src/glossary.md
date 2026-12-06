@@ -16,6 +16,8 @@ the lesson where it first appears.
   its final expression when there is no trailing semicolon.
 - **Boolean** ([Lesson 3](chapters/03-numbers-and-types.md)): The `bool` type,
   holding either `true` or `false`.
+- **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
+  path in an `if` / `else if` / `else` expression.
 
 ## C
 
@@ -34,6 +36,9 @@ the lesson where it first appears.
 - **Compiler** ([Lesson 1](chapters/01-hello-world.md)): The program (`rustc`
   in Rust) that reads your human-readable source code, checks it for errors,
   and translates it into machine code your computer can execute.
+- **Condition** ([Lesson 5](chapters/05-control-flow.md)): A `bool` expression
+  tested by `if` or `while` to choose a branch or decide whether to keep
+  repeating.
 - **Constant** ([Lesson 2](chapters/02-variables-and-mutability.md)): A named
   compile-time value declared with `const` and an explicit type, never mutable,
   named in `SCREAMING_SNAKE_CASE`.
@@ -63,6 +68,14 @@ the lesson where it first appears.
 - **Integer** ([Lesson 3](chapters/03-numbers-and-types.md)): A whole number
   with no decimal point (`i8`..`i128`, `isize` signed; `u8`..`u128`, `usize`
   unsigned).
+
+## L
+
+- **Loop** ([Lesson 5](chapters/05-control-flow.md)): A control-flow construct
+  (`loop`, `while`, or `for`) that repeats a block of code.
+- **Loop label** ([Lesson 5](chapters/05-control-flow.md)): A name prefixed
+  with a single quote (such as `'outer:`) attached to a loop so `break 'outer`
+  or `continue 'outer` can target that loop from inside nested loops.
 
 ## M
 
@@ -95,6 +108,9 @@ the lesson where it first appears.
 
 ## R
 
+- **Range** ([Lesson 5](chapters/05-control-flow.md)): A sequence of
+  consecutive numbers written `start..end` (excluding `end`) or `start..=end`
+  (including `end`).
 - **Return type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type written after `->` in a function signature declaring what kind of value
   the function hands back.
