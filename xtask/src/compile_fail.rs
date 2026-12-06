@@ -205,11 +205,58 @@ pub fn capture_rustc_message(file: &Path) -> Result<String, String> {
         ));
     }
 
-    let mut text = normalize_newlines(&String::from_utf8_lossy(&output.stderr));
+    let raw = normalize_newlines(&String::from_utf8_lossy(&output.stderr));
+    let sysroot = rustc_sysroot()?;
+    let mut text = normalize_captured_diagnostic(&raw, &sysroot);
     if !text.ends_with('\n') {
         text.push('\n');
     }
     Ok(text)
+}
+
+fn rustc_sysroot() -> Result<String, String> {
+    let out = run_capture("rustc", &["--print", "sysroot"], Path::new("."))?;
+    if !out.status.success() {
+        return Err(format!(
+            "`rustc --print sysroot` failed: {}",
+            String::from_utf8_lossy(&out.stderr)
+        ));
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
+}
+
+/// Strips machine-specific `rust-src` sysroot prefixes and normalizes Windows
+/// backslashes on diagnostic location lines (`--> ...`) so captured messages
+/// are identical on Linux, macOS, and Windows and never leak local usernames.
+fn normalize_captured_diagnostic(raw: &str, sysroot: &str) -> String {
+    let sysroot_slash = sysroot.replace('\\', "/");
+    let sysroot_trimmed = sysroot_slash.trim_end_matches('/');
+    let rust_src_prefix = format!("{sysroot_trimmed}/lib/rustlib/src/rust/");
+
+    let mut out = String::with_capacity(raw.len());
+    for line in raw.lines() {
+        if let Some((before, loc)) = line.split_once("--> ") {
+            let loc_slash = loc.replace('\\', "/");
+            let cleaned = if let Some(rest) = loc_slash.strip_prefix(&rust_src_prefix) {
+                rest.to_string()
+            } else if let Some(idx) = loc_slash.find("/lib/rustlib/src/rust/") {
+                loc_slash[idx + "/lib/rustlib/src/rust/".len()..].to_string()
+            } else if let Some(rest) = loc_slash.strip_prefix("/rustc/")
+                && let Some((_, after_hash)) = rest.split_once('/')
+            {
+                after_hash.to_string()
+            } else {
+                loc_slash
+            };
+            out.push_str(before);
+            out.push_str("--> ");
+            out.push_str(&cleaned);
+        } else {
+            out.push_str(line);
+        }
+        out.push('\n');
+    }
+    out
 }
 
 pub fn captured_txt_path(rs_path: &Path) -> PathBuf {
@@ -339,6 +386,30 @@ mod tests {
             err.contains("E0423") && err.contains("E0384"),
             "unexpected error: {err}"
         );
+    }
+
+    #[test]
+    fn normalizes_unix_and_windows_sysroot_paths_identically() {
+        let mac = "    --> /Users/alice/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/str/mod.rs:2782:21\n";
+        let win = "    --> C:\\Users\\runneradmin\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\src\\rust\\library\\core\\src\\str\\mod.rs:2782:21\n";
+        let no_src = "    --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/mod.rs:2782:21\n";
+
+        let expected = "    --> library/core/src/str/mod.rs:2782:21\n";
+        assert_eq!(
+            normalize_captured_diagnostic(
+                mac,
+                "/Users/alice/.rustup/toolchains/1.99.1-aarch64-apple-darwin"
+            ),
+            expected
+        );
+        assert_eq!(
+            normalize_captured_diagnostic(
+                win,
+                "C:\\Users\\runneradmin\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc"
+            ),
+            expected
+        );
+        assert_eq!(normalize_captured_diagnostic(no_src, "/unused"), expected);
     }
 
     #[test]

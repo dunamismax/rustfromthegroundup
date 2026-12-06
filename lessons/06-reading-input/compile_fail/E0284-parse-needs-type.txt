@@ -7,7 +7,7 @@ error[E0284]: type annotations needed for `Result<_, _>`
      = note: cannot satisfy `<_ as FromStr>::Err == _`
      = note: the type must also implement `FromStr`
 note: required by a bound in `core::str::<impl str>::parse`
-    --> /Users/sawyer/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/str/mod.rs:2782:21
+    --> library/core/src/str/mod.rs:2782:21
      |
 2782 |     pub fn parse<F: FromStr>(&self) -> Result<F, F::Err> {
      |                     ^^^^^^^ required by this bound in `core::str::<impl str>::parse`

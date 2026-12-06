@@ -519,6 +519,11 @@ will hit:
   Copying a solution over a starter within the same second can share the same
   mtime fingerprint in Cargo and silently re-run the starter's compiled binary;
   each scratch build keeps its own isolated temporary target directory.
+- **Standard-library paths in captured `rustc` diagnostics differ by OS and
+  whether `rust-src` is installed.** Keep `"rust-src"` in `rust-toolchain.toml`
+  (and in the `watch` CI job) so every machine renders the same standard-library
+  note snippets, and let `cargo xtask capture-errors` strip the sysroot prefix
+  and normalize `\` to `/` so captured `.txt` files never leak local paths.
 
 ## 18. Toolchain
 
