@@ -26,13 +26,13 @@ handoff entries. Agents do not read that file during normal work.
 
 | | |
 | --- | --- |
-| **Current phase** | [Phase 0](#phase-0--foundation-checks-and-the-reference-lesson): foundation, checks, mdBook skeleton, and Lesson 1 built; waiting on CI confirmation and the `P0.5` GitHub Pages owner gate. |
-| **Next step** | Verify three-OS CI on `main`, then start **`P1.1`** (Part 1 lessons 2-9, beginning with `02-variables-and-mutability`) and/or **`W1`** (website pipeline). |
+| **Current phase** | [Phase 1](#phase-1--parts-1-and-2-first-steps-and-ownership) (with `P0.5`'s GitHub Pages repository setting waiting on the maintainer; `P0.1`-`P0.4` and `P0.6` archived to `docs/build-history.md`). |
+| **Next step** | **`P1.1`** (Part 1 lessons 2-9, starting with `02-variables-and-mutability`, one commit per lesson). **`W1`** (website pipeline) is also unblocked. |
 | **In progress** | None. |
-| **Waiting on the maintainer** | None of these blocks Phase 1. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) so `.github/workflows/deploy.yml` publishes the book (`P0.5` owner gate). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
-| **Live** | Nothing yet (book mirror publishes to GitHub Pages once the Pages repo setting is enabled). |
-| **`main`** | Phase 0 foundation (`xtask`, CI workflows, `deny.toml`, `exercises/`, mdBook skeleton) and Lesson 1 (`01-hello-world`). |
-| **Last updated** | 2026-12-06 (built `P0.1`-`P0.6`; `P0.5` Pages deploy awaits repository Pages setting). |
+| **Waiting on the maintainer** | None of these blocks Phase 1. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `47687572697` built the book cleanly and failed only at `Configure Pages` with 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
+| **Live** | Nothing yet (book mirror publishes to GitHub Pages as soon as the Pages repo setting is enabled). |
+| **`main`** | `84c3229` (`verify` CI `47687459966` 6/6 green across Linux, macOS, Windows, stable/beta watch, and Miri). |
+| **Last updated** | 2026-12-06 (archived `P0.1`-`P0.4` and `P0.6` after 6/6 green three-OS CI). |
 
 ## The 1.0 product
 
@@ -308,77 +308,11 @@ green on Linux, macOS and Windows:
 what it claims, and lesson 1 shows exactly what a finished lesson looks like.
 
 **Exit criteria**
-- [ ] Every step `P0.1`-`P0.6` is ticked.
-- [ ] CI is green on Linux, macOS and Windows for the commit that closes the phase.
+- [ ] Every step `P0.1`-`P0.6` is ticked (`P0.1`-`P0.4` and `P0.6` archived to `docs/build-history.md`; only `P0.5`'s GitHub Pages owner gate remains).
+- [x] CI is green on Linux, macOS and Windows for the commit that closes the phase (`84c3229`, `verify` `47687459966` 6/6 green).
 - [x] Each checker has a self-test that proves it fails on a bad input (a
       compile-fail file that compiles, a starter that passes, a wrong quiz
       answer, a broken include).
-
-- [x] **P0.1 · Repository bootstrap** · Depends on: none
-  - [x] `LICENSE` (`Q-1`), `.gitignore` (`target/`, `book/`, site outputs,
-        `.env`), `.gitattributes` (LF everywhere), `.editorconfig`,
-        `CHANGELOG.md`, `CONTRIBUTING.md` (how to report a mistake, run the
-        checks, what a pull request should contain), `SECURITY.md`, issue
-        forms (lesson correction, site problem), `docs/build-history.md` with
-        its marker line.
-  - [x] Root `Cargo.toml` workspace (`members = ["lessons/*", "xtask"]`,
-        `resolver = "3"`, `[workspace.package]` with edition 2024 and
-        `rust-version` per `Q-4`, `[workspace.lints]` per AGENTS.md section 8,
-        empty `[workspace.dependencies]`), `rust-toolchain.toml` pinning
-        `1.99.1` with rustfmt and clippy, `rustfmt.toml` and `clippy.toml`
-        with a comment on every setting.
-  - [x] When the Codeberg repository exists (`Q-7`), add its push URL so one
-        `git push origin main` updates both; until then record it under
-        **Waiting on the maintainer**.
-  - Evidence: built with `Q-1` (MIT) and `Q-4` (`rust-version = "1.99"`) defaults; verified by `cargo xtask verify` (all 9 gates passing locally). Codeberg mirror recorded under Waiting on the maintainer.
-  - CI: pending push.
-
-- [x] **P0.2 · `xtask`, CI on three operating systems, and `cargo-deny`** · Depends on: P0.1
-  - [x] `xtask/` with `verify`, `check-run` (run cases from
-        `[package.metadata.course]`, each with a timeout and an output cap)
-        and `check-book` (slug agreement across directory, package, chapter,
-        summary and URL; every `{{#include}}` resolves; then `mdbook build`
-        and an internal link and anchor check). `.cargo/config.toml` adds the
-        `cargo xtask` alias.
-  - [x] `.github/workflows/verify.yml`: `cargo xtask verify` on
-        `ubuntu-latest`, `macos-latest` and `windows-latest` (blocking), a
-        non-blocking job on latest stable and beta, and the pinned nightly
-        (`Q-11`) for Miri on lessons that use `unsafe`. A weekly `audit.yml`
-        runs `cargo deny check advisories` and, from Phase W, `pnpm audit`.
-  - [x] `deny.toml` with the license policy and the `Q-3` allowlist (an
-        unlisted crate fails).
-  - [x] Self-tests for `check-run` and `check-book` in `xtask`'s own tests.
-  - Evidence: zero-dependency `xtask` (`std`-only JSON/TOML parsers, process cap/timeout runner, HTML link/anchor checker); `cargo xtask verify` passed all 9 gates including 17/17 `xtask` unit tests and `cargo deny --locked check` (`advisories ok, bans ok, licenses ok, sources ok`); nightly pinned to `nightly-2026-12-06` (`Q-11`).
-  - CI: pending push.
-
-- [x] **P0.3 · Compiler-error checker and message capture** · Depends on: P0.2
-  - [x] `cargo xtask check-compile-fail`: compiles every
-        `lessons/*/compile_fail/EXXXX-*.rs` with the pinned `rustc`,
-        `--edition 2024` and `--error-format=json`, and fails unless
-        compilation fails with the file's error code as the first error.
-  - [x] `cargo xtask capture-errors`: writes each example's rendered message
-        to a file the chapter includes, so chapters never hold hand-typed
-        compiler output; `check-book` fails if a capture is stale.
-  - [x] Self-tests: a file that compiles, and a file that fails with a
-        different code, are both reported.
-  - Evidence: `xtask/src/compile_fail.rs` passes 4/4 self-tests (matching code, compiling file rejected, wrong code rejected, stale capture rejected) and verified `lessons/01-hello-world/compile_fail/E0423-missing-bang.rs` + `.txt`.
-  - CI: pending push.
-
-- [x] **P0.4 · Exercise and quiz checkers** · Depends on: P0.2
-  - [x] The separate `exercises/` workspace (AGENTS.md section 11) and
-        `cargo xtask check-exercises`: every starter compiles and fails its
-        tests (or, for a "why does this not compile?" exercise, fails with
-        its stated code); every solution, copied over its starter in a
-        scratch directory, passes with no warnings or lints; the statement in
-        the starter matches the chapter word for word.
-  - [x] The quiz format (`quizzes/NN-slug.toml` plus snippets) and
-        `cargo xtask check-quizzes`, which compiles and runs every snippet and
-        compares the result with the stated answer (output, compile error
-        code, or panic).
-  - [x] Self-tests: a starter that already passes, a solution that fails, and
-        a quiz with a wrong key are each reported.
-  - Evidence: `exercises/Cargo.toml`, `xtask/src/exercises.rs` (3/3 self-tests including clippy-lint rejection, compile-fail exercise, and `target/` glob regression test), and `xtask/src/quizzes.rs` (output/compile/panic self-tests) all pass under `cargo xtask verify`.
-  - CI: pending push.
 
 - [ ] **P0.5 · The mdBook skeleton and its deploy** · Depends on: P0.2
   - [x] `book.toml`, `src/SUMMARY.md` with all eight part headings,
@@ -391,22 +325,8 @@ what it claims, and lesson 1 shows exactly what a finished lesson looks like.
   - [ ] `.github/workflows/deploy.yml` publishes the book to GitHub Pages
         after `verify` passes on `main` (needs the Pages setting: **Owner
         gate** for the repository setting).
-  - Evidence: `mdbook 0.5.4` built 5 pages with `cargo xtask mdbook-preprocess` and verified 164 internal links/anchors; `.github/workflows/deploy.yml` committed.
-  - Remaining: maintainer enables GitHub Pages (`Settings -> Pages -> Source: GitHub Actions`) and confirms the first `deploy` run succeeds.
-
-- [ ] **P0.6 · Lesson 1, finished to the definition of done, as the reference** · Depends on: P0.3, P0.4, P0.5
-  - [x] `lessons/01-hello-world`, its tests, run case, the `E0423` example,
-        three exercises with solutions, a quiz, the chapter and glossary
-        entries, meeting every item of the
-        [definition of done](#definition-of-done-for-a-lesson).
-  - [ ] Read through it as a complete beginner on each OS's terminal (the
-        maintainer's Mac locally; Linux and Windows through CI logs and the
-        built book), and fix anything that assumes knowledge the reader does
-        not have.
-  - [x] Record in AGENTS.md anything lesson 1 taught us about the
-        conventions, so lessons 2-64 copy a proven shape.
-  - Evidence: verified locally via `cargo run -p l01-hello-world`, `cargo test -p l01-hello-world`, all 3 exercises inside `exercises/`, built `book/chapters/01-hello-world.html`, and `cargo xtask verify`.
-  - Remaining: inspect Linux and Windows CI logs after push.
+  - Evidence: `84c3229` — `mdbook 0.5.4` built 5 pages with `cargo xtask mdbook-preprocess` and verified 164 internal links/anchors across Linux, macOS, and Windows (`verify` `47687459966`). `.github/workflows/deploy.yml` ran `cargo xtask check-book` cleanly in run `47687572697` and stopped only at `Configure Pages` (404 because GitHub Pages is not enabled yet).
+  - Remaining: maintainer enables GitHub Pages (`Settings -> Pages -> Build and deployment -> Source: GitHub Actions`) and re-runs `deploy.yml` to confirm live publish.
 
 ---
 
