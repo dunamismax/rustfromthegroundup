@@ -13,3 +13,15 @@ version = "0.1.0"
 [[package]]
 name = "x01-3-e0423-fix-macro"
 version = "0.1.0"
+
+[[package]]
+name = "x02-1-mutable-counter"
+version = "0.1.0"
+
+[[package]]
+name = "x02-2-shadow-and-const"
+version = "0.1.0"
+
+[[package]]
+name = "x02-3-e0384-fix-mutability"
+version = "0.1.0"

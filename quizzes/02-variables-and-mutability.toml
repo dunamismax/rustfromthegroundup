@@ -1,0 +1,78 @@
+lesson = "02-variables-and-mutability"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0384"
+options = [
+  "Yes, it prints 20",
+  "No -- fails with E0384 because `x` is immutable",
+  "Yes, it prints 10",
+  "No -- fails with E0423 because `x` is not a function",
+]
+correct_option = 1
+explanation = """
+Variables created with `let` are immutable by default. Assigning `x = 20;` without
+declaring `let mut x = 10;` fails with error `E0384` ("cannot assign twice to
+immutable variable").
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "50\n5\n"
+options = [
+  "50\n50",
+  "50\n5",
+  "40\n5",
+  "5\n5",
+]
+correct_option = 1
+explanation = """
+`let x = x + 1;` shadows `x` with `5`. Inside `{ ... }`, `let x = x * 10;` creates
+a brand-new inner variable equal to `50` without modifying the outer `x`. When the
+inner scope ends, the outer `x` (`5`) is visible again. Choosing `50` twice confuses
+shadowing with mutating a `mut` variable.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "42\n"
+options = [
+  "42",
+  "rust",
+  "Nothing; you cannot shadow text with a number",
+  "rust42",
+]
+correct_option = 0
+explanation = """
+Shadowing with `let` creates a completely new variable, so it is allowed to have a
+different type from the previous binding (`&str` followed by `i32`). By contrast, a
+`mut` variable can change its value, never its type.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "12\n"
+options = [
+  "10",
+  "12",
+  "2",
+  "Nothing; `+=` only works with shadowing",
+]
+correct_option = 1
+explanation = """
+Because `n` is declared with `let mut`, `n += 2;` updates `n` in place from `10`
+to `12`. Without `mut`, this line would fail to compile with `E0384`.
+"""

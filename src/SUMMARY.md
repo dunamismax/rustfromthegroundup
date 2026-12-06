@@ -6,6 +6,7 @@
 # Part 1: First Steps
 
 - [Lesson 1: Hello, World!](chapters/01-hello-world.md)
+- [Lesson 2: Variables and Mutability](chapters/02-variables-and-mutability.md)
 
 # Part 2: Ownership
 

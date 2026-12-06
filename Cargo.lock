@@ -7,5 +7,9 @@ name = "l01-hello-world"
 version = "0.1.0"
 
 [[package]]
+name = "l02-variables-and-mutability"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

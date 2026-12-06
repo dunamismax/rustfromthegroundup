@@ -1,0 +1,19 @@
+[package]
+name = "l02-variables-and-mutability"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = false
+
+[[package.metadata.course.run]]
+name = "default"
+exit_code = 0
+stdout_equals = "Starting lives: 3\nScore after two rounds: 35\nInner scope steps: 16\nOuter scope steps: 8\nBefore shadowing, amount is text: five\nAfter shadowing, amount is a number: 5\nTotal with bonus: 85\n"
