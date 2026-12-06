@@ -1,0 +1,19 @@
+[package]
+name = "l04-functions-and-expressions"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = false
+
+[[package.metadata.course.run]]
+name = "default"
+exit_code = 0
+stdout_equals = "6 x 4 room -> area: 24, perimeter: 20\nOrder total (with 150c shipping): 950c\nDouble then add one to 7: 15\n"

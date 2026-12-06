@@ -1,0 +1,19 @@
+error[E0061]: this function takes 2 arguments but 1 argument was supplied
+  --> E0061-wrong-arg-count.rs:13:20
+   |
+13 |     println!("{}", add(5));
+   |                    ^^^--- argument #2 of type `i32` is missing
+   |
+note: function defined here
+  --> E0061-wrong-arg-count.rs:8:4
+   |
+ 8 | fn add(a: i32, b: i32) -> i32 {
+   |    ^^^         ------
+help: provide the argument
+   |
+13 |     println!("{}", add(5, /* i32 */));
+   |                         +++++++++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0061`.

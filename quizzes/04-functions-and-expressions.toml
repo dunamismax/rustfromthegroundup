@@ -1,0 +1,77 @@
+lesson = "04-functions-and-expressions"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints 16",
+  "No -- fails with E0308 because the trailing `;` makes `square` return `()` instead of `i32`",
+  "Yes, it prints ()",
+  "No -- fails with E0061 because `square` took the wrong number of arguments",
+]
+correct_option = 1
+explanation = """
+Putting a semicolon after `n * n;` turns the expression into a statement whose
+value is the unit type `()`. Because `square` promises to return `i32`, the
+compiler rejects the mismatch with `E0308` and suggests removing the semicolon.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "7\n"
+options = [
+  "3",
+  "7",
+  "4",
+  "Nothing; a `{ ... }` block cannot be assigned to a variable",
+]
+correct_option = 1
+explanation = """
+In Rust, a `{ ... }` block is an expression. Inside the block, `x` is `3`, and the
+final expression `x + 4` has no semicolon, so the entire block evaluates to `7`
+and binds to `y`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0061"
+options = [
+  "Yes, it prints 5",
+  "Yes, `b` defaults to 0 and it prints 5",
+  "No -- fails with E0061 because `sum` expects 2 arguments but received 1",
+  "No -- fails with E0308 because `5` has the wrong type",
+]
+correct_option = 2
+explanation = """
+Rust does not have default function arguments. Calling a two-parameter function
+`sum(a: i32, b: i32)` with only one argument fails at compile time with `E0061`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "9\n"
+options = [
+  "5",
+  "8",
+  "9",
+  "10",
+]
+correct_option = 2
+explanation = """
+The inner call `double(4)` runs first and evaluates to `8`. Then `add(8, 1)` runs
+and returns `9`. Choosing `10` reverses the order (adding `1` before doubling).
+"""

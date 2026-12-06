@@ -37,3 +37,15 @@ version = "0.1.0"
 [[package]]
 name = "x03-3-e0308-fix-type"
 version = "0.1.0"
+
+[[package]]
+name = "x04-1-rectangle-math"
+version = "0.1.0"
+
+[[package]]
+name = "x04-2-block-expression"
+version = "0.1.0"
+
+[[package]]
+name = "x04-3-e0308-trailing-semicolon"
+version = "0.1.0"

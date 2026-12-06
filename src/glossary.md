@@ -3,8 +3,17 @@
 Every new term introduced in UPPERCASE in a lesson is defined here, alongside
 the lesson where it first appears.
 
+## A
+
+- **Argument** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
+  concrete value passed into a function call for one of its parameters (such as
+  `6` and `4` in `area(6, 4)`).
+
 ## B
 
+- **Block** ([Lesson 4](chapters/04-functions-and-expressions.md)): A sequence
+  of code inside curly braces (`{ ... }`) that forms a scope and evaluates to
+  its final expression when there is no trailing semicolon.
 - **Boolean** ([Lesson 3](chapters/03-numbers-and-types.md)): The `bool` type,
   holding either `true` or `false`.
 
@@ -31,6 +40,12 @@ the lesson where it first appears.
 - **Crate** ([Lesson 1](chapters/01-hello-world.md)): A single unit of Rust
   code that the compiler compiles at once — either a binary crate (an
   executable program) or a library crate (reusable code used by other crates).
+
+## E
+
+- **Expression** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
+  piece of code that evaluates to a value (such as `2 + 3`, a function call, or
+  a `{ ... }` block ending without a semicolon).
 
 ## F
 
@@ -75,9 +90,14 @@ the lesson where it first appears.
 - **Package** ([Lesson 1](chapters/01-hello-world.md)): A directory containing
   a `Cargo.toml` manifest and one or more crates that Cargo knows how to build
   and test.
+- **Parameter** ([Lesson 4](chapters/04-functions-and-expressions.md)): A named
+  input variable declared with an explicit type in a function's signature.
 
 ## R
 
+- **Return type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
+  type written after `->` in a function signature declaring what kind of value
+  the function hands back.
 - **rustup** ([Lesson 1](chapters/01-hello-world.md)): The official Rust
   toolchain installer and version manager. It installs `rustc`, `cargo`,
   `rustfmt`, and `clippy`, and switches versions automatically when a project
@@ -108,6 +128,12 @@ the lesson where it first appears.
   `: Type` explicitly on a variable or constant, such as `let count: u8 = 200;`.
 - **Type inference** ([Lesson 3](chapters/03-numbers-and-types.md)): The
   compiler's ability to deduce a value's type automatically from context.
+
+## U
+
+- **Unit type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
+  type `()`, representing no meaningful value; returned by statements and
+  functions that omit `->`.
 
 ## V
 
