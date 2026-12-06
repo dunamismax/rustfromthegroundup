@@ -15,10 +15,11 @@ The sister course to [C From The Ground Up](https://cfromthegroundup.com).
 
 </div>
 
-> **Status: in active development (Phase 0 tooling and Lesson 1 ready).** The
+> **Status: in active development (Phase 0 tooling and Lessons 1-6 ready).** The
 > foundation, verification tooling (`cargo xtask verify`), mdBook skeleton, and
-> reference lesson (`l01-hello-world`) are in place. Lessons 2-64 and the
-> website are being built in the order [BUILD.md](BUILD.md) sets out.
+> Lessons 1-6 of Part 1 are built and verified across Linux, macOS, and Windows.
+> Lessons 7-64 and the website are being built in the order
+> [BUILD.md](BUILD.md) sets out.
 
 ## Why another Rust course
 

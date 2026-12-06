@@ -26,13 +26,13 @@ handoff entries. Agents do not read that file during normal work.
 
 | | |
 | --- | --- |
-| **Current phase** | [Phase 1](#phase-1--parts-1-and-2-first-steps-and-ownership) (with `P0.5`'s GitHub Pages repository setting waiting on the maintainer; `P0.1`-`P0.4` and `P0.6` archived to `docs/build-history.md`). |
-| **Next step** | **`P1.1`** (Part 1 lessons 2-9, starting with `02-variables-and-mutability`, one commit per lesson). **`W1`** (website pipeline) is also unblocked. |
+| **Current phase** | [Phase 1](#phase-1--parts-1-and-2-first-steps-and-ownership): Part 1 lessons 1-6 complete and green on Linux, macOS, and Windows (`P0.1`-`P0.4` and `P0.6` archived to `docs/build-history.md`; `P0.5` waits only on the GitHub Pages repo setting). |
+| **Next step** | Continue **`P1.1`** with `07-strings`, `08-tuples-and-arrays`, and `09-times-table-quiz` (one commit per lesson), then `P1.2` (Part 2: Ownership). **`W1`** (website pipeline) is also unblocked. |
 | **In progress** | None. |
 | **Waiting on the maintainer** | None of these blocks Phase 1. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `47687572697` built the book cleanly and failed only at `Configure Pages` with 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
 | **Live** | Nothing yet (book mirror publishes to GitHub Pages as soon as the Pages repo setting is enabled). |
-| **`main`** | `84c3229` (`verify` CI `47687459966` 6/6 green across Linux, macOS, Windows, stable/beta watch, and Miri). |
-| **Last updated** | 2026-12-06 (archived `P0.1`-`P0.4` and `P0.6` after 6/6 green three-OS CI). |
+| **`main`** | `dfe3d0b` (`verify` CI `47689664140` green: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed; 6 lessons, 6 compile-fail examples, 18 exercises, 24 quiz questions, 10 run cases, 408 internal book links). |
+| **Last updated** | 2026-12-06 (completed Lessons 2-6 of `P1.1` and normalized `rust-src` diagnostic capture across all 3 OSes). |
 
 ## The 1.0 product
 
@@ -343,12 +343,15 @@ and borrowing well enough to read any compiler error about them.
 - [ ] **P1.1 · Part 1 lessons 2-9** · Depends on: P0.6
   - [ ] Lessons 2-9 as in [the curriculum](#part-1--first-steps-lessons-1-9),
         one commit per lesson, each meeting the definition of done.
-  - [ ] Lesson 6 establishes the input-handling pattern (`read_line`,
+  - [x] Lesson 6 establishes the input-handling pattern (`read_line`,
         `trim`, `parse`, `match`, EOF) that later lessons reuse without
         re-explaining; its run cases cover good input, garbage, an empty
         line and EOF.
   - [ ] Lesson 9's random number generator is explained, deterministic in
         tests (a seed parameter), and its quiz is fully covered by run cases.
+  - Evidence: Lessons 2-6 committed individually (`9391543` Lesson 2 `02-variables-and-mutability`, `e2efa6a` Lesson 3 `03-numbers-and-types`, `7ade597` Lesson 4 `04-functions-and-expressions`, `4de72a4` Lesson 5 `05-control-flow`, `ebb0a55` Lesson 6 `06-reading-input`, plus `dfe3d0b` `rust-src` diagnostic path normalization); `cargo xtask verify` passed all 9 gates (23 lesson tests, 18 `xtask` self-tests, 6 compile-fail examples, 18 exercises, 24 quiz questions, 10 run cases including Lesson 6's valid/garbage/empty+CRLF/EOF/garbage-then-EOF cases, 10 book pages / 408 internal links, `cargo deny`).
+  - CI: green (`verify` `47689664140` on `dfe3d0b`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+  - Remaining: Lesson 7 (`07-strings`, `E0277`), Lesson 8 (`08-tuples-and-arrays`), and Lesson 9 (`09-times-table-quiz`).
 
 - [ ] **P1.2 · Part 2 lessons 10-18** · Depends on: P1.1
   - [ ] Lessons 10-18 as in [the curriculum](#part-2--ownership-lessons-10-18).
@@ -578,6 +581,8 @@ One line each: what, where, why. Not planned until moved into a phase.
 
 Newest first. Keep three entries here and move older ones to
 `docs/build-history.md`.
+
+**2026-12-06 · Verified Phase 0 on three OSes and built Part 1 Lessons 2-6 (`P1.1`).** Archived `P0.1`-`P0.4` and `P0.6` to `docs/build-history.md` after `verify` run `47687459966` went 6/6 green (`84c3229`; `P0.5` Pages deploy built the book cleanly in run `47687572697` and awaits only the owner enabling GitHub Pages). Added Lessons 2-6 one commit per lesson (`9391543`, `e2efa6a`, `7ade597`, `4de72a4`, `ebb0a55`): variables/mutability (`E0384`), numbers/types (`E0308` + debug overflow panic quiz), functions/expressions (`E0308`, `E0061`), control flow, and Lesson 6's reusable `BufRead` input-handling pattern (`E0284`, 5 run cases covering valid, garbage, empty+CRLF, EOF, and garbage-then-EOF). Caught a cross-OS `capture-errors` mismatch on `E0284` (`rust-src` local sysroot paths in standard-library notes); fixed in `dfe3d0b` by adding `rust-src` to `rust-toolchain.toml` and normalizing Unix/Windows sysroot prefixes in `xtask/src/compile_fail.rs` with a unit test and `AGENTS.md` pitfall note. `verify` run `47689664140` is green across Linux, macOS, Windows, and Miri. **Next:** continue `P1.1` with Lesson 7 (`07-strings`, `E0277`), Lesson 8 (`08-tuples-and-arrays`), and Lesson 9 (`09-times-table-quiz`).
 
 **2026-12-06 · Built Phase 0 foundation (`P0.1`-`P0.6`) and Lesson 1 reference package.** Bootstrapped workspace (`Cargo.toml`, `rust-toolchain.toml` `1.99.1`, `rustfmt.toml`, `clippy.toml`, `deny.toml` with `Q-3` allowlist, MIT `LICENSE`, contributor/security docs, issue forms, `docs/build-history.md`). Built zero-dependency `xtask` (`std`-only JSON & TOML parsers, capped process runner, `check-compile-fail`, `capture-errors`, `check-exercises`, `check-quizzes`, `check-run`, `check-book` with HTML link/anchor checker, `mdbook-preprocess` for mdBook 0.5, and `check-miri` pinned to `nightly-2026-12-06`), three-OS CI (`verify.yml`, `audit.yml`, `deploy.yml`), mdBook skeleton (`book.toml`, `src/SUMMARY.md`, `index.md`, `setup.md`, `glossary.md`), and Lesson 1 (`lessons/01-hello-world`, `E0423` compile-fail + capture, 3 exercises + worked solutions in `exercises/` and `solutions/`, 4-question compiler-checked quiz, chapter). Tooling choices: kept `xtask` pure `std` so `Cargo.lock` stays dependency-free across Parts 1-4 and `deny.toml` enforces the exact `Q-3` allowlist; matched `exercises/Cargo.toml` with `members = ["[0-9][0-9]-*/*"]` + `exclude = ["target"]` after manual testing caught `*/*` matching `exercises/target/debug`; gave each exercise scratch check its own temp target dir to prevent Cargo mtime collisions. **Next:** verify 3-OS CI green on `main`, tick `P0.6` after checking Linux/Windows logs, and start `P1.1` (Lesson 2).
 
