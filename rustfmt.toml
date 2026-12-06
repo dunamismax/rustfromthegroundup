@@ -1,0 +1,11 @@
+# Match the workspace edition so rustfmt parses Rust 2024 syntax accurately.
+edition = "2024"
+
+# Enforce LF line endings on every platform, matching .gitattributes.
+newline_style = "Unix"
+
+# Keep lines readable inside book code blocks and narrow terminal windows.
+max_width = 100
+
+# Prefer `Point { x, y }` over `Point { x: x, y: y }` once structs appear.
+use_field_init_shorthand = true

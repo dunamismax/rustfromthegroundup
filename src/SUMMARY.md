@@ -1,0 +1,26 @@
+# Summary
+
+[Introduction](index.md)
+[Setting Up](setup.md)
+
+# Part 1: First Steps
+
+- [Lesson 1: Hello, World!](chapters/01-hello-world.md)
+
+# Part 2: Ownership
+
+# Part 3: Modeling Data
+
+# Part 4: Abstraction
+
+# Part 5: Building Programs
+
+# Part 6: Fearless Concurrency
+
+# Part 7: Under the Hood
+
+# Part 8: The Toolsmith Path
+
+---
+
+[Glossary](glossary.md)

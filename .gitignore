@@ -1,0 +1,25 @@
+# Cargo build output (root workspace and separate exercises workspace)
+/target/
+/exercises/target/
+
+# mdBook build output
+/book/
+
+# Course website (site/): dependencies, build output, secrets, test reports
+/site/node_modules/
+/site/.svelte-kit/
+/site/build/
+/site/test-results/
+/site/playwright-report/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Fuzzing artifacts produced locally
+/fuzz/artifacts/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db

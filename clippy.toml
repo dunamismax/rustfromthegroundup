@@ -1,0 +1,23 @@
+# Keep Clippy's suggestions compatible with the course's declared rust-version (BUILD.md, Q-4).
+msrv = "1.99.0"
+
+# Encourage small, focused teaching functions that beginners can read top to bottom.
+cognitive-complexity-threshold = 20
+
+# Discourage unwieldy parameter lists in lesson helpers.
+too-many-arguments-threshold = 6
+
+# Technical terms and proper nouns allowed without backticks in doc comments.
+doc-valid-idents = [
+    "GitHub",
+    "Codeberg",
+    "mdBook",
+    "macOS",
+    "JavaScript",
+    "TypeScript",
+    "SvelteKit",
+    "PostgreSQL",
+    "SQLite",
+    "WebAssembly",
+    "NaN",
+]

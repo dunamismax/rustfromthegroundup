@@ -15,10 +15,10 @@ The sister course to [C From The Ground Up](https://cfromthegroundup.com).
 
 </div>
 
-> **Status: in development, nothing to take yet.** This repository holds the
-> plan ([BUILD.md](BUILD.md)) and the working manual ([AGENTS.md](AGENTS.md)).
-> The lessons, the website and the book are being built in the order BUILD.md
-> sets out. Everything below describes the course as it will ship.
+> **Status: in active development (Phase 0 tooling and Lesson 1 ready).** The
+> foundation, verification tooling (`cargo xtask verify`), mdBook skeleton, and
+> reference lesson (`l01-hello-world`) are in place. Lessons 2-64 and the
+> website are being built in the order [BUILD.md](BUILD.md) sets out.
 
 ## Why another Rust course
 
@@ -102,7 +102,7 @@ Please [open an issue](https://github.com/dunamismax/rustfromthegroundup/issues/
 
 ## License
 
-MIT. The `LICENSE` file arrives with the first code (BUILD.md, `P0.1`).
+[MIT](LICENSE).
 
 Rust and the Rust logo are trademarks of the Rust Foundation. This course is
 an independent project and is not affiliated with or endorsed by the Rust

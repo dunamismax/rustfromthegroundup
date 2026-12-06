@@ -1,0 +1,45 @@
+name: Lesson correction
+description: A wrong or confusing comment, code that does not do what it says, a compile problem, or a quiz/exercise bug.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A wrong comment is a bug, so small reports are welcome.
+        For a security problem with the website or build tooling, see SECURITY.md instead.
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson
+      description: The lesson number and title, or a link to the page.
+      placeholder: "Lesson 11: Ownership and Moves"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - A comment or explanation is wrong
+        - A comment or explanation is confusing
+        - The program does not do what the comments say
+        - It does not compile, or compiles with warnings
+        - A compiler-error example does not match what rustc prints
+        - An exercise or solution has a bug or uses untaught concepts
+        - A quiz question or explanation is wrong or confusing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you expected, and what happened
+      description: Quote the line, comment or error message if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: For compile or run problems
+      description: Your operating system, the output of `rustc --version` and `cargo --version`, and the exact command and its output.
+      render: text

@@ -1,0 +1,14 @@
+# Normalize all text files to LF across Linux, macOS and Windows checkouts.
+* text=auto eol=lf
+
+# Binary assets must not undergo line-ending conversion.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary

@@ -1,0 +1,20 @@
+[book]
+title = "Rust From The Ground Up"
+authors = ["Stephen Sawyer"]
+description = "A free, progressive Rust course built from small, runnable programs, checked by the compiler and CI."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[preprocessor.course]
+command = "cargo xtask mdbook-preprocess"
+after = ["links"]
+
+[output.html]
+default-theme = "ayu"
+git-repository-url = "https://github.com/dunamismax/rustfromthegroundup"
+edit-url-template = "https://github.com/dunamismax/rustfromthegroundup/edit/main/{path}"
+site-url = "/rustfromthegroundup/"

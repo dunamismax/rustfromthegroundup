@@ -1,0 +1,48 @@
+# cargo-deny configuration for Rust From The Ground Up (BUILD.md, P0.2 and Q-3).
+# Enforces license policy, RustSec advisories, allowed crate sources, and the
+# course's crate allowlist. Any unlisted external crate fails `cargo deny check`.
+
+[graph]
+all-features = false
+
+[advisories]
+ignore = []
+
+[licenses]
+# Parts 1-4 use only the standard library, so non-MIT licenses are not
+# encountered until Part 5 adds crates from the allowlist.
+unused-allowed-license = "allow"
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace packages (lessons/* and xtask) are always permitted.
+allow-workspace = true
+# Strict crate allowlist (BUILD.md, Q-3). Adding a crate not listed here fails
+# `cargo deny check` and requires maintainer approval (AGENTS.md, section 14).
+allow = [
+    { crate = "anyhow", reason = "Part 5 error handling (Lesson 40, Q-3)" },
+    { crate = "thiserror", reason = "Part 5 custom error types (Lesson 40, Q-3)" },
+    { crate = "clap", reason = "Part 5 CLI argument parsing (Lesson 41, Q-3)" },
+    { crate = "serde", reason = "Part 5 serialization (Lesson 43, Q-3)" },
+    { crate = "serde_json", reason = "Part 5 JSON serialization (Lesson 43, Q-3)" },
+    { crate = "tokio", reason = "Part 6 async runtime and networking (Lessons 51-53, Q-3)" },
+    { crate = "cc", reason = "Part 7 C build script interop (Lesson 55, Q-3)" },
+    { crate = "proptest", reason = "Part 8 property-based testing (Lesson 63, Q-3)" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

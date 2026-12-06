@@ -262,7 +262,7 @@ cases for valid input, garbage and EOF**, and must never hang or panic on them.
 
 ## 8. Lesson conventions
 
-`lessons/01-hello-world` (`P0.4`) is the reference every lesson follows. Copy
+`lessons/01-hello-world` (`P0.6`) is the reference every lesson follows. Copy
 its shape.
 
 - **Header.** The file opens with an inner doc comment:
@@ -295,9 +295,10 @@ its shape.
 - **Lints.** The root `Cargo.toml` sets `[workspace.lints]`: `unsafe_code =
   "forbid"` for every lesson (only the lessons that teach `unsafe`, 54-56 and
   62, override it in their own `Cargo.toml`, with a comment), Rust warnings denied in CI, and Clippy's
-  default set plus the `pedantic` lints listed in `clippy.toml` as useful for
-  teaching. Never silence a lint with `#[allow]` in a lesson unless the lesson
-  is about that lint; then say why in a comment next to it.
+  default set plus the curated `pedantic` lints enabled in `[workspace.lints.clippy]`
+  (with thresholds and `doc-valid-idents` in `clippy.toml`). Never silence a lint
+  with `#[allow]` in a lesson unless the lesson is about that lint; then say why in a
+  comment next to it.
 - **Errors.** Before lesson 23 (`Result` and `?`), lessons handle a bad parse
   with `match` and a clear message, or with `expect` and a comment saying why
   it cannot fail. After lesson 23, no lesson panics on bad input or a missing
@@ -327,15 +328,19 @@ Each `src/chapters/NN-slug.md` contains, in order:
    comments. When the prose discusses a line of code, show it.
 4. `## When the compiler says no`: each compiler-error example, its error
    code, the exact message the pinned toolchain prints (captured by
-   `cargo xtask capture-errors`, not typed by hand), and the fix. Lessons with
-   no compiler-error example leave this section out.
+   `cargo xtask capture-errors` to `compile_fail/EXXXX-*.txt` and embedded with
+   `{{#include}}`, never typed by hand), and the fix. Lessons with no
+   compiler-error example leave this section out.
 5. `## Full Source`, then the `{{#include}}` of every lesson file.
 6. `## Run It`: the `cargo run -p ...` command, what to type, and what you
    should see. One command works on every platform.
-7. `## Check Yourself`: the quiz ([section 12](#12-quizzes)), rendered from the
-   quiz file by the site and by an mdBook preprocessor in the xtask.
-8. `## Try It Yourself`: the exercises, each with the `cargo test` command that
-   checks it and a link to its solution.
+7. `## Check Yourself`: `<!-- course:quiz NN-slug -->`, rendered from
+   `quizzes/NN-slug.toml` by the site and by `cargo xtask mdbook-preprocess`.
+8. `## Try It Yourself`: for each exercise, a `### Exercise M: Title` heading
+   and the exact statement text matching `exercises/NN-slug/M-short-name/src/lib.rs`,
+   followed by `<!-- course:exercise NN-slug/M-short-name -->` so the mdBook
+   preprocessor appends the `cargo test`/`cargo check` command and collapsible
+   worked solution from `solutions/NN-slug/M-short-name.rs`.
 
 ## 10. Compiler-error examples
 
@@ -364,10 +369,11 @@ Every lesson ends with three exercises (`D-8`), and each one checks itself.
 
 - `exercises/NN-slug/M-short-name/` is a library package (named
   `xNN-M-short-name`) in the separate `exercises/` workspace. `src/lib.rs` is
-  the **starter**: the exercise statement as a doc comment, word for word as
-  in the chapter, and function signatures whose bodies are `todo!()`.
-  `tests/check.rs` holds the tests that define "done", written so their
-  failure messages help ("expected 3 words, got 4: did you count the
+  the **starter**: it opens with `//! # Exercise M: Title` followed by the
+  exercise statement as `//!` doc comments, word for word as under
+  `### Exercise M: Title` in the chapter, and function signatures whose bodies
+  are `todo!()`. `tests/check.rs` holds the tests that define "done", written
+  so their failure messages help ("expected 3 words, got 4: did you count the
   spaces?").
 - `solutions/NN-slug/M-short-name.rs` is the worked solution: a complete
   replacement for the starter's `src/lib.rs`, with comments that explain why,
@@ -375,13 +381,17 @@ Every lesson ends with three exercises (`D-8`), and each one checks itself.
   lesson.
 - `cargo xtask check-exercises` proves both directions for every exercise: the
   starter compiles and its tests **fail**, and the solution, copied over the
-  starter in a scratch directory, **passes** them with no warnings or Clippy
-  lints. It also checks that the statement in `lib.rs` matches the chapter.
-- An exercise that asks "why does this not compile?" ships a starter that does
-  not compile and a test-free package; its solution is the fixed code, and
-  the checker expects the starter to fail with the error code in its name.
+  starter in an isolated scratch directory, **passes** them with no warnings or
+  Clippy lints. It also checks that the heading and statement in `lib.rs` match
+  the chapter word for word.
+- An exercise that asks "why does this not compile?" uses lowercase `eXXXX` in
+  its directory and package name (e.g. `3-e0423-fix-macro` ->
+  `x01-3-e0423-fix-macro`), ships a starter that does not compile and a
+  test-free package, and has the fixed code as its solution; learners verify it
+  with `cargo check -p xNN-M-eXXXX-short-name`.
 - Learners run `cargo test -p xNN-M-short-name` inside `exercises/`. The site
-  shows each exercise, its command and (closed) its solution.
+  and the mdBook preprocessor show each exercise, its command and (closed) its
+  solution.
 
 ## 12. Quizzes
 
@@ -500,16 +510,24 @@ will hit:
   before choosing one, and record it in BUILD.md.
 - **The exercises workspace is separate.** `cargo test --workspace` at the root
   does not see it; the xtask runs it from `exercises/`. Do not add exercises to
-  the root workspace to "fix" that: their starters fail on purpose.
+  the root workspace to "fix" that: their starters fail on purpose. Keep
+  `exercises/Cargo.toml` matching only numbered lesson folders
+  (`members = ["[0-9][0-9]-*/*"]`, `exclude = ["target"]`), never `members = ["*/*"]`:
+  running `cargo test` inside `exercises/` creates `exercises/target/debug`, which
+  `*/*` would mistake for a workspace member on the next Cargo command.
+- **Do not share a `--target-dir` between starter and solution scratch builds.**
+  Copying a solution over a starter within the same second can share the same
+  mtime fingerprint in Cargo and silently re-run the starter's compiled binary;
+  each scratch build keeps its own isolated temporary target directory.
 
 ## 18. Toolchain
 
 | Tool | Version | Where pinned |
 | --- | --- | --- |
 | Rust (rustc, cargo, rustfmt, clippy) | `1.99.1` (stable), Rust 2024 edition | `rust-toolchain.toml`, `Cargo.lock` (`--locked`) |
-| Nightly (Miri and cargo-fuzz only) | a dated nightly, chosen in `P0.2` | `.github/workflows/verify.yml` and `xtask` |
-| mdBook | latest release at `P0.5`, then pinned | CI workflows and AGENTS.md |
-| cargo-deny | pinned at `P0.2` | CI workflows |
+| Nightly (Miri and cargo-fuzz only) | `nightly-2026-12-06` (`Q-11`) | `.github/workflows/verify.yml` and `xtask` |
+| mdBook | `0.5.4` | `.github/workflows/verify.yml`, `deploy.yml` and AGENTS.md |
+| cargo-deny | `0.20.2` | `.github/workflows/verify.yml`, `audit.yml` and AGENTS.md |
 | Node, pnpm (site only) | `26.13.1`, `12.18.0` | `site/.node-version`, `site/package.json` (Phase W) |
 | PostgreSQL (site, only if accounts are built) | 18 | host cluster on `ubuntu-vm` |
 

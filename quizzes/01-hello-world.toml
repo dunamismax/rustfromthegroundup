@@ -1,0 +1,80 @@
+lesson = "01-hello-world"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "First line\nSecond line\n"
+options = [
+  "First line\nSecond line",
+  "First lineSecond line",
+  "\"First line\"\n\"Second line\"",
+  "First line",
+]
+correct_option = 0
+explanation = """
+Each `println!` call writes the text inside the double quotes (without the quotes
+themselves) and automatically adds a newline at the end. Choosing "First lineSecond
+line" is a common mix-up with `print!` (which does not add a newline); `println!`
+always moves the cursor to the next line.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0423"
+options = [
+  "Yes, it prints Hello, Rust!",
+  "No -- fails with E0423 because `println` is missing its `!`",
+  "Yes, but it prints nothing",
+  "No -- fails with E0308 because of a mismatched type",
+]
+correct_option = 1
+explanation = """
+`println!` is a macro, not an ordinary function, so you must write the trailing `!`.
+Without `!`, the Rust compiler looks for a function named `println`, finds none, and
+stops with error `E0423` (even kindly telling you that a macro named `println` exists
+and suggesting you add `!`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Visible\n"
+options = [
+  "Hidden\nVisible",
+  "Visible",
+  "// println!(\"Hidden\");\nVisible",
+  "Nothing; comments cannot contain Rust code",
+]
+correct_option = 1
+explanation = """
+Everything from `//` to the end of the line is a comment, so the compiler ignores
+`println!("Hidden");` completely. Only the second line is compiled and executed.
+Comments may hold any text, including commented-out code.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "One\nTwo\n"
+options = [
+  "One\\nTwo",
+  "One\nTwo",
+  "One Two",
+  "Nothing; \\n is not allowed inside println!",
+]
+correct_option = 1
+explanation = """
+Inside double quotes, `\\n` is an escape sequence representing a newline character.
+Instead of printing a backslash and the letter `n`, the terminal breaks onto a new
+line between `One` and `Two`.
+"""

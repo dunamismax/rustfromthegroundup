@@ -1,0 +1,35 @@
+[workspace]
+# Separate Cargo workspace for self-checking exercises (AGENTS.md, section 11).
+# Kept separate from the root workspace so failing starters never break root builds.
+# Match only numbered lesson directories so Cargo never mistakes `target/debug` for a member.
+members = ["[0-9][0-9]-*/*"]
+exclude = ["target"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/dunamismax/rustfromthegroundup"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+checked_conversions = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+doc_markdown = "warn"
+explicit_deref_methods = "warn"
+flat_map_option = "warn"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+match_bool = "warn"
+match_same_arms = "warn"
+needless_continue = "warn"
+redundant_else = "warn"
+semicolon_if_nothing_returned = "warn"
+trivially_copy_pass_by_ref = "warn"
+uninlined_format_args = "warn"

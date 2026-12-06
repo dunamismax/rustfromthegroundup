@@ -1,0 +1,228 @@
+//! Course build and verification CLI (`cargo xtask <command>`).
+//!
+//! Run `cargo xtask verify` to execute the full local and CI gate.
+
+mod book;
+mod compile_fail;
+mod exercises;
+mod json;
+mod process;
+mod quizzes;
+mod run;
+mod toml_mini;
+
+use std::env;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+use crate::process::run_status;
+
+fn main() -> ExitCode {
+    if let Err(err) = try_main() {
+        eprintln!("xtask error: {err}");
+        return ExitCode::FAILURE;
+    }
+    ExitCode::SUCCESS
+}
+
+fn try_main() -> Result<(), String> {
+    let args: Vec<String> = env::args().skip(1).collect();
+    let root = workspace_root()?;
+
+    let Some(cmd) = args.first().map(String::as_str) else {
+        print_usage();
+        return Err("missing subcommand".to_string());
+    };
+
+    match cmd {
+        "verify" => run_verify(&root),
+        "check-compile-fail" => compile_fail::check_all(&root),
+        "capture-errors" => compile_fail::capture_all(&root),
+        "check-exercises" => exercises::check_all(&root),
+        "check-quizzes" => quizzes::check_all(&root),
+        "check-run" => run::check_all(&root),
+        "check-book" => book::check_all(&root),
+        "mdbook-preprocess" => book::run_preprocessor(&args[1..], &root),
+        "check-miri" => run_miri(&root, &args[1..]),
+        "site-verify" => run_site_verify(&root),
+        "-h" | "--help" | "help" => {
+            print_usage();
+            Ok(())
+        }
+        other => {
+            print_usage();
+            Err(format!("unknown subcommand '{other}'"))
+        }
+    }
+}
+
+fn workspace_root() -> Result<PathBuf, String> {
+    let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    manifest_dir
+        .parent()
+        .map(Path::to_path_buf)
+        .ok_or_else(|| "xtask manifest has no parent workspace directory".to_string())
+}
+
+fn print_usage() {
+    eprintln!(
+        "Usage: cargo xtask <command>
+
+Commands:
+  verify              Run every course check in order (same gate as CI)
+  check-compile-fail  Verify every compile_fail/EXXXX-*.rs fails with EXXXX
+  capture-errors      Recapture plain-text rustc output for compile_fail examples
+  check-exercises     Verify starters fail tests, solutions pass Clippy + tests, statements match
+  check-quizzes       Compile and run every quiz snippet and verify its answer key
+  check-run           Build and run every lesson binary against [package.metadata.course] cases
+  check-book          Check slugs, includes, captures, mdbook build, and internal HTML links
+  mdbook-preprocess   mdBook 0.5 preprocessor (invoked automatically by mdbook build)
+  check-miri          Run Miri on every lesson that overrides unsafe_code (needs nightly)
+  site-verify         Run site/ install, check, lint, test, and build (Phase W)"
+    );
+}
+
+fn run_verify(root: &Path) -> Result<(), String> {
+    println!("==> [1/9] cargo fmt --all --check");
+    run_status("cargo", &["fmt", "--all", "--check"], root)?;
+    check_exercises_and_solutions_format(root)?;
+
+    println!("==> [2/9] cargo clippy --workspace --all-targets --locked -- -D warnings");
+    run_status(
+        "cargo",
+        &[
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--",
+            "-D",
+            "warnings",
+        ],
+        root,
+    )?;
+
+    println!("==> [3/9] cargo test --workspace --locked");
+    run_status("cargo", &["test", "--workspace", "--locked"], root)?;
+
+    println!("==> [4/9] check-compile-fail");
+    compile_fail::check_all(root)?;
+
+    println!("==> [5/9] check-exercises");
+    exercises::check_all(root)?;
+
+    println!("==> [6/9] check-quizzes");
+    quizzes::check_all(root)?;
+
+    println!("==> [7/9] check-run");
+    run::check_all(root)?;
+
+    println!("==> [8/9] check-book");
+    book::check_all(root)?;
+
+    println!("==> [9/9] cargo deny --locked check");
+    run_status("cargo", &["deny", "--locked", "check"], root)?;
+
+    if root.join("site/package.json").is_file() {
+        println!("==> [10/10] site-verify");
+        run_site_verify(root)?;
+    }
+
+    println!("verify: ALL CHECKS PASSED");
+    Ok(())
+}
+
+fn check_exercises_and_solutions_format(root: &Path) -> Result<(), String> {
+    let ex_manifest = root.join("exercises/Cargo.toml");
+    if ex_manifest.is_file() {
+        run_status(
+            "cargo",
+            &[
+                "fmt",
+                "--manifest-path",
+                "exercises/Cargo.toml",
+                "--all",
+                "--check",
+            ],
+            root,
+        )?;
+    }
+
+    let mut solution_files = Vec::new();
+    let sol_dir = root.join("solutions");
+    if sol_dir.is_dir() {
+        collect_rs_files(&sol_dir, &mut solution_files)?;
+    }
+    if !solution_files.is_empty() {
+        let mut args = vec![
+            "--edition".to_string(),
+            "2024".to_string(),
+            "--check".to_string(),
+        ];
+        for f in &solution_files {
+            args.push(f.to_string_lossy().into_owned());
+        }
+        let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
+        run_status("rustfmt", &arg_refs, root)?;
+    }
+    Ok(())
+}
+
+fn collect_rs_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
+    let mut entries: Vec<PathBuf> = fs::read_dir(dir)
+        .map_err(|e| format!("failed to read {}: {e}", dir.display()))?
+        .filter_map(Result::ok)
+        .map(|e| e.path())
+        .collect();
+    entries.sort();
+    for path in entries {
+        if path.is_dir() {
+            collect_rs_files(&path, out)?;
+        } else if path.extension().and_then(|e| e.to_str()) == Some("rs") {
+            out.push(path);
+        }
+    }
+    Ok(())
+}
+
+/// Runs `cargo +<toolchain> miri test -p <pkg>` for every lesson that uses `unsafe`
+/// (detected by `unsafe_code = "allow"` or `"warn"` in its `Cargo.toml`).
+fn run_miri(root: &Path, args: &[String]) -> Result<(), String> {
+    let toolchain = args
+        .first()
+        .map(String::as_str)
+        .unwrap_or("nightly-2026-12-06");
+    let (_, lessons) = run::load_workspace_lessons(root)?;
+    let mut checked = 0usize;
+
+    for lesson in &lessons {
+        let manifest = fs::read_to_string(&lesson.manifest_path)
+            .map_err(|e| format!("failed to read '{}': {e}", lesson.manifest_path.display()))?;
+        if manifest.contains("unsafe_code") {
+            let plus = format!("+{toolchain}");
+            run_status(
+                "cargo",
+                &[&plus, "miri", "test", "--locked", "-p", &lesson.name],
+                root,
+            )?;
+            checked += 1;
+        }
+    }
+
+    println!("check-miri: OK ({checked} unsafe lesson(s) checked with {toolchain})");
+    Ok(())
+}
+
+fn run_site_verify(root: &Path) -> Result<(), String> {
+    let site_dir = root.join("site");
+    if !site_dir.join("package.json").is_file() {
+        return Err("site/ does not exist yet (Phase W)".to_string());
+    }
+    run_status("pnpm", &["install", "--frozen-lockfile"], &site_dir)?;
+    run_status("pnpm", &["run", "check"], &site_dir)?;
+    run_status("pnpm", &["run", "lint"], &site_dir)?;
+    run_status("pnpm", &["test"], &site_dir)?;
+    run_status("pnpm", &["run", "build"], &site_dir)?;
+    Ok(())
+}

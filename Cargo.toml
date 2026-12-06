@@ -1,0 +1,59 @@
+[workspace]
+members = ["lessons/*", "xtask"]
+# Exercises live in their own Cargo workspace so failing starters never break
+# the root workspace build (AGENTS.md, section 5).
+exclude = ["exercises"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/dunamismax/rustfromthegroundup"
+publish = false
+
+[workspace.dependencies]
+# Parts 1-4 use only the standard library (BUILD.md, D-10).
+# From Part 5 on, crates on the Q-3 allowlist are pinned with exact versions here.
+
+[workspace.lints.rust]
+# Every lesson forbids unsafe code by default. Only the unsafe and FFI lessons
+# (54-56 and 62) override this in their own Cargo.toml with a comment.
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Clippy's default lint groups, denied in CI with `-D warnings`.
+all = { level = "warn", priority = -1 }
+
+# Selected pedantic lints that reinforce good Rust habits without requiring
+# features earlier lessons have not introduced yet (AGENTS.md, section 8).
+# Checked integer conversions instead of fragile manual range checks.
+checked_conversions = "warn"
+# Reinforces Copy vs Clone (Lesson 15) on iterators and Option/Result.
+cloned_instead_of_copied = "warn"
+# Prevents stray dbg!() prints in finished lessons (Lesson 60 overrides when teaching it).
+dbg_macro = "warn"
+# Keeps code identifiers backticked in doc comments and lesson headers.
+doc_markdown = "warn"
+# Avoids noisy explicit .deref() calls where deref coercion applies.
+explicit_deref_methods = "warn"
+# Prefers filter_map over flat_map when working with Option.
+flat_map_option = "warn"
+# Prefers explicit .clone() over hidden .to_owned() / .to_vec() clones.
+implicit_clone = "warn"
+# Catches extra indirection when formatting &T references to String.
+inefficient_to_string = "warn"
+# Encourages plain if/else instead of match on a bool.
+match_bool = "warn"
+# Catches duplicate match arms that can be merged cleanly.
+match_same_arms = "warn"
+# Keeps loop bodies free of redundant trailing continue statements.
+needless_continue = "warn"
+# Keeps early-return control flow flat and readable.
+redundant_else = "warn"
+# Reinforces expressions vs statements (Lesson 4) with consistent semicolons.
+semicolon_if_nothing_returned = "warn"
+# Teaches passing small Copy values by value rather than by reference.
+trivially_copy_pass_by_ref = "warn"
+# Encourages modern inline format arguments like `println!("{name}")`.
+uninlined_format_args = "warn"
