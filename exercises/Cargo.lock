@@ -25,3 +25,15 @@ version = "0.1.0"
 [[package]]
 name = "x02-3-e0384-fix-mutability"
 version = "0.1.0"
+
+[[package]]
+name = "x03-1-temperature-cast"
+version = "0.1.0"
+
+[[package]]
+name = "x03-2-safe-byte-add"
+version = "0.1.0"
+
+[[package]]
+name = "x03-3-e0308-fix-type"
+version = "0.1.0"

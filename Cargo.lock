@@ -11,5 +11,9 @@ name = "l02-variables-and-mutability"
 version = "0.1.0"
 
 [[package]]
+name = "l03-numbers-and-types"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

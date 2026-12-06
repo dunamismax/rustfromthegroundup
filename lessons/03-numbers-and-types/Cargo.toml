@@ -1,0 +1,19 @@
+[package]
+name = "l03-numbers-and-types"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = false
+
+[[package.metadata.course.run]]
+name = "default"
+exit_code = 0
+stdout_equals = "7 / 2 = 3, remainder 1\nAverage of 3 scores totaling 25: 8.33 (3.9 as i32 = 3)\nReady: true, grade: A\n255u8 + 1 -> checked overflowed: true, wrapping: 0, saturating: 255\n"

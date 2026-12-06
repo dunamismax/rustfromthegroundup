@@ -1,0 +1,82 @@
+lesson = "03-numbers-and-types"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "3 rem 1\n"
+options = [
+  "3.5 rem 1",
+  "3 rem 1",
+  "4 rem 1",
+  "3 rem 0",
+]
+correct_option = 1
+explanation = """
+Dividing two integers (`7 / 2`) performs integer division, dropping the fractional
+part toward zero to give `3` (never rounding up to `4` and never producing a float
+`3.5`). The remainder operator `%` gives what is left over (`7 % 2 == 1`).
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints 5",
+  "Yes, it prints 5.0",
+  "No -- fails with E0308 because `i32` is not converted to `f64` automatically",
+  "No -- fails with E0384 because `n` is immutable",
+]
+correct_option = 2
+explanation = """
+Rust never silently converts between numeric types. Assigning an `i32` (`n`) to a
+variable annotated as `f64` fails with `E0308` ("mismatched types"). You must write
+an explicit cast such as `n as f64`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "0 255\n"
+options = [
+  "256 255",
+  "0 255",
+  "255 0",
+  "0 0",
+]
+correct_option = 1
+explanation = """
+`u8` holds values from `0` to `255`. `wrapping_add(1)` wraps modulo 256 from `255`
+back to `0`, while `saturating_add(1)` clamps at `u8::MAX` (`255`). A `u8` can never
+hold `256`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program panic in a default debug build?"
+snippet = "q4.rs"
+kind = "panic"
+panics = true
+panic_contains = "overflow"
+options = [
+  "Yes -- it panics at runtime with an integer overflow error",
+  "No -- it wraps silently and prints 0",
+  "No -- it saturates and prints 255",
+  "No -- it prints 256",
+]
+correct_option = 0
+explanation = """
+In debug builds (the default for `cargo run` and `rustc`), Rust inserts overflow
+checks on integer arithmetic and panics at runtime when `255_u8 + 1` overflows
+(for obvious constant expressions written directly in one place, `rustc` can even
+reject them at compile time). In `--release` builds, plain `+` wraps instead. Use
+`checked_add`, `wrapping_add`, or `saturating_add` when you want guaranteed
+behavior in every build mode.
+"""

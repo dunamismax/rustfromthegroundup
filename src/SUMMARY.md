@@ -7,6 +7,7 @@
 
 - [Lesson 1: Hello, World!](chapters/01-hello-world.md)
 - [Lesson 2: Variables and Mutability](chapters/02-variables-and-mutability.md)
+- [Lesson 3: Numbers and Types](chapters/03-numbers-and-types.md)
 
 # Part 2: Ownership
 

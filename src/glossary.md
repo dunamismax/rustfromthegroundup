@@ -3,11 +3,22 @@
 Every new term introduced in UPPERCASE in a lesson is defined here, alongside
 the lesson where it first appears.
 
+## B
+
+- **Boolean** ([Lesson 3](chapters/03-numbers-and-types.md)): The `bool` type,
+  holding either `true` or `false`.
+
 ## C
 
 - **Cargo** ([Lesson 1](chapters/01-hello-world.md)): Rust's official build
   tool and package manager. Commands like `cargo run` and `cargo test` compile
   your code, run it, and check its tests.
+- **Cast** ([Lesson 3](chapters/03-numbers-and-types.md)): An explicit
+  conversion from one primitive type to another using `as` (such as
+  `whole as f64`).
+- **Character** ([Lesson 3](chapters/03-numbers-and-types.md)): A `char`
+  written in single quotes (such as `'A'`), storing one 4-byte Unicode scalar
+  value.
 - **Comment** ([Lesson 1](chapters/01-hello-world.md)): Notes written inside
   source code for human readers that the compiler ignores (`//` for a line
   comment, `//!` at the top of a file for module documentation).
@@ -23,6 +34,8 @@ the lesson where it first appears.
 
 ## F
 
+- **Floating-point** ([Lesson 3](chapters/03-numbers-and-types.md)): A number
+  with a fractional part, stored as `f32` or `f64` (default).
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
   block of code introduced with `fn`. Every runnable Rust program starts
   executing in its `main` function.
@@ -32,6 +45,9 @@ the lesson where it first appears.
 - **Immutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Unable
   to be reassigned after creation. Every `let` variable in Rust is immutable by
   default unless marked `mut`.
+- **Integer** ([Lesson 3](chapters/03-numbers-and-types.md)): A whole number
+  with no decimal point (`i8`..`i128`, `isize` signed; `u8`..`u128`, `usize`
+  unsigned).
 
 ## M
 
@@ -46,6 +62,13 @@ the lesson where it first appears.
 - **Newline** ([Lesson 1](chapters/01-hello-world.md)): The line-break
   character, written as `\n` inside a string literal, that moves subsequent text
   onto the next line.
+
+## O
+
+- **Overflow** ([Lesson 3](chapters/03-numbers-and-types.md)): When an integer
+  calculation produces a value outside its type's range (panics in debug builds
+  and wraps in release builds unless you use `checked_`, `wrapping_`, or
+  `saturating_` methods).
 
 ## P
 
@@ -78,6 +101,13 @@ the lesson where it first appears.
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
   behaves as expected.
+- **Type** ([Lesson 3](chapters/03-numbers-and-types.md)): The kind of data a
+  value represents (such as `i32`, `f64`, `bool`, or `char`), determining what
+  operations are valid on it.
+- **Type annotation** ([Lesson 3](chapters/03-numbers-and-types.md)): Writing
+  `: Type` explicitly on a variable or constant, such as `let count: u8 = 200;`.
+- **Type inference** ([Lesson 3](chapters/03-numbers-and-types.md)): The
+  compiler's ability to deduce a value's type automatically from context.
 
 ## V
 
