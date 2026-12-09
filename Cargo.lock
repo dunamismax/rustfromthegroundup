@@ -143,5 +143,9 @@ name = "l35-lifetimes-in-depth"
 version = "0.1.0"
 
 [[package]]
+name = "l36-smart-pointers"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

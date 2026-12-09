@@ -421,3 +421,15 @@ version = "0.1.0"
 [[package]]
 name = "x35-3-e0106-fix-struct-lifetime"
 version = "0.1.0"
+
+[[package]]
+name = "x36-1-boxed-linked-list"
+version = "0.1.0"
+
+[[package]]
+name = "x36-2-rc-refcell-shared-log"
+version = "0.1.0"
+
+[[package]]
+name = "x36-3-e0072-fix-recursive-enum"
+version = "0.1.0"

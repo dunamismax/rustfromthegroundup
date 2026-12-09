@@ -1,0 +1,80 @@
+lesson = "36-smart-pointers"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0072"
+options = [
+  "Yes, it compiles cleanly",
+  "No -- fails with E0072 because recursive `Chain` without `Box` has infinite size",
+  "No -- fails with E0382 because `Chain::End` is moved",
+  "No -- fails with E0106 because `Chain` needs a lifetime parameter",
+]
+correct_option = 1
+explanation = """
+Storing `Chain` directly inside `Chain::Link` gives the enum infinite stack
+size (`E0072`). Wrap the recursive field in `Box<Chain>` so every variant has a
+fixed size.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "1 2 1\n"
+options = [
+  "1 2 2",
+  "1 2 1",
+  "1 1 1",
+  "It fails to compile because `Rc::clone` requires `shared` to be `mut`",
+]
+correct_option = 1
+explanation = """
+`Rc::new` starts `strong_count` at `1`. `Rc::clone(&shared)` increments it to
+`2` inside the inner block, and when `_copy` drops at `}`, the count drops back
+to `1`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program panic at runtime?"
+snippet = "q3.rs"
+kind = "panic"
+panics = true
+panic_contains = "RefCell already borrowed"
+options = [
+  "Yes -- calling `borrow_mut()` while a `borrow()` guard is still alive panics at runtime",
+  "No -- it prints `10` because `RefCell` allows simultaneous readers and writers",
+  "No -- it fails to compile with E0502",
+  "No -- `borrow_mut()` silently drops `_read` first",
+]
+correct_option = 0
+explanation = """
+`RefCell<T>` enforces Rust's borrowing rules at runtime instead of compile time.
+Because `_read` holds a shared borrow across `cell.borrow_mut()`, `RefCell`
+panics with `RefCell already borrowed`. Drop `_read` first or use
+`try_borrow_mut()`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "true false\n"
+options = [
+  "true true",
+  "true false",
+  "false false",
+  "It panics on the second `.upgrade()`",
+]
+correct_option = 1
+explanation = """
+While `strong` is alive, `weak.upgrade()` returns `Some(Rc)` (`is_some() == true`).
+After `drop(strong)`, the strong count reaches zero and the value is freed, so
+`weak.upgrade()` cleanly returns `None` (`is_some() == false`).
+"""

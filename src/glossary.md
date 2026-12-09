@@ -204,6 +204,10 @@ the lesson where it first appears.
 - **Integer** ([Lesson 3](chapters/03-numbers-and-types.md)): A whole number
   with no decimal point (`i8`..`i128`, `isize` signed; `u8`..`u128`, `usize`
   unsigned).
+- **Interior mutability** ([Lesson 36](chapters/36-smart-pointers.md)): A
+  design pattern (such as `RefCell<T>`) that allows mutating inner data through
+  a shared reference by enforcing borrowing rules at runtime instead of compile
+  time.
 - **Iterator** ([Lesson 33](chapters/33-iterators.md)): A type implementing
   `std::iter::Iterator` that yields elements one at a time via
   `next(&mut self) -> Option<Self::Item>`, powering `for` loops and adapter
@@ -347,6 +351,9 @@ the lesson where it first appears.
 - **Reference** ([Lesson 12](chapters/12-borrowing.md)): A non-owning pointer
   (`&T`) that lets you access a value owned by another variable without taking
   ownership of it.
+- **Reference counting** ([Lesson 36](chapters/36-smart-pointers.md)): Sharing
+  ownership of a heap value (`Rc<T>`) by tracking how many handles point to it
+  and freeing the value when the strong count reaches zero.
 - **Result** ([Lesson 23](chapters/23-result-and-errors.md)): The standard
   library enum `Result<T, E>` (`Ok(T)` or `Err(E)`) representing an operation
   that can either succeed with a value or fail with an error.
@@ -374,6 +381,10 @@ the lesson where it first appears.
 - **Slice** ([Lesson 14](chapters/14-slices.md)): A borrowed, non-owning view
   (`&str`, `&[T]`, or `&mut [T]`) into a contiguous range of elements inside a
   `String` or array, stored as a pointer and a length with zero copying.
+- **Smart pointer** ([Lesson 36](chapters/36-smart-pointers.md)): A data
+  structure that owns or manages a pointer to heap data along with extra
+  metadata or ownership rules (such as `Box<T>`, `Rc<T>`, `RefCell<T>`,
+  `String`, and `Vec<T>`).
 - **Stack** ([Lesson 10](chapters/10-stack-and-heap.md)): A fast, last-in,
   first-out region of memory where fixed-size local variables and function
   call frames live and are automatically popped when a function returns.
@@ -466,6 +477,10 @@ the lesson where it first appears.
 
 ## W
 
+- **Weak reference** ([Lesson 36](chapters/36-smart-pointers.md)): A non-owning
+  handle (`Weak<T>` created by `Rc::downgrade`) that does not keep a value
+  alive and must be upgraded via `.upgrade() -> Option<Rc<T>>`, breaking
+  reference cycles.
 - **Where clause** ([Lesson 30](chapters/30-traits.md)): A `where T: TraitA +
   TraitB` section placed after a function's return type to keep complex or
   multi-parameter trait bounds readable.
