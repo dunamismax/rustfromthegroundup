@@ -12,6 +12,7 @@
 - [Lesson 5: Control Flow](chapters/05-control-flow.md)
 - [Lesson 6: Reading Input](chapters/06-reading-input.md)
 - [Lesson 7: Strings](chapters/07-strings.md)
+- [Lesson 8: Tuples and Arrays](chapters/08-tuples-and-arrays.md)
 
 # Part 2: Ownership
 

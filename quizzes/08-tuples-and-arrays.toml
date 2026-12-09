@@ -1,0 +1,81 @@
+lesson = "08-tuples-and-arrays"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "3 7\n"
+options = [
+  "3 7",
+  "7 3",
+  "3 3",
+  "Nothing -- you cannot both destructure and dot-index the same tuple",
+]
+correct_option = 0
+explanation = """
+Destructuring `let (x, _) = point;` binds `x` to `3` and ignores the second
+element, while `point.1` reads the second element (zero-based index `1`, which
+is `7`). Both work on tuples of Copy numbers.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "3 15\n"
+options = [
+  "5 15",
+  "3 15",
+  "3 5",
+  "5 8",
+]
+correct_option = 1
+explanation = """
+The repeat syntax `[5; 3]` creates an array of 3 elements, each equal to `5`
+(`[5, 5, 5]`) -- NOT 5 elements equal to `3`. So `nums.len()` is `3` and the
+sum is `5 + 5 + 5 = 15`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints 3",
+  "Yes, arrays automatically convert numbers to strings",
+  "No -- fails with E0308 because every element of an array must have the same type",
+  "No -- fails with E0277 because strings cannot live in arrays",
+]
+correct_option = 2
+explanation = """
+Unlike a tuple, an array `[T; N]` requires every element to have the exact same
+type `T`. Mixing integer elements (`1`, `2`) with a string slice (`"three"`)
+triggers `E0308` ("mismatched types"). Use a tuple `(1, 2, "three")` when
+elements have different types.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program panic at runtime?"
+snippet = "q4.rs"
+kind = "panic"
+panics = true
+panic_contains = "index out of bounds"
+options = [
+  "Yes -- it panics because index 3 is out of bounds for a 3-element array",
+  "No -- it prints 30 (arrays are 1-indexed)",
+  "No -- it wraps around and prints 10",
+  "No -- it prints 0 as a default value",
+]
+correct_option = 0
+explanation = """
+Arrays are zero-indexed, so a 3-element array has valid indices `0`, `1`, and `2`.
+Indexing `arr[3]` fails Rust's runtime bounds check (`index out of bounds: the
+len is 3 but the index is 3`) and panics immediately instead of reading memory
+past the end of the array.
+"""

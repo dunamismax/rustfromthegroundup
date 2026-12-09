@@ -8,6 +8,9 @@ the lesson where it first appears.
 - **Argument** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   concrete value passed into a function call for one of its parameters (such as
   `6` and `4` in `area(6, 4)`).
+- **Array** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size
+  sequence of elements that all share the same type, written `[T; N]` (such as
+  `[i32; 5]`).
 
 ## B
 
@@ -16,6 +19,10 @@ the lesson where it first appears.
   its final expression when there is no trailing semicolon.
 - **Boolean** ([Lesson 3](chapters/03-numbers-and-types.md)): The `bool` type,
   holding either `true` or `false`.
+- **Bounds check** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Rust's
+  automatic runtime check that an array index is less than `array.len()`,
+  panicking immediately on out-of-bounds access instead of reading invalid
+  memory.
 - **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
   path in an `if` / `else if` / `else` expression.
 - **Buffer** ([Lesson 6](chapters/06-reading-input.md)): A mutable container
@@ -54,6 +61,12 @@ the lesson where it first appears.
   code that the compiler compiles at once — either a binary crate (an
   executable program) or a library crate (reusable code used by other crates).
 
+## D
+
+- **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
+  the pieces of a compound value (such as a tuple) into separate variables in a
+  single `let` binding, e.g. `let (x, y) = point;`.
+
 ## E
 
 - **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
@@ -76,6 +89,8 @@ the lesson where it first appears.
 - **Immutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Unable
   to be reassigned after creation. Every `let` variable in Rust is immutable by
   default unless marked `mut`.
+- **Index** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A zero-based
+  `usize` position used to access one element of an array with `array[index]`.
 - **Integer** ([Lesson 3](chapters/03-numbers-and-types.md)): A whole number
   with no decimal point (`i8`..`i128`, `isize` signed; `u8`..`u128`, `usize`
   unsigned).
@@ -159,6 +174,9 @@ the lesson where it first appears.
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
   behaves as expected.
+- **Tuple** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size group
+  of values that may have different types, written in parentheses such as
+  `("Ada", 95_u32, true)`.
 - **Turbofish** ([Lesson 6](chapters/06-reading-input.md)): The `::<Type>`
   syntax (such as `.parse::<i32>()`) used to tell the compiler which concrete
   type a generic function should produce.

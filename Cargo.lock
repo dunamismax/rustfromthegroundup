@@ -31,5 +31,9 @@ name = "l07-strings"
 version = "0.1.0"
 
 [[package]]
+name = "l08-tuples-and-arrays"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"
