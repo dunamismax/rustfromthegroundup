@@ -26,13 +26,13 @@ handoff entries. Agents do not read that file during normal work.
 
 | | |
 | --- | --- |
-| **Current phase** | [Phase 1](#phase-1--parts-1-and-2-first-steps-and-ownership): Part 1 lessons 1-6 complete and green on Linux, macOS, and Windows (`P0.1`-`P0.4` and `P0.6` archived to `docs/build-history.md`; `P0.5` waits only on the GitHub Pages repo setting). |
-| **Next step** | Continue **`P1.1`** with `07-strings`, `08-tuples-and-arrays`, and `09-times-table-quiz` (one commit per lesson), then `P1.2` (Part 2: Ownership). **`W1`** (website pipeline) is also unblocked. |
+| **Current phase** | [Phase 1](#phase-1--parts-1-and-2-first-steps-and-ownership): Part 1 complete (Lessons 1-9, `P1.1` archived to `docs/build-history.md`); Part 2 (`P1.2`: Ownership) in progress with Lessons 10-12 complete (`P0.5` waits only on the GitHub Pages repo setting). |
+| **Next step** | Continue **`P1.2`** with Lessons 13-18 (`13-mutable-references`, `14-slices`, `15-copy-and-clone`, `16-lifetimes-first-look`, `17-drop-and-cleanup`, `18-text-statistics`), then `P1.3` (review pass for Parts 1-2). **`W1`** (website pipeline) is also unblocked. |
 | **In progress** | None. |
 | **Waiting on the maintainer** | None of these blocks Phase 1. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `47687572697` built the book cleanly and failed only at `Configure Pages` with 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
 | **Live** | Nothing yet (book mirror publishes to GitHub Pages as soon as the Pages repo setting is enabled). |
-| **`main`** | `dfe3d0b` (`verify` CI `47689664140` green: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed; 6 lessons, 6 compile-fail examples, 18 exercises, 24 quiz questions, 10 run cases, 408 internal book links). |
-| **Last updated** | 2026-12-06 (completed Lessons 2-6 of `P1.1` and normalized `rust-src` diagnostic capture across all 3 OSes). |
+| **`main`** | `75a516a` (Lessons 1-12: 46 lesson tests, 18 `xtask` self-tests, 9 compile-fail examples, 36 exercises, 48 quiz questions, 20 run cases, 16 book pages / 671 internal links; local macOS `cargo xtask verify` 9/9 passed; CI `48318367605` 3-OS green on `5074289` for Part 1; CI `48319817183` on `75a516a` green on `ubuntu-latest`, `windows-latest`, and `miri`, with `macos-latest` queued). |
+| **Last updated** | 2026-12-09 (completed Part 1 Lessons 7-9 / `P1.1`, archived `P1.1`, and built Part 2 Lessons 10-12 of `P1.2`). |
 
 ## The 1.0 product
 
@@ -340,19 +340,6 @@ and borrowing well enough to read any compiler error about them.
 - [ ] Lessons 1-18 meet the definition of done; CI green on three OSes.
 - [ ] A review pass (`P1.3`) has been done and its findings fixed.
 
-- [ ] **P1.1 · Part 1 lessons 2-9** · Depends on: P0.6
-  - [ ] Lessons 2-9 as in [the curriculum](#part-1--first-steps-lessons-1-9),
-        one commit per lesson, each meeting the definition of done.
-  - [x] Lesson 6 establishes the input-handling pattern (`read_line`,
-        `trim`, `parse`, `match`, EOF) that later lessons reuse without
-        re-explaining; its run cases cover good input, garbage, an empty
-        line and EOF.
-  - [ ] Lesson 9's random number generator is explained, deterministic in
-        tests (a seed parameter), and its quiz is fully covered by run cases.
-  - Evidence: Lessons 2-6 committed individually (`9391543` Lesson 2 `02-variables-and-mutability`, `e2efa6a` Lesson 3 `03-numbers-and-types`, `7ade597` Lesson 4 `04-functions-and-expressions`, `4de72a4` Lesson 5 `05-control-flow`, `ebb0a55` Lesson 6 `06-reading-input`, plus `dfe3d0b` `rust-src` diagnostic path normalization); `cargo xtask verify` passed all 9 gates (23 lesson tests, 18 `xtask` self-tests, 6 compile-fail examples, 18 exercises, 24 quiz questions, 10 run cases including Lesson 6's valid/garbage/empty+CRLF/EOF/garbage-then-EOF cases, 10 book pages / 408 internal links, `cargo deny`).
-  - CI: green (`verify` `47689664140` on `dfe3d0b`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
-  - Remaining: Lesson 7 (`07-strings`, `E0277`), Lesson 8 (`08-tuples-and-arrays`), and Lesson 9 (`09-times-table-quiz`).
-
 - [ ] **P1.2 · Part 2 lessons 10-18** · Depends on: P1.1
   - [ ] Lessons 10-18 as in [the curriculum](#part-2--ownership-lessons-10-18).
   - [ ] Every ownership idea has an ASCII diagram in the comments showing
@@ -360,6 +347,9 @@ and borrowing well enough to read any compiler error about them.
         shows the same diagram.
   - [ ] Lesson 18 contains no `clone()` that is not needed, checked by a
         test that runs Clippy's `redundant_clone` lint on it.
+  - Evidence: Lessons 10-12 committed individually (`8ceb124` Lesson 10 `10-stack-and-heap`, `2d3522e` Lesson 11 `11-ownership-and-moves` with `E0382`, `75a516a` Lesson 12 `12-borrowing` with `E0596`); each includes matching before/after stack-and-heap ASCII diagrams in comments and chapters, 3 self-checking exercises with solutions, and 4 compiler-verified quiz questions. Local `cargo xtask verify` passed all 9 gates (46 lesson tests, 18 `xtask` self-tests, 9 compile-fail examples, 36 exercises, 48 quiz questions, 20 run cases, 16 book pages / 671 internal links, `cargo deny`).
+  - CI: `verify` `48319817183` on `75a516a` passed `ubuntu-latest`, `windows-latest`, and `miri` (`macos-latest` queued on GitHub runners at handoff; note non-blocking `watch (stable)`/`watch (beta)` reported expected stdlib line-number drift in `E0284`/`E0277` captured `.txt` on newer rustc while all 7 code/test/error-code gates passed).
+  - Remaining: Lesson 13 (`13-mutable-references`, `E0499`, `E0502`), Lesson 14 (`14-slices`, `E0502`), Lesson 15 (`15-copy-and-clone`, `E0505`), Lesson 16 (`16-lifetimes-first-look`, `E0106`, `E0597`), Lesson 17 (`17-drop-and-cleanup`, `E0507`), and Lesson 18 (`18-text-statistics` with `redundant_clone` test).
 
 - [ ] **P1.3 · Review pass for Parts 1-2** · Depends on: P1.2
   - [ ] Read lessons 1-18 in order as a beginner: list every term used
@@ -582,15 +572,8 @@ One line each: what, where, why. Not planned until moved into a phase.
 Newest first. Keep three entries here and move older ones to
 `docs/build-history.md`.
 
+**2026-12-09 · Completed Part 1 (`P1.1`, Lessons 7-9) and started Part 2 Ownership (`P1.2`, Lessons 10-12).** Built and committed Lessons 7-9 one commit per lesson (`07e4c10` `07-strings` with `E0277`, `2295e01` `08-tuples-and-arrays` with runtime out-of-bounds panic quiz, `5074289` `09-times-table-quiz` Part 1 capstone with a deterministic 64-bit wrapping LCG, seed prompt, and 5 run cases covering valid, garbage+CRLF, immediate EOF, mid-quiz EOF, and custom seed). While capturing `E0277`, caught a cross-OS path leak on secondary `:::` standard-library spans in `xtask/src/compile_fail.rs`; fixed with a failing-first unit test in `8c4a4b4`. Verified exact C From The Ground Up bridge slugs and updated Lessons 7-8 in `5e82846`. Confirmed 3-OS + Miri CI green on `5074289` (`verify` `48318367605`) and archived `P1.1` to `docs/build-history.md`. Started `P1.2` with Lessons 10-12 (`8ceb124` `10-stack-and-heap`, `2d3522e` `11-ownership-and-moves` + `E0382`, `75a516a` `12-borrowing` + `E0596`), each with matching before/after stack-and-heap ASCII diagrams in comments and chapters; `cargo xtask verify` passed 9/9 locally (12 lessons, 9 compile-fail examples, 36 exercises, 48 quiz questions, 20 run cases, 16 book pages / 671 internal links), and CI `48319817183` passed `ubuntu-latest`, `windows-latest`, and `miri` (`macos-latest` queued). Note: non-blocking `watch (stable)`/`watch (beta)` reported stdlib line-number drift in `E0284`/`E0277` `.txt` captures on newer rustc (all code/test/error-code gates passed), indicating a routine toolchain bump will be due once two weeks have passed per AGENTS.md section 18. **Next:** continue `P1.2` with Lesson 13 (`13-mutable-references`, `E0499`, `E0502`) through Lesson 18 (`18-text-statistics`), then `P1.3`.
+
 **2026-12-06 · Verified Phase 0 on three OSes and built Part 1 Lessons 2-6 (`P1.1`).** Archived `P0.1`-`P0.4` and `P0.6` to `docs/build-history.md` after `verify` run `47687459966` went 6/6 green (`84c3229`; `P0.5` Pages deploy built the book cleanly in run `47687572697` and awaits only the owner enabling GitHub Pages). Added Lessons 2-6 one commit per lesson (`9391543`, `e2efa6a`, `7ade597`, `4de72a4`, `ebb0a55`): variables/mutability (`E0384`), numbers/types (`E0308` + debug overflow panic quiz), functions/expressions (`E0308`, `E0061`), control flow, and Lesson 6's reusable `BufRead` input-handling pattern (`E0284`, 5 run cases covering valid, garbage, empty+CRLF, EOF, and garbage-then-EOF). Caught a cross-OS `capture-errors` mismatch on `E0284` (`rust-src` local sysroot paths in standard-library notes); fixed in `dfe3d0b` by adding `rust-src` to `rust-toolchain.toml` and normalizing Unix/Windows sysroot prefixes in `xtask/src/compile_fail.rs` with a unit test and `AGENTS.md` pitfall note. `verify` run `47689664140` is green across Linux, macOS, Windows, and Miri. **Next:** continue `P1.1` with Lesson 7 (`07-strings`, `E0277`), Lesson 8 (`08-tuples-and-arrays`), and Lesson 9 (`09-times-table-quiz`).
 
 **2026-12-06 · Built Phase 0 foundation (`P0.1`-`P0.6`) and Lesson 1 reference package.** Bootstrapped workspace (`Cargo.toml`, `rust-toolchain.toml` `1.99.1`, `rustfmt.toml`, `clippy.toml`, `deny.toml` with `Q-3` allowlist, MIT `LICENSE`, contributor/security docs, issue forms, `docs/build-history.md`). Built zero-dependency `xtask` (`std`-only JSON & TOML parsers, capped process runner, `check-compile-fail`, `capture-errors`, `check-exercises`, `check-quizzes`, `check-run`, `check-book` with HTML link/anchor checker, `mdbook-preprocess` for mdBook 0.5, and `check-miri` pinned to `nightly-2026-12-06`), three-OS CI (`verify.yml`, `audit.yml`, `deploy.yml`), mdBook skeleton (`book.toml`, `src/SUMMARY.md`, `index.md`, `setup.md`, `glossary.md`), and Lesson 1 (`lessons/01-hello-world`, `E0423` compile-fail + capture, 3 exercises + worked solutions in `exercises/` and `solutions/`, 4-question compiler-checked quiz, chapter). Tooling choices: kept `xtask` pure `std` so `Cargo.lock` stays dependency-free across Parts 1-4 and `deny.toml` enforces the exact `Q-3` allowlist; matched `exercises/Cargo.toml` with `members = ["[0-9][0-9]-*/*"]` + `exclude = ["target"]` after manual testing caught `*/*` matching `exercises/target/debug`; gave each exercise scratch check its own temp target dir to prevent Cargo mtime collisions. **Next:** verify 3-OS CI green on `main`, tick `P0.6` after checking Linux/Windows logs, and start `P1.1` (Lesson 2).
-
-**2026-12-05 · Plan written.** Cloned the empty repository and wrote
-`README.md`, `AGENTS.md` and this file, modelled on C From The Ground Up's
-documents and the maintainer's newer trackers (FileFerry, FeltPrep).
-Reproduced every planned compiler error code with `rustc 1.99.1` (edition
-2024); `parse()` without a type gives `E0284`, not `E0282`, and the
-curriculum uses the verified codes. Confirmed with the rustdoc documentation
-that doctest `compile_fail` checks error codes only on nightly, which is why
-`P0.3` builds its own checker. **Next:** `P0.1`.

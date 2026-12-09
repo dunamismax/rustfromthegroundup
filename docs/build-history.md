@@ -9,6 +9,33 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-09
+
+### Phase 1 step completed (`P1.1`)
+
+- [x] **P1.1 · Part 1 lessons 2-9** · Depends on: P0.6
+  - [x] Lessons 2-9 as in [the curriculum](#part-1--first-steps-lessons-1-9),
+        one commit per lesson, each meeting the definition of done.
+  - [x] Lesson 6 establishes the input-handling pattern (`read_line`,
+        `trim`, `parse`, `match`, EOF) that later lessons reuse without
+        re-explaining; its run cases cover good input, garbage, an empty
+        line and EOF.
+  - [x] Lesson 9's random number generator is explained, deterministic in
+        tests (a seed parameter), and its quiz is fully covered by run cases.
+  - Evidence: Lessons 2-9 committed individually (`9391543` Lesson 2 `02-variables-and-mutability`, `e2efa6a` Lesson 3 `03-numbers-and-types`, `7ade597` Lesson 4 `04-functions-and-expressions`, `4de72a4` Lesson 5 `05-control-flow`, `ebb0a55` Lesson 6 `06-reading-input`, `dfe3d0b` `rust-src` diagnostic path normalization, `8c4a4b4` secondary `:::` diagnostic path normalization, `07e4c10` Lesson 7 `07-strings`, `2295e01` Lesson 8 `08-tuples-and-arrays`, `5074289` Lesson 9 `09-times-table-quiz`, `5e82846` C course bridge link fixes for Lessons 7-8); `cargo xtask verify` passed all 9 gates (36 lesson tests, 18 `xtask` self-tests, 7 compile-fail examples, 27 exercises, 36 quiz questions, 17 run cases including Lesson 9's 5 deterministic/garbage/CRLF/EOF cases, 13 book pages / 538 internal links, `cargo deny`).
+  - CI: green (`verify` `48318367605` on `5074289`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
+### Archived handoff entries
+
+**2026-12-05 · Plan written.** Cloned the empty repository and wrote
+`README.md`, `AGENTS.md` and `BUILD.md`, modelled on C From The Ground Up's
+documents and the maintainer's newer trackers (FileFerry, FeltPrep).
+Reproduced every planned compiler error code with `rustc 1.99.1` (edition
+2024); `parse()` without a type gives `E0284`, not `E0282`, and the
+curriculum uses the verified codes. Confirmed with the rustdoc documentation
+that doctest `compile_fail` checks error codes only on nightly, which is why
+`P0.3` builds its own checker. **Next:** `P0.1`.
+
 ## 2026-12-06
 
 ### Phase 0 steps completed (`P0.1`-`P0.4`, `P0.6`)
