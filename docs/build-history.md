@@ -9,6 +9,19 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-09 (Part 3 verified on 3-OS CI)
+
+### Phase 2 step completed (`P2.1`)
+
+- [x] **P2.1 · Part 3 lessons 19-28** · Depends on: P1.3
+  - [x] Lessons 19-28 as in [the curriculum](#part-3--modeling-data-lessons-19-28).
+  - [x] From lesson 23 on, no lesson panics on bad input or a missing file
+        (AGENTS.md section 8); run cases prove it.
+  - [x] Lesson 27 is the first multi-file lesson; its chapter includes every
+        file and explains how Cargo found each one.
+  - Evidence: Lessons 19-28 committed individually (`ccc967a` Lesson 19 `19-structs` with C course Lesson 12 bridge, `ee1c980` Lesson 20 `20-methods` + `E0599`, `46f26de` Lesson 21 `21-enums-and-match` + `E0004` + C course Lesson 23 bridge, `8bd0c13` Lesson 22 `22-option` with runtime `unwrap()` panic quiz, `eb09e42` Lesson 23 `23-result-and-errors` with 5 valid/CRLF/garbage/zero-people/EOF run cases exiting cleanly via `main() -> Result<(), String>`, `5fa812d` Lesson 24 `24-vectors` + `E0502`, `7f95613` Lesson 25 `25-hash-maps` + C course Lesson 28 bridge, `86e3880` Lesson 26 `26-patterns-in-depth`, `4fcc06c` multi-file Lesson 27 `27-modules-and-visibility` embedding `src/lib.rs`, `src/catalog.rs`, `src/formatting.rs`, `src/main.rs` + `E0603`/`E0616` + C course Lesson 31 bridge, `941bbeb` multi-file Lesson 28 `28-contact-book` Part 3 project with 4 CRUD/garbage+CRLF/EOF run cases). Local `cargo xtask verify` passed 9/9 (102 lesson tests, 19 `xtask` tests, 21 compile-fail examples, 84 exercises, 112 quiz questions, 45 run cases, 32 book pages / 1374 internal links, `cargo deny`).
+  - CI: green (`verify` `48354972133` on `b7aa2ce`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
 ## 2026-12-09 (Phase 1 closed)
 
 ### Phase 1 steps completed (`P1.2`, `P1.3`)
@@ -49,6 +62,8 @@ Agents do not read this file during normal work; durable conventions belong in
   - CI: green (`verify` `48318367605` on `5074289`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
 
 ### Archived handoff entries
+
+**2026-12-09 · Completed Part 1 (`P1.1`, Lessons 7-9) and started Part 2 Ownership (`P1.2`, Lessons 10-12).** Built and committed Lessons 7-9 one commit per lesson (`07e4c10` `07-strings` with `E0277`, `2295e01` `08-tuples-and-arrays` with runtime out-of-bounds panic quiz, `5074289` `09-times-table-quiz` Part 1 capstone with a deterministic 64-bit wrapping LCG, seed prompt, and 5 run cases covering valid, garbage+CRLF, immediate EOF, mid-quiz EOF, and custom seed). While capturing `E0277`, caught a cross-OS path leak on secondary `:::` standard-library spans in `xtask/src/compile_fail.rs`; fixed with a failing-first unit test in `8c4a4b4`. Verified exact C From The Ground Up bridge slugs and updated Lessons 7-8 in `5e82846`. Confirmed 3-OS + Miri CI green on `5074289` (`verify` `48318367605`) and archived `P1.1` to `docs/build-history.md`. Started `P1.2` with Lessons 10-12 (`8ceb124` `10-stack-and-heap`, `2d3522e` `11-ownership-and-moves` + `E0382`, `75a516a` `12-borrowing` + `E0596`), each with matching before/after stack-and-heap ASCII diagrams in comments and chapters; `cargo xtask verify` passed 9/9 locally (12 lessons, 9 compile-fail examples, 36 exercises, 48 quiz questions, 20 run cases, 16 book pages / 671 internal links), and CI `48319817183` passed `ubuntu-latest`, `windows-latest`, and `miri` (`macos-latest` queued). Note: non-blocking `watch (stable)`/`watch (beta)` reported stdlib line-number drift in `E0284`/`E0277` `.txt` captures on newer rustc (all code/test/error-code gates passed), indicating a routine toolchain bump will be due once two weeks have passed per AGENTS.md section 18. **Next:** continue `P1.2` with Lesson 13 (`13-mutable-references`, `E0499`, `E0502`) through Lesson 18 (`18-text-statistics`), then `P1.3`.
 
 **2026-12-06 · Verified Phase 0 on three OSes and built Part 1 Lessons 2-6 (`P1.1`).** Archived `P0.1`-`P0.4` and `P0.6` to `docs/build-history.md` after `verify` run `47687459966` went 6/6 green (`84c3229`; `P0.5` Pages deploy built the book cleanly in run `47687572697` and awaits only the owner enabling GitHub Pages). Added Lessons 2-6 one commit per lesson (`9391543`, `e2efa6a`, `7ade597`, `4de72a4`, `ebb0a55`): variables/mutability (`E0384`), numbers/types (`E0308` + debug overflow panic quiz), functions/expressions (`E0308`, `E0061`), control flow, and Lesson 6's reusable `BufRead` input-handling pattern (`E0284`, 5 run cases covering valid, garbage, empty+CRLF, EOF, and garbage-then-EOF). Caught a cross-OS `capture-errors` mismatch on `E0284` (`rust-src` local sysroot paths in standard-library notes); fixed in `dfe3d0b` by adding `rust-src` to `rust-toolchain.toml` and normalizing Unix/Windows sysroot prefixes in `xtask/src/compile_fail.rs` with a unit test and `AGENTS.md` pitfall note. `verify` run `47689664140` is green across Linux, macOS, Windows, and Miri. **Next:** continue `P1.1` with Lesson 7 (`07-strings`, `E0277`), Lesson 8 (`08-tuples-and-arrays`), and Lesson 9 (`09-times-table-quiz`).
 
