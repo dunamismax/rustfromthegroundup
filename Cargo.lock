@@ -79,5 +79,9 @@ name = "l19-structs"
 version = "0.1.0"
 
 [[package]]
+name = "l20-methods"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

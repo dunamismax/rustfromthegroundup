@@ -30,6 +30,7 @@
 # Part 3: Modeling Data
 
 - [Lesson 19: Structs](chapters/19-structs.md)
+- [Lesson 20: Methods](chapters/20-methods.md)
 
 # Part 4: Abstraction
 

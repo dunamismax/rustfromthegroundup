@@ -1,0 +1,80 @@
+lesson = "20-methods"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "score: 15\n"
+options = [
+  "score: 10",
+  "score: 15",
+  "score: 5",
+  "It fails to compile because `add` does not return a value",
+]
+correct_option = 1
+explanation = """
+`Score::new(10)` constructs a `Score` with `value: 10`. Because `s` is `mut`,
+`s.add(5)` mutates `self.value` in place to `15`, and `s.current()` borrows
+`&self` to return `15`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0599"
+options = [
+  "Yes, it prints `0`",
+  "No -- fails with E0599 because `zero` is an associated function without `self` and must be called as `Meter::zero()`",
+  "No -- fails with E0596 because `m` is not mutable",
+  "No -- fails with E0382 because `m` was moved",
+]
+correct_option = 1
+explanation = """
+`fn zero() -> Self` has no `self` parameter, so it is a non-method associated
+function. Calling `m.zero()` with dot syntax fails with `E0599` (no method
+named `zero` found); call `Meter::zero()` instead.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0596"
+options = [
+  "Yes, it prints `1`",
+  "No -- fails with E0596 because `bump(&mut self)` requires `c` to be declared `mut`",
+  "No -- fails with E0599 because `bump` is not a method",
+  "No -- fails with E0382 because `bump` consumes `c`",
+]
+correct_option = 1
+explanation = """
+Calling a `&mut self` method borrows the receiver mutably. Because `c` was
+bound with `let c = ...` (immutable), the compiler rejects `c.bump()` with
+`E0596` (cannot borrow `c` as mutable, as it is not declared as mutable).
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `A` and `A`",
+  "No -- fails with E0382 because `into_name(self)` consumed `tag`, so `tag.name` cannot be used afterward",
+  "No -- fails with E0599 because `into_name` is an associated function",
+  "No -- fails with E0507 because `self` is a reference",
+]
+correct_option = 1
+explanation = """
+A receiver written `self` (without `&`) takes ownership by move. After
+`tag.into_name()` runs, `tag` has been moved and can no longer be accessed
+(`E0382`).
+"""

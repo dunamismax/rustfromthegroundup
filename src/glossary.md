@@ -14,6 +14,9 @@ the lesson where it first appears.
 - **Array** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size
   sequence of elements that all share the same type, written `[T; N]` (such as
   `[i32; 5]`).
+- **Associated function** ([Lesson 20](chapters/20-methods.md)): Any function
+  defined inside an `impl` block for a type; those without `self` are called
+  with `Type::name(...)`.
 - **Attribute** ([Lesson 19](chapters/19-structs.md)): Metadata written in
   `#[...]` (or `#![...]`) attached to a Rust item or crate to instruct the
   compiler, such as `#[derive(Debug)]` or `#[test]`.
@@ -75,6 +78,9 @@ the lesson where it first appears.
 - **Constant** ([Lesson 2](chapters/02-variables-and-mutability.md)): A named
   compile-time value declared with `const` and an explicit type, never mutable,
   named in `SCREAMING_SNAKE_CASE`.
+- **Constructor** ([Lesson 20](chapters/20-methods.md)): An associated function
+  (named `new` by convention) inside an `impl` block that builds and returns an
+  instance of `Self`.
 - **Copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Automatic, cheap
   bitwise duplication on the stack for types with no heap ownership (numbers,
   `bool`, `char`, `&T`, and tuples/arrays containing only `Copy` types), leaving
@@ -174,6 +180,9 @@ the lesson where it first appears.
 - **Macro** ([Lesson 1](chapters/01-hello-world.md)): A code-generating
   construct in Rust, recognized by the `!` at the end of its name (such as
   `println!`). Macros expand into ordinary Rust code during compilation.
+- **Method** ([Lesson 20](chapters/20-methods.md)): An associated function in
+  an `impl` block whose first parameter is a `self` receiver (`&self`,
+  `&mut self`, or `self`), called with dot syntax (`value.method()`).
 - **Move** ([Lesson 11](chapters/11-ownership-and-moves.md)): Transferring
   ownership of a value (such as a `String`) from one variable or function to
   another, invalidating the previous binding so it cannot be used again
@@ -236,6 +245,9 @@ the lesson where it first appears.
 - **Range** ([Lesson 5](chapters/05-control-flow.md)): A sequence of
   consecutive numbers written `start..end` (excluding `end`) or `start..=end`
   (including `end`).
+- **Receiver** ([Lesson 20](chapters/20-methods.md)): A method's first
+  parameter (`&self`, `&mut self`, or `self`), specifying whether the method
+  borrows, mutably borrows, or consumes the instance it is called on.
 - **Reference** ([Lesson 12](chapters/12-borrowing.md)): A non-owning pointer
   (`&T`) that lets you access a value owned by another variable without taking
   ownership of it.

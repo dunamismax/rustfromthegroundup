@@ -1,0 +1,24 @@
+error[E0599]: no method named `new` found for struct `WaterTank` in the current scope
+  --> E0599-associated-fn-as-method.rs:18:23
+   |
+ 6 | struct WaterTank {
+   | ---------------- method `new` not found for this struct
+...
+18 |     let second = tank.new(50);
+   |                       ^^^ this is an associated function, not a method
+   |
+   = note: found the following associated functions; to be used as methods, functions must have a `self` parameter
+note: the candidate is defined in an impl for the type `WaterTank`
+  --> E0599-associated-fn-as-method.rs:11:5
+   |
+11 |     fn new(capacity: u32) -> Self {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: use associated function syntax instead
+   |
+18 -     let second = tank.new(50);
+18 +     let second = WaterTank::new(50);
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
