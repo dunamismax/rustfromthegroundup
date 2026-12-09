@@ -361,6 +361,10 @@ the lesson where it first appears.
 - **Method** ([Lesson 20](chapters/20-methods.md)): An associated function in
   an `impl` block whose first parameter is a `self` receiver (`&self`,
   `&mut self`, or `self`), called with dot syntax (`value.method()`).
+- **Miri** ([Lesson 54](chapters/54-unsafe-rust.md)): An interpreter for Rust's
+  mid-level intermediate representation (`cargo +nightly miri test`) that
+  executes tests dynamically to detect undefined behavior such as dangling
+  pointers, out-of-bounds reads, and aliasing violations.
 - **Module** ([Lesson 27](chapters/27-modules-and-visibility.md)): A named
   namespace (`mod name`) that groups related code and controls what is private
   or `pub` across a crate.
@@ -463,6 +467,10 @@ the lesson where it first appears.
 - **Range** ([Lesson 5](chapters/05-control-flow.md)): A sequence of
   consecutive numbers written `start..end` (excluding `end`) or `start..=end`
   (including `end`).
+- **Raw pointer** ([Lesson 54](chapters/54-unsafe-rust.md)): An unchecked
+  memory address (`*const T` or `*mut T`) that may be null, dangling, or
+  aliased; creating one with `&raw const` or `&raw mut` is safe, while
+  dereferencing it requires `unsafe` (`E0133`).
 - **Re-export** ([Lesson 27](chapters/27-modules-and-visibility.md)): Using
   `pub use` to expose an item from a deeper submodule at a shorter public path
   (such as the crate root).
@@ -495,6 +503,10 @@ the lesson where it first appears.
 
 ## S
 
+- **Safety invariant** ([Lesson 54](chapters/54-unsafe-rust.md)): A condition
+  that the compiler cannot check automatically and that the programmer must
+  uphold (and document in a `// SAFETY:` comment) for an `unsafe` block to
+  avoid undefined behavior.
 - **Scope** ([Lesson 2](chapters/02-variables-and-mutability.md)): The region
   inside curly braces (`{ ... }`) where a variable binding is alive and usable.
 - **Scoped thread** ([Lesson 47](chapters/47-threads.md)): A thread launched
@@ -522,6 +534,9 @@ the lesson where it first appears.
   structure that owns or manages a pointer to heap data along with extra
   metadata or ownership rules (such as `Box<T>`, `Rc<T>`, `RefCell<T>`,
   `String`, and `Vec<T>`).
+- **Soundness** ([Lesson 54](chapters/54-unsafe-rust.md)): The property that a
+  safe API encapsulating `unsafe` code can never be made to trigger undefined
+  behavior by any safe caller, regardless of inputs or call order.
 - **Source error** ([Lesson 40](chapters/40-error-types.md)): The lower-level
   underlying error returned by `std::error::Error::source()` (or wired via
   `#[source]` / `#[from]` in `thiserror`) that caused a higher-level error.
@@ -615,6 +630,10 @@ the lesson where it first appears.
 
 ## U
 
+- **Undefined behavior** ([Lesson 54](chapters/54-unsafe-rust.md)): A violation
+  of Rust's memory or aliasing rules inside `unsafe` code (such as
+  dereferencing a null or dangling pointer) that invalidates compiler
+  assumptions and makes program behavior unpredictable.
 - **Unicode scalar value** ([Lesson 7](chapters/07-strings.md)): A single
   Unicode character represented by Rust's `char` type, encoded as 1 to 4 bytes
   in UTF-8.
@@ -624,6 +643,11 @@ the lesson where it first appears.
 - **Unit type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type `()`, representing no meaningful value; returned by statements and
   functions that omit `->`.
+- **Unsafe Rust** ([Lesson 54](chapters/54-unsafe-rust.md)): The small opt-in
+  subset of Rust unlocked by `unsafe` that permits five unchecked operations
+  (raw pointer dereference, calling `unsafe fn`, `static mut`, implementing
+  `unsafe trait`, and `union` field reads) without disabling the borrow checker
+  on safe references.
 - **UTF-8** ([Lesson 7](chapters/07-strings.md)): The variable-width text
   encoding used by all Rust strings (`&str` and `String`), storing each
   character in 1 to 4 bytes while keeping plain ASCII at 1 byte per character.

@@ -1,0 +1,46 @@
+[package]
+name = "l54-unsafe-rust"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# Lesson 54 teaches `unsafe` Rust directly, so it overrides the workspace's
+# `unsafe_code = "forbid"` lint while keeping every Clippy lint identical.
+# Every `unsafe` block in this package carries a `// SAFETY:` invariant comment
+# and is verified with Miri (`cargo xtask check-miri`).
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+checked_conversions = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+doc_markdown = "warn"
+explicit_deref_methods = "warn"
+flat_map_option = "warn"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+match_bool = "warn"
+match_same_arms = "warn"
+needless_continue = "warn"
+redundant_else = "warn"
+semicolon_if_nothing_returned = "warn"
+trivially_copy_pass_by_ref = "warn"
+uninlined_format_args = "warn"
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Raw pointer read/write: before = 10, after = 25",
+    "Custom split_at_mut: left = [1, 2], right = [3, 4, 5]",
+    "Swapped indices (1, 4): [10, 50, 30, 40, 20]",
+    "Checked unsafe read: index 2 = Some(30), index 9 = None",
+]

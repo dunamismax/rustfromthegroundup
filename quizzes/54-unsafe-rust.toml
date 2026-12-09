@@ -1,0 +1,82 @@
+lesson = "54-unsafe-rust"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0133"
+options = [
+  "Yes -- it prints `10` because `x` is clearly still alive",
+  "No -- fails with E0133 because dereferencing a raw pointer requires an `unsafe` block",
+  "No -- fails with E0596 because `x` is not declared `mut`",
+  "No -- fails with E0382 because `&raw const x` moves `x`",
+]
+correct_option = 1
+explanation = """
+Even when the pointer obviously points to a live local variable, `rustc` does
+not track lifetimes or validity for raw pointers (`*const T` / `*mut T`).
+Dereferencing `*p` outside an `unsafe` block always fails with `E0133`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = true
+answer = "raw pointers created\n"
+options = [
+  "No -- fails with E0133 because creating raw pointers requires `unsafe`",
+  "No -- fails with E0502 because you cannot have both `*const` and `*mut` pointers at once",
+  "Yes -- creating raw pointers is safe, and it prints `raw pointers created`",
+  "No -- fails with E0384 because `n` cannot be mutated through a raw pointer",
+]
+correct_option = 2
+explanation = """
+Creating raw pointers with `&raw const` and `&raw mut` is completely safe and
+does not require `unsafe`. Only dereferencing them (or doing unsafe pointer
+operations) requires an `unsafe` block.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0499"
+options = [
+  "Yes -- `unsafe` disables the borrow checker inside the block",
+  "No -- fails with E0499 because `unsafe` does NOT turn off the borrow checker on `&mut` references",
+  "No -- fails with E0133 because `println!` cannot run inside `unsafe`",
+  "Yes -- it prints `1 2`",
+]
+correct_option = 1
+explanation = """
+One of the biggest myths about Rust is that `unsafe` disables the borrow
+checker. It does not! Ordinary references (`&T` and `&mut T`) obey the exact
+same borrowing rules inside `unsafe { ... }` as outside, so two simultaneous
+`&mut` borrows of `v` still fail with `E0499`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "score = 45\n"
+options = [
+  "score = 40",
+  "score = 45",
+  "It fails to compile with E0384 because `p` is not declared `mut`",
+  "It panics at runtime",
+]
+correct_option = 1
+explanation = """
+The binding `p` itself is immutable (we never reassign `p` to a different
+address), while its type `*mut i32` permits mutating the `i32` it points to
+inside an `unsafe` block. Writing `*p += 5` updates `score` in place from `40`
+to `45`.
+"""

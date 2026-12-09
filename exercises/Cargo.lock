@@ -1034,6 +1034,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "x54-1-split-three-mut"
+version = "0.1.0"
+
+[[package]]
+name = "x54-2-unsafe-fn-wrapper"
+version = "0.1.0"
+
+[[package]]
+name = "x54-3-e0133-missing-unsafe"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

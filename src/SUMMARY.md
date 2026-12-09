@@ -76,6 +76,8 @@
 
 # Part 7: Under the Hood
 
+- [Lesson 54: Unsafe Rust](chapters/54-unsafe-rust.md)
+
 # Part 8: The Toolsmith Path
 
 ---
