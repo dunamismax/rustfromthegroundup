@@ -85,6 +85,9 @@ the lesson where it first appears.
 - **Closure** ([Lesson 32](chapters/32-closures.md)): An anonymous inline
   function (`|params| body`) that can capture variables from its surrounding
   scope and implements `Fn`, `FnMut`, and/or `FnOnce`.
+- **Command-line flag** ([Lesson 41](chapters/41-command-line-arguments.md)): A
+  named option passed to a program on the command line (such as `-r 3`,
+  `--repeat 3`, or `--numbered`).
 - **Comment** ([Lesson 1](chapters/01-hello-world.md)): Notes written inside
   source code for human readers that the compiler ignores (`//` for a line
   comment, `//!` at the top of a file for module documentation).
@@ -178,6 +181,9 @@ the lesson where it first appears.
 - **Exhaustiveness** ([Lesson 21](chapters/21-enums-and-match.md)): The
   compiler's requirement that a `match` expression cover every possible variant
   or value of the matched type (`E0004` when any case is missing).
+- **Exit code** ([Lesson 41](chapters/41-command-line-arguments.md)): The
+  integer status a program returns to the operating system when it terminates
+  (`0` for success; non-zero for errors or invalid usage).
 - **Expression** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   piece of code that evaluates to a value (such as `2 + 3`, a function call, or
   a `{ ... }` block ending without a semicolon).
@@ -187,6 +193,9 @@ the lesson where it first appears.
 - **Fat pointer** ([Lesson 14](chapters/14-slices.md)): A two-word reference
   (such as `&str` or `&[T]`) that stores both a memory address (`ptr`) and a
   length (`len`).
+- **Feature flag** ([Lesson 41](chapters/41-command-line-arguments.md)): An
+  optional capability declared by a crate in `Cargo.toml` and enabled by
+  dependents with `features = ["..."]` (such as `clap`'s `derive` feature).
 - **Field** ([Lesson 19](chapters/19-structs.md)): One named piece of data
   inside a `struct`, accessed with dot notation (`book.title`).
 - **Field init shorthand** ([Lesson 19](chapters/19-structs.md)): Writing just
@@ -355,6 +364,9 @@ the lesson where it first appears.
 - **Pointer** ([Lesson 10](chapters/10-stack-and-heap.md)): A memory address
   stored in a variable or header (such as a `String`'s `ptr` field on the
   stack) that points to where data lives in memory.
+- **Positional argument** ([Lesson 41](chapters/41-command-line-arguments.md)):
+  A command-line argument identified by its position rather than a `--flag`
+  name (such as the message in `echo-banner "hello"`).
 - **Pseudorandom number generator** ([Lesson 9](chapters/09-times-table-quiz.md)):
   An algorithm (such as a Linear Congruential Generator) that computes a
   repeatable sequence of seemingly random numbers from a starting seed.

@@ -57,6 +57,7 @@
 
 - [Lesson 39: Testing](chapters/39-testing.md)
 - [Lesson 40: Error Types](chapters/40-error-types.md)
+- [Lesson 41: Command-Line Arguments](chapters/41-command-line-arguments.md)
 
 # Part 6: Fearless Concurrency
 

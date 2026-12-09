@@ -1,0 +1,66 @@
+[package]
+name = "l41-command-line-arguments"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "valid-repeat-upper"
+kind = "valid"
+args = ["--repeat", "3", "--style", "upper", "--numbered", "hello rust"]
+exit_code = 0
+stdout_contains = [
+    "1: HELLO RUST",
+    "2: HELLO RUST",
+    "3: HELLO RUST",
+]
+
+[[package.metadata.course.run]]
+name = "default-args"
+kind = "valid"
+args = ["Rust"]
+exit_code = 0
+stdout_contains = [
+    "Rust",
+]
+
+[[package.metadata.course.run]]
+name = "help-flag"
+kind = "valid"
+args = ["--help"]
+exit_code = 0
+stdout_contains = [
+    "Usage:",
+    "--repeat",
+    "--style",
+    "--numbered",
+]
+
+[[package.metadata.course.run]]
+name = "invalid-repeat-zero"
+kind = "garbage"
+args = ["--repeat", "0", "hello"]
+exit_code = 2
+stderr_contains = [
+    "repeat count must be between 1 and 20",
+]
+
+[[package.metadata.course.run]]
+name = "unknown-flag"
+kind = "garbage"
+args = ["--not-a-flag", "hello"]
+exit_code = 2
+stderr_contains = [
+    "unexpected argument '--not-a-flag'",
+]

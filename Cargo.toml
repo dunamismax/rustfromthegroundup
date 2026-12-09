@@ -16,6 +16,7 @@ publish = false
 # Parts 1-4 use only the standard library (BUILD.md, D-10).
 # From Part 5 on, crates on the Q-3 allowlist are pinned with exact versions here.
 anyhow = "=1.0.105"
+clap = { version = "=4.6.10", features = ["derive"] }
 thiserror = "=2.0.21"
 
 [workspace.lints.rust]

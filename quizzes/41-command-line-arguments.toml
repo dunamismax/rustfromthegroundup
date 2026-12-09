@@ -1,0 +1,77 @@
+lesson = "41-command-line-arguments"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "first user arg = notes.txt\n"
+options = [
+  "first user arg = mytool",
+  "first user arg = notes.txt",
+  "first user arg = --verbose",
+  "Nothing -- `skip(1)` empties the slice",
+]
+correct_option = 1
+explanation = """
+In `std::env::args()`, index `0` is always the executable path or name
+(`"mytool"`). Skipping index `0` with `.skip(1)` yields `"notes.txt"` as the
+first user-supplied argument.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program panic?"
+snippet = "q2.rs"
+kind = "panic"
+panics = true
+panic_contains = "index out of bounds"
+options = [
+  "No -- it prints an empty string",
+  "Yes -- indexing `args[1]` panics when only the program name is present",
+  "No -- Rust pads `args` with `None`",
+  "It fails to compile with E0308",
+]
+correct_option = 1
+explanation = """
+When a user runs a program with no arguments, `args` has length 1 (just
+`args[0]`). Indexing `args[1]` directly panics at runtime; use `args.get(1)` or
+`clap` instead.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "key=repeat, val=3\n"
+options = [
+  "key=--repeat, val=3",
+  "key=repeat, val=3",
+  "missing",
+  "It fails to compile because `strip_prefix` returns a `Result`",
+]
+correct_option = 1
+explanation = """
+`strip_prefix(\"--\")` returns `Some(\"repeat=3\")`, and `split_once('=')` splits
+that slice into `(\"repeat\", \"3\")`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "user args = 0\n"
+options = [
+  "user args = 1",
+  "user args = 0",
+  "It panics because `args` is empty",
+  "It fails to compile because `env::args()` requires a type annotation",
+]
+correct_option = 1
+explanation = """
+Even when a binary is invoked with no command-line arguments, `std::env::args()`
+still yields 1 item (the executable path at index 0), so `.skip(1).count()` is
+`0`.
+"""

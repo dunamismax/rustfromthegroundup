@@ -46,6 +46,22 @@ allow = [
     { crate = "syn", reason = "Transitive dependency of thiserror (Q-3)" },
     { crate = "thiserror-impl", reason = "Transitive dependency of thiserror (Q-3)" },
     { crate = "unicode-ident", reason = "Transitive dependency of thiserror via syn/proc-macro2 (Q-3)" },
+    { crate = "anstream", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "anstyle", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "anstyle-parse", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "anstyle-query", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "anstyle-wincon", reason = "Transitive dependency of clap on Windows (Q-3)" },
+    { crate = "clap_builder", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "clap_derive", reason = "Transitive dependency of clap derive feature (Q-3)" },
+    { crate = "clap_lex", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "colorchoice", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "heck", reason = "Transitive dependency of clap_derive (Q-3)" },
+    { crate = "is_terminal_polyfill", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "once_cell_polyfill", reason = "Transitive dependency of clap on Windows (Q-3)" },
+    { crate = "strsim", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "utf8parse", reason = "Transitive dependency of clap (Q-3)" },
+    { crate = "windows-link", reason = "Transitive dependency of clap on Windows (Q-3)" },
+    { crate = "windows-sys", reason = "Transitive dependency of clap on Windows (Q-3)" },
 ]
 
 [sources]
