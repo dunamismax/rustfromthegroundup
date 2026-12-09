@@ -14,6 +14,9 @@ the lesson where it first appears.
 - **ANSI escape code** ([Lesson 44](chapters/44-build-your-own-grep.md)): A
   special character sequence starting with `\x1b[` (such as `\x1b[1;31m` for
   bold red and `\x1b[0m` to reset) that terminals interpret to style text.
+- **Arc** ([Lesson 49](chapters/49-shared-state.md)): "Atomically Reference
+  Counted" (`std::sync::Arc<T>`), the thread-safe smart pointer for sharing
+  ownership of a heap value across threads (`E0277` if you use `Rc<T>` instead).
 - **Argument** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   concrete value passed into a function call for one of its parameters (such as
   `6` and `4` in `area(6, 4)`).
@@ -32,6 +35,10 @@ the lesson where it first appears.
 - **At-binding** ([Lesson 26](chapters/26-patterns-in-depth.md)): Writing
   `name @ pattern` in a pattern so the compiler checks that a value matches
   `pattern` while simultaneously binding that value to `name`.
+- **Atomic** ([Lesson 49](chapters/49-shared-state.md)): A lock-free primitive
+  type in `std::sync::atomic` (such as `AtomicUsize` or `AtomicBool`) that
+  performs thread-safe updates using hardware atomic instructions and an
+  explicit memory `Ordering`.
 - **Attribute** ([Lesson 19](chapters/19-structs.md)): Metadata written in
   `#[...]` (or `#![...]`) attached to a Rust item or crate to instruct the
   compiler, such as `#[derive(Debug)]` or `#[test]`.
@@ -137,6 +144,10 @@ the lesson where it first appears.
 - **Dangling reference** ([Lesson 16](chapters/16-lifetimes-first-look.md)): A
   reference pointing at memory whose owner has already been freed; Rust's
   borrow checker prevents dangling references at compile time (`E0597`).
+- **Deadlock** ([Lesson 49](chapters/49-shared-state.md)): A runtime stall in
+  which two or more threads wait forever for locks held by one another; avoided
+  by keeping lock scopes short and acquiring multiple locks in a consistent
+  order.
 - **Deep copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Duplicating both
   a value's stack header and the heap memory it points to (as `String::clone()`
   does), creating two completely independent owners.
@@ -348,6 +359,10 @@ the lesson where it first appears.
   exclusive read-write reference (`&mut T`) that lets code modify a borrowed
   value in place; at most one mutable reference to a value may be active at a
   time (`E0499`, `E0502`).
+- **Mutex** ([Lesson 49](chapters/49-shared-state.md)): "Mutual Exclusion"
+  lock (`std::sync::Mutex<T>`) that owns the inner data `T` and grants
+  exclusive mutable access via a `MutexGuard` that unlocks automatically on
+  `Drop`.
 
 ## N
 
@@ -447,6 +462,9 @@ the lesson where it first appears.
   toolchain installer and version manager. It installs `rustc`, `cargo`,
   `rustfmt`, and `clippy`, and switches versions automatically when a project
   has a `rust-toolchain.toml`.
+- **RwLock** ([Lesson 49](chapters/49-shared-state.md)): "Reader-Writer Lock"
+  (`std::sync::RwLock<T>`) that allows any number of concurrent `.read()`
+  guards or one exclusive `.write()` guard at runtime.
 
 ## S
 

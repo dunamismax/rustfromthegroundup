@@ -1,0 +1,78 @@
+lesson = "49-shared-state"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "total = 40\n"
+options = [
+  "total = 40",
+  "total = 10",
+  "It fails to compile because `Mutex` cannot be mutated through `Arc`",
+  "The output varies randomly because of a data race",
+]
+correct_option = 0
+explanation = """
+`Arc<Mutex<i32>>` gives every thread shared ownership of the mutex, and
+`.lock()` provides exclusive `&mut i32` interior mutability. All 4 threads
+safely add 10 each, guaranteeing `total = 40`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes -- it prints `shared` because the `Rc` is only read, never mutated",
+  "No -- fails with E0277 because `Rc<String>` cannot be sent between threads safely",
+  "No -- fails with E0373 because `shared` is borrowed",
+  "No -- fails with E0382 because `Rc::clone` moved `a`",
+]
+correct_option = 1
+explanation = """
+Even when the inner `String` is read-only, cloning or dropping an `Rc` mutates
+its non-atomic reference count. Because `Rc<T>` does not implement `Send`,
+moving it into `thread::spawn` fails with `E0277`. Use `Arc<T>` instead.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "prev = 5, now = 6\n"
+options = [
+  "prev = 6, now = 6",
+  "prev = 5, now = 6",
+  "prev = 5, now = 5",
+  "It fails to compile because `count` is not declared `mut`",
+]
+correct_option = 1
+explanation = """
+`AtomicUsize::fetch_add` uses interior mutability (so `count` does not need
+`mut`) and returns the PREVIOUS value before adding (`5`), while the subsequent
+`load` sees the updated value (`6`).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "sum = 20\n"
+options = [
+  "sum = 20",
+  "It deadlocks because `r1` is still held when `r2` calls `.read()`",
+  "It fails to compile with E0499",
+  "It panics at runtime with a double-borrow error",
+]
+correct_option = 0
+explanation = """
+Unlike `Mutex::lock()`, `RwLock::read()` permits multiple simultaneous shared
+readers. Holding `r1` and `r2` at the same time succeeds without deadlocking
+and prints `10 + 10 = 20`.
+"""

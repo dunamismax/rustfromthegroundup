@@ -68,6 +68,7 @@
 
 - [Lesson 47: Threads](chapters/47-threads.md)
 - [Lesson 48: Channels](chapters/48-channels.md)
+- [Lesson 49: Shared State](chapters/49-shared-state.md)
 
 # Part 7: Under the Hood
 

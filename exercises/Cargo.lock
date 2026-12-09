@@ -867,6 +867,18 @@ name = "x48-3-channel-worker-pool"
 version = "0.1.0"
 
 [[package]]
+name = "x49-1-arc-mutex-histogram"
+version = "0.1.0"
+
+[[package]]
+name = "x49-2-ordered-lock-transfer"
+version = "0.1.0"
+
+[[package]]
+name = "x49-3-e0277-fix-rc-to-arc"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
