@@ -67,6 +67,13 @@ allow = [
     { crate = "serde_core", reason = "Transitive dependency of serde and serde_json (Q-3)" },
     { crate = "serde_derive", reason = "Transitive dependency of serde derive feature (Q-3)" },
     { crate = "zmij", reason = "Transitive dependency of serde_json (Q-3)" },
+    { crate = "bytes", reason = "Transitive dependency of tokio (Q-3)" },
+    { crate = "libc", reason = "Transitive dependency of tokio on Unix (Q-3)" },
+    { crate = "mio", reason = "Transitive dependency of tokio net/io (Q-3)" },
+    { crate = "pin-project-lite", reason = "Transitive dependency of tokio (Q-3)" },
+    { crate = "socket2", reason = "Transitive dependency of tokio net (Q-3)" },
+    { crate = "tokio-macros", reason = "Transitive dependency of tokio macros feature (Q-3)" },
+    { crate = "wasi", reason = "Transitive dependency of tokio/mio on WASI targets (Q-3)" },
 ]
 
 [sources]

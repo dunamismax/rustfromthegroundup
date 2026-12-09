@@ -1,0 +1,78 @@
+lesson = "51-async-basics"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "before\nafter\n"
+options = [
+  "before\ninside async\nafter",
+  "before\nafter",
+  "inside async\nbefore\nafter",
+  "It fails to compile because `_fut` is not awaited",
+]
+correct_option = 1
+explanation = """
+Rust futures are lazy: calling `say_hi()` creates a `Future` state machine
+without executing a single line of its body. Because `_fut` is never polled or
+`.await`ed, `"inside async"` is never printed.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "Ready(42)\n"
+options = [
+  "Pending",
+  "Ready(42)",
+  "42",
+  "It fails to compile because `async` blocks require Tokio to poll",
+]
+correct_option = 1
+explanation = """
+`async { 6 * 7 }` compiles into a standard `std::future::Future`. Polling it
+once with `Future::poll` and `Waker::noop()` drives it straight to completion
+and returns `Poll::Ready(42)`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0728"
+options = [
+  "Yes -- `.await` blocks the current thread until `compute()` finishes",
+  "No -- fails with E0728 because `.await` is only allowed inside `async` functions and blocks",
+  "No -- fails with E0308 because `main` returns `()`",
+  "Yes -- it prints `10`",
+]
+correct_option = 1
+explanation = """
+`.await` can only appear inside an `async fn` or `async` block (otherwise
+`rustc` rejects it with `E0728`). To run the top-level future from a normal
+`fn main()`, you hand it to a runtime such as `#[tokio::main]`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "len = 5\n"
+options = [
+  "len = 5",
+  "It fails to compile with E0373 because `word` is moved",
+  "len = 0",
+  "Pending",
+]
+correct_option = 0
+explanation = """
+Just like `move || ...` closures, `async move { ... }` takes ownership of the
+variables it captures (`word`), storing them inside the generated future state
+machine until it is polled.
+"""

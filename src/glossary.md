@@ -26,6 +26,9 @@ the lesson where it first appears.
 - **Assertion** ([Lesson 39](chapters/39-testing.md)): A runtime check
   (`assert!`, `assert_eq!`, `assert_ne!`) that panics with a diagnostic diff if
   an expected condition does not hold.
+- **Async runtime** ([Lesson 51](chapters/51-async-basics.md)): An executor
+  and I/O driver (such as `tokio`) that polls `Future`s and multiplexes many
+  async tasks onto a small pool of OS threads.
 - **Associated function** ([Lesson 20](chapters/20-methods.md)): Any function
   defined inside an `impl` block for a type; those without `self` are called
   with `Type::name(...)`.
@@ -131,6 +134,9 @@ the lesson where it first appears.
 - **Consuming adapter** ([Lesson 34](chapters/34-iterator-adapters.md)): An
   `Iterator` method (such as `collect`, `fold`, `sum`, or `count`) that drives
   `.next()` to completion and consumes the iterator to produce a final value.
+- **Cooperative scheduling** ([Lesson 51](chapters/51-async-basics.md)): The
+  scheduling model used by async runtimes where tasks yield control voluntarily
+  at `.await` points instead of being preempted by the OS kernel.
 - **Copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Automatic, cheap
   bitwise duplication on the stack for types with no heap ownership (numbers,
   `bool`, `char`, `&T`, and tuples/arrays containing only `Copy` types), leaving
@@ -244,6 +250,9 @@ the lesson where it first appears.
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
   block of code introduced with `fn`. Every runnable Rust program starts
   executing in its `main` function.
+- **Future** ([Lesson 51](chapters/51-async-basics.md)): A lazy state machine
+  implementing `std::future::Future` (produced by `async fn` or `async {}`)
+  that performs no work until polled via `.await` or an async runtime.
 
 ## G
 
@@ -542,6 +551,10 @@ the lesson where it first appears.
   `&T: Send`; `RefCell<T>` is not `Sync`, while `Mutex<T>` is).
 
 ## T
+
+- **Task** ([Lesson 51](chapters/51-async-basics.md)): A lightweight
+  asynchronous unit of execution spawned onto an async runtime with
+  `tokio::spawn`, requiring `Send + 'static` on a multi-threaded executor.
 
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
