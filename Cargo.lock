@@ -71,5 +71,9 @@ name = "l17-drop-and-cleanup"
 version = "0.1.0"
 
 [[package]]
+name = "l18-text-statistics"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

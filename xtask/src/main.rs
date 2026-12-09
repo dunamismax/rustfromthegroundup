@@ -226,3 +226,65 @@ fn run_site_verify(root: &Path) -> Result<(), String> {
     run_status("pnpm", &["run", "build"], &site_dir)?;
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::process::{RunSpec, TempDir, run_capped};
+    use std::time::Duration;
+
+    #[test]
+    fn lesson_18_has_no_redundant_clones() {
+        let root = workspace_root().expect("workspace root");
+        let tmp = TempDir::new("l18-clippy").expect("temp dir");
+        let target_str = tmp.path().to_string_lossy().into_owned();
+        let args: Vec<String> = [
+            "clippy",
+            "-p",
+            "l18-text-statistics",
+            "--all-targets",
+            "--locked",
+            "--target-dir",
+            &target_str,
+            "--",
+            "-D",
+            "warnings",
+            "-D",
+            "clippy::redundant_clone",
+        ]
+        .into_iter()
+        .map(String::from)
+        .collect();
+
+        let output = run_capped(&RunSpec {
+            program: Path::new("cargo"),
+            args: &args,
+            cwd: Some(&root),
+            stdin: &[],
+            timeout: Duration::from_secs(120),
+            max_output_bytes: 1024 * 1024,
+        })
+        .expect("cargo clippy invocation should run");
+
+        assert!(
+            output.exit_code == Some(0),
+            "l18-text-statistics failed clippy::redundant_clone:\n{}\n{}",
+            output.stdout,
+            output.stderr
+        );
+
+        let source = fs::read_to_string(root.join("lessons/18-text-statistics/src/main.rs"))
+            .expect("lesson 18 source should exist");
+        let code_lines_with_clone: Vec<&str> = source
+            .lines()
+            .filter(|line| {
+                let trimmed = line.trim();
+                !trimmed.starts_with("//") && trimmed.contains(".clone()")
+            })
+            .collect();
+        assert!(
+            code_lines_with_clone.is_empty(),
+            "Lesson 18 should not contain `.clone()` calls in code: {code_lines_with_clone:?}"
+        );
+    }
+}

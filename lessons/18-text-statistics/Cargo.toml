@@ -1,0 +1,50 @@
+[package]
+name = "l18-text-statistics"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = true
+
+[[package.metadata.course.run]]
+name = "valid-multiline-text"
+kind = "valid"
+stdin = "Rust owns memory cleanly.\nBorrowing and slices avoid extra clones!\n"
+exit_code = 0
+stdout_contains = [
+    "Lines: 2",
+    "Words: 10",
+    "Longest word: 'Borrowing' (9 chars)",
+    "Most common letter: 'o' (6)",
+]
+
+[[package.metadata.course.run]]
+name = "garbage-symbols-and-crlf"
+kind = "garbage"
+stdin = "!!! 12345 ???\r\n   ---   \r\n"
+exit_code = 0
+stdout_contains = [
+    "Lines: 2",
+    "Words: 4",
+    "Longest word: '12345' (5 chars)",
+    "Most common letter: (none)",
+]
+
+[[package.metadata.course.run]]
+name = "empty-eof"
+kind = "eof"
+stdin = ""
+exit_code = 0
+stdout_contains = [
+    "Lines: 0",
+    "Words: 0",
+    "Longest word: (none)",
+    "Most common letter: (none)",
+]

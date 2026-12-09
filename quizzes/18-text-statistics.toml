@@ -1,0 +1,81 @@
+lesson = "18-text-statistics"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "ownership\n"
+options = [
+  "ownership",
+  "rust",
+  "Nothing -- `longest` cannot return `&str` without cloning",
+  "Nothing -- fails with E0106 because `longest` needs `<'a>`",
+]
+correct_option = 0
+explanation = """
+`longest` takes a single `&str` reference and returns a `&str` sub-slice, so
+lifetime elision handles it automatically. Each word from `split_whitespace()`
+borrows directly from `text` with zero heap allocation, and `longest` returns
+`"ownership"`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0502"
+options = [
+  "Yes, it prints `ownership`",
+  "No -- fails with E0502 because `text.clear()` mutates `text` while the returned slice `best` still borrows it",
+  "No -- fails with E0505 because `text` was moved into `longest`",
+  "No -- fails with E0597 because `best` does not live long enough",
+]
+correct_option = 1
+explanation = """
+`best` is a `&str` slice pointing directly inside `text`'s heap buffer. Trying
+to call `text.clear()` (which needs `&mut text`) before `println!("{best}")`
+violates "many readers OR one writer" and fails with `E0502`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "3\n"
+options = [
+  "0",
+  "3",
+  "Nothing -- fails with E0596 because `counts` cannot be mutated through a slice",
+  "Nothing -- arrays must be moved into functions to be modified",
+]
+correct_option = 1
+explanation = """
+Passing `&mut counts` lends mutable access to the 26-element stack array so
+`tally_a` can increment `counts[0]` in place for the three `'a'` characters in
+`"Bananas!"` (total `3`), with zero heap allocation.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0515"
+options = [
+  "Yes, it prints `hello`",
+  "No -- fails with E0515 because `local` is dropped when `bad_slice` returns, so returning `&local[..]` would dangle",
+  "No -- fails with E0106 because `bad_slice` needs a lifetime annotation",
+  "No -- fails with E0382 because `local` was moved",
+]
+correct_option = 1
+explanation = """
+`local` is owned inside `bad_slice` and dropped the moment the function
+returns. Returning a reference `&local[..]` into a dropped local variable would
+produce a dangling reference, so the compiler rejects it with `E0515`. Return
+an owned `String` instead whenever a function creates new text.
+"""

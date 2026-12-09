@@ -25,6 +25,7 @@
 - [Lesson 15: Copy and Clone](chapters/15-copy-and-clone.md)
 - [Lesson 16: Lifetimes: First Look](chapters/16-lifetimes-first-look.md)
 - [Lesson 17: Drop and Cleanup](chapters/17-drop-and-cleanup.md)
+- [Lesson 18: Text Statistics](chapters/18-text-statistics.md)
 
 # Part 3: Modeling Data
 
