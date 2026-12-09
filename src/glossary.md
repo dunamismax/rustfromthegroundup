@@ -22,6 +22,9 @@ the lesson where it first appears.
   its final expression when there is no trailing semicolon.
 - **Boolean** ([Lesson 3](chapters/03-numbers-and-types.md)): The `bool` type,
   holding either `true` or `false`.
+- **Borrowing** ([Lesson 12](chapters/12-borrowing.md)): Creating a reference
+  (`&T`) to a value so another binding or function can read it temporarily
+  while the original variable keeps ownership.
 - **Bounds check** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Rust's
   automatic runtime check that an array index is less than `array.len()`,
   panicking immediately on out-of-bounds access instead of reading invalid
@@ -174,6 +177,9 @@ the lesson where it first appears.
 - **Range** ([Lesson 5](chapters/05-control-flow.md)): A sequence of
   consecutive numbers written `start..end` (excluding `end`) or `start..=end`
   (including `end`).
+- **Reference** ([Lesson 12](chapters/12-borrowing.md)): A non-owning pointer
+  (`&T`) that lets you access a value owned by another variable without taking
+  ownership of it.
 - **Return type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type written after `->` in a function signature declaring what kind of value
   the function hands back.
@@ -192,6 +198,9 @@ the lesson where it first appears.
 - **Shadowing** ([Lesson 2](chapters/02-variables-and-mutability.md)):
   Declaring a new variable with `let` using the same name as an earlier one,
   hiding the previous binding inside the current scope (even with a new type).
+- **Shared reference** ([Lesson 12](chapters/12-borrowing.md)): An immutable
+  reference (`&T`); any number of shared references to the same value may
+  coexist because none of them can mutate the data (`E0596`).
 - **Stack** ([Lesson 10](chapters/10-stack-and-heap.md)): A fast, last-in,
   first-out region of memory where fixed-size local variables and function
   call frames live and are automatically popped when a function returns.

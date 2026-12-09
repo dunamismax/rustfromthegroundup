@@ -1,0 +1,11 @@
+[package]
+name = "x12-3-e0596-fix-shared-borrow"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

@@ -47,5 +47,9 @@ name = "l11-ownership-and-moves"
 version = "0.1.0"
 
 [[package]]
+name = "l12-borrowing"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

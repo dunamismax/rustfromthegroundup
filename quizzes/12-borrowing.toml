@@ -1,0 +1,76 @@
+lesson = "12-borrowing"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0596"
+options = [
+  "Yes, it prints `Hello!`",
+  "No -- fails with E0596 because you cannot mutate through a shared `&String` reference",
+  "No -- fails with E0382 because `greeting` was moved into `append_bang`",
+  "Yes, because `greeting` was declared with `mut`",
+]
+correct_option = 1
+explanation = """
+Even when the owner (`greeting`) is `mut`, a shared reference `&greeting` is
+read-only. Calling `.push_str("!")` inside `append_bang(text: &String)` fails
+with `E0596` ("cannot borrow `*text` as mutable, as it is behind a `&` reference").
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "4 4 Rust\n"
+options = [
+  "4 4 Rust",
+  "Nothing -- fails with E0382 on the second call to `len_of(&word)`",
+  "Nothing -- fails with E0596 because `word` is borrowed twice",
+  "4 0 Rust",
+]
+correct_option = 0
+explanation = """
+Passing `&word` borrows `word` without moving ownership. You can pass `&word`
+as many times as you need, and `word` stays owned by `main` afterward.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "hi hi\n"
+options = [
+  "hi hi",
+  "Nothing -- only one reference to a `String` may exist at a time",
+  "Nothing -- fails with E0382 because `r1` moved `msg`",
+  "hi ",
+]
+correct_option = 0
+explanation = """
+Shared references (`&T`) are read-only, so Rust allows any number of them to
+exist at the exact same time (`r1` and `r2` both read `msg` safely).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "5 4\n"
+options = [
+  "5 4",
+  "Nothing -- fails with E0308 because `&owned` has type `&String`, not `&str`",
+  "Nothing -- fails with E0308 because `\"rust\"` is not a `String`",
+  "5 5",
+]
+correct_option = 0
+explanation = """
+When a function takes `&str`, Rust automatically converts `&String` into `&str`
+at the call site AND accepts string literals directly. That is why read-only
+text functions should take `&str` rather than `&String`.
+"""
