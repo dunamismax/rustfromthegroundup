@@ -20,6 +20,9 @@ the lesson where it first appears.
   path in an `if` / `else if` / `else` expression.
 - **Buffer** ([Lesson 6](chapters/06-reading-input.md)): A mutable container
   (such as `String::new()`) that holds data read from input.
+- **Byte** ([Lesson 7](chapters/07-strings.md)): An 8-bit unit of data (`u8`),
+  holding a whole number from `0` to `255`. UTF-8 encodes text as a sequence of
+  bytes.
 
 ## C
 
@@ -38,6 +41,9 @@ the lesson where it first appears.
 - **Compiler** ([Lesson 1](chapters/01-hello-world.md)): The program (`rustc`
   in Rust) that reads your human-readable source code, checks it for errors,
   and translates it into machine code your computer can execute.
+- **Concatenation** ([Lesson 7](chapters/07-strings.md)): Joining pieces of
+  text together into a `String`, using methods such as `push_str` and `push` or
+  the `format!` macro.
 - **Condition** ([Lesson 5](chapters/05-control-flow.md)): A `bool` expression
   tested by `if` or `while` to choose a branch or decide whether to keep
   repeating.
@@ -145,6 +151,8 @@ the lesson where it first appears.
 - **String literal** ([Lesson 1](chapters/01-hello-world.md)): Fixed text
   written directly in source code inside double quotes, such as
   `"Hello, World!"`.
+- **String slice** ([Lesson 7](chapters/07-strings.md)): A borrowed, read-only
+  view into UTF-8 text, written `&str`. String literals have type `&str`.
 
 ## T
 
@@ -164,9 +172,15 @@ the lesson where it first appears.
 
 ## U
 
+- **Unicode scalar value** ([Lesson 7](chapters/07-strings.md)): A single
+  Unicode character represented by Rust's `char` type, encoded as 1 to 4 bytes
+  in UTF-8.
 - **Unit type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type `()`, representing no meaningful value; returned by statements and
   functions that omit `->`.
+- **UTF-8** ([Lesson 7](chapters/07-strings.md)): The variable-width text
+  encoding used by all Rust strings (`&str` and `String`), storing each
+  character in 1 to 4 bytes while keeping plain ASCII at 1 byte per character.
 
 ## V
 

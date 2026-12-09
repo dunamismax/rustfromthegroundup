@@ -1,0 +1,79 @@
+lesson = "07-strings"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes, it prints c",
+  "Yes, it prints 99 (the ASCII byte for 'c')",
+  "No -- fails with E0277 because Rust strings cannot be indexed by an integer",
+  "No -- fails with E0384 because `word` is not mutable",
+]
+correct_option = 2
+explanation = """
+Rust strings are encoded in UTF-8, where one character can occupy 1 to 4 bytes.
+Indexing with `word[0]` could split a multi-byte character or hide an expensive
+scan, so Rust forbids integer indexing on `String` and `&str` with `E0277`.
+Use `.chars()`, `.bytes()`, or `.starts_with()` instead.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "5 4\n"
+options = [
+  "4 4",
+  "5 4",
+  "4 5",
+  "8 4",
+]
+correct_option = 1
+explanation = """
+In UTF-8, `'c'`, `'a'`, and `'f'` take 1 byte each, while `'é'` takes 2 bytes.
+`.len()` counts UTF-8 bytes (`1 + 1 + 1 + 2 = 5`), whereas `.chars().count()`
+counts Unicode scalar values (`4`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Hi, Rust!\n"
+options = [
+  "Hi, Rust!",
+  "Hi",
+  "Rust!Hi, ",
+  "Nothing -- `push_str` fails unless `s` starts empty",
+]
+correct_option = 0
+explanation = """
+`String::from("Hi")` creates a growable owned `String`. Marking it `mut` lets
+`.push_str(", Rust")` append a string slice and `.push('!')` append a single
+`char` in place.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "ada -> [ada]\n"
+options = [
+  "[ada] -> [ada]",
+  "ada -> [ada]",
+  "ada -> [ada",
+  "Nothing -- `format!` prints directly and returns `()`",
+]
+correct_option = 1
+explanation = """
+Unlike `println!`, `format!` returns a brand-new `String` without printing
+anything or changing the input values. `name` remains `"ada"` while `tagged`
+holds `"[ada]"`.
+"""
