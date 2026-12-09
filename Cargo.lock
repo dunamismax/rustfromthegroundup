@@ -103,5 +103,9 @@ name = "l25-hash-maps"
 version = "0.1.0"
 
 [[package]]
+name = "l26-patterns-in-depth"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

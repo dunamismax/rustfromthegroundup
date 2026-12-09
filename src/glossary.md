@@ -17,6 +17,9 @@ the lesson where it first appears.
 - **Associated function** ([Lesson 20](chapters/20-methods.md)): Any function
   defined inside an `impl` block for a type; those without `self` are called
   with `Type::name(...)`.
+- **At-binding** ([Lesson 26](chapters/26-patterns-in-depth.md)): Writing
+  `name @ pattern` in a pattern so the compiler checks that a value matches
+  `pattern` while simultaneously binding that value to `name`.
 - **Attribute** ([Lesson 19](chapters/19-structs.md)): Metadata written in
   `#[...]` (or `#![...]`) attached to a Rust item or crate to instruct the
   compiler, such as `#[derive(Debug)]` or `#[test]`.
@@ -201,6 +204,9 @@ the lesson where it first appears.
 - **Macro** ([Lesson 1](chapters/01-hello-world.md)): A code-generating
   construct in Rust, recognized by the `!` at the end of its name (such as
   `println!`). Macros expand into ordinary Rust code during compilation.
+- **Match guard** ([Lesson 26](chapters/26-patterns-in-depth.md)): An extra
+  `if condition` attached to a `match` arm that must evaluate to `true` for
+  that arm to be selected.
 - **Method** ([Lesson 20](chapters/20-methods.md)): An associated function in
   an `impl` block whose first parameter is a `self` receiver (`&self`,
   `&mut self`, or `self`), called with dot syntax (`value.method()`).
@@ -217,6 +223,9 @@ the lesson where it first appears.
 
 ## N
 
+- **Nested pattern** ([Lesson 26](chapters/26-patterns-in-depth.md)): A pattern
+  that destructures compound values (structs, tuples, enums) multiple layers
+  deep inside a single `match` arm or `let` binding.
 - **Newline** ([Lesson 1](chapters/01-hello-world.md)): The line-break
   character, written as `\n` inside a string literal, that moves subsequent text
   onto the next line.

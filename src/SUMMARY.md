@@ -36,6 +36,7 @@
 - [Lesson 23: Result and Errors](chapters/23-result-and-errors.md)
 - [Lesson 24: Vectors](chapters/24-vectors.md)
 - [Lesson 25: Hash Maps](chapters/25-hash-maps.md)
+- [Lesson 26: Patterns in Depth](chapters/26-patterns-in-depth.md)
 
 # Part 4: Abstraction
 

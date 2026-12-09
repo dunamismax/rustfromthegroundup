@@ -301,3 +301,15 @@ version = "0.1.0"
 [[package]]
 name = "x25-3-defaults-and-sorted-keys"
 version = "0.1.0"
+
+[[package]]
+name = "x26-1-destructure-and-nest"
+version = "0.1.0"
+
+[[package]]
+name = "x26-2-guards-and-at-bindings"
+version = "0.1.0"
+
+[[package]]
+name = "x26-3-matches-macro"
+version = "0.1.0"

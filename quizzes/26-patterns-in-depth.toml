@@ -1,0 +1,74 @@
+lesson = "26-patterns-in-depth"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "teen: 15\n"
+options = [
+  "child",
+  "teen: 15",
+  "other: 15",
+  "It fails to compile because `@` cannot bind ranges",
+]
+correct_option = 1
+explanation = """
+The `@` binding `n @ 13..=19` checks that `15` is in the inclusive range
+`13..=19` AND binds `n = 15` simultaneously, printing `teen: 15`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "odd: 7\n"
+options = [
+  "even: 7",
+  "odd: 7",
+  "none",
+  "It fails to compile because the first `Some(x)` arm covers all `Some` values",
+]
+correct_option = 1
+explanation = """
+The first arm matches `Some(7)`, evaluates its guard `7 % 2 == 0` (`false`),
+and moves on to the second arm `Some(x)`, which matches and prints `odd: 7`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "on x-axis at 9\n"
+options = [
+  "origin",
+  "on x-axis at 9",
+  "point (9, 0)",
+  "It fails to compile because `..` cannot be used with struct patterns",
+]
+correct_option = 1
+explanation = """
+`Point { x: 9, y: 0 }` does not match `x: 0, y: 0`, so `match` checks the
+second arm `Point { x, y: 0 }`, which matches with `x = 9` and prints
+`on x-axis at 9`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "true false\n"
+options = [
+  "true true",
+  "true false",
+  "false true",
+  "false false",
+]
+correct_option = 1
+explanation = """
+`matches!(Some(12), Some(n) if n > 10)` is `true` because `12 > 10`.
+`matches!(Some(4), Some(n) if n > 10)` is `false` because `4` fails the guard.
+"""
