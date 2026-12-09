@@ -15,12 +15,13 @@ The sister course to [C From The Ground Up](https://cfromthegroundup.com).
 
 </div>
 
-> **Status: in active development (Phase 0 tooling and Parts 1-4, Lessons 1-38, ready).** The
-> foundation, verification tooling (`cargo xtask verify`), mdBook skeleton, and
-> the full standard-library core language -- Part 1 (First Steps, Lessons 1-9),
+> **Status: in active development (Phase 0 tooling and Parts 1-5, Lessons 1-46, ready).** The
+> foundation, verification tooling (`cargo xtask verify`), mdBook skeleton, the
+> full standard-library core language -- Part 1 (First Steps, Lessons 1-9),
 > Part 2 (Ownership, Lessons 10-18), Part 3 (Modeling Data, Lessons 19-28), and
-> Part 4 (Abstraction, Lessons 29-38) -- are built and verified. Lessons 39-64
-> and the website are being built in the order [BUILD.md](BUILD.md) sets out.
+> Part 4 (Abstraction, Lessons 29-38) -- and Part 5 (Building Programs, Lessons
+> 39-46) are built and verified. Lessons 47-64 and the website are being built
+> in the order [BUILD.md](BUILD.md) sets out.
 
 ## Why another Rust course
 
