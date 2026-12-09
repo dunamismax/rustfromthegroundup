@@ -154,7 +154,7 @@ answered, record the answer here and, if it is a product decision, add a
 - [ ] **Phase 0 · Foundation, checks and the reference lesson.** Workspace, toolchain, lints, CI on three OSes, the `xtask` checks (run cases, compiler errors, exercises, quizzes, book), the mdBook skeleton, and lesson 1 built completely as the template.
 - [x] **Phase 1 · Parts 1 and 2: First Steps and Ownership** (lessons 2-18).
 - [x] **Phase 2 · Parts 3 and 4: Modeling Data and Abstraction** (lessons 19-38). **Public launch of the site follows this phase** (`Q-8`).
-- [ ] **Phase 3 · Parts 5 and 6: Building Programs and Fearless Concurrency** (lessons 39-53).
+- [x] **Phase 3 · Parts 5 and 6: Building Programs and Fearless Concurrency** (lessons 39-53).
 - [ ] **Phase 4 · Parts 7 and 8: Under the Hood and The Toolsmith Path** (lessons 54-64, capstone included).
 - [ ] **Phase W · rustfromthegroundup.com.** Starts once `P0.6` is done and runs alongside Phases 1-2: the site from the C course's `site/`, adapted for Cargo lessons, exercises, quizzes and compiler-error cards; production on `ubuntu-vm`; launch after Phase 2.
 - [ ] **Release · `v1.0.0`.** Every lesson, the site, the book and the [release checklist](#10-release-checklist).
@@ -362,21 +362,11 @@ language, and the site can launch (`Q-8`).
 **Goal:** lessons 39-53: real tools, real errors, real concurrency.
 
 **Exit criteria**
-- [ ] Lessons 1-53 meet the definition of done; CI green on three OSes.
+- [x] Lessons 1-53 meet the definition of done; CI green on three OSes (`verify` `48431472905` and `nightly` `48431471536` on `93766da`).
 - [x] Every crate used is on the `Q-3` allowlist, pinned, and passes
       `cargo deny`.
 
-- [ ] **P3.2 · Part 6 lessons 47-53** · Depends on: P3.1
-  - [x] Lessons 47-53 as in [the curriculum](#part-6--fearless-concurrency-lessons-47-53).
-  - [ ] Concurrency tests are deterministic: no sleeps used as
-        synchronisation; every wait has a timeout; run 100 times in a loop
-        in CI's nightly job without a failure.
-  - [ ] Lesson 53's integration test starts the server on a free port,
-        connects several clients and checks broadcast, nicknames and
-        disconnects, on all three OSes.
-  - Evidence: Lessons 47-53 committed individually (`db5f93f` Lesson 47 `47-threads` + `E0373` + C Lesson 30 bridge, `67c9acb` Lesson 48 `48-channels` with `mpsc` fan-in, bounded `sync_channel`, and fixed-size worker pool, `ccb5fdc` Lesson 49 `49-shared-state` + `E0277` `Rc`-not-`Send` + ordered-lock deadlock prevention, `3b15bd4` Lesson 50 `50-send-and-sync` with compile-time marker assertions and work-stealing parallel file analyzer + C Lesson 30 bridge, `4831a72` Lesson 51 `51-async-basics` pinning `tokio =1.54.1` and auditing its 7 transitive crates in `deny.toml`, `031cde6` Lesson 52 `52-async-networking` with TCP echo server/client, framing, silent-peer timeout test, `watch` graceful shutdown, and C Lesson 26 bridge, `b743ae8` multi-file Lesson 53 `53-chat-server` Part 6 project with `protocol`/`server`/`lib`/`main`/`tests/chat_integration.rs` + `.github/workflows/nightly.yml`). Local macOS passed 100/100 back-to-back iterations of all 7 Part 6 test suites (zero sleeps for synchronization, every wait bounded by timeout) and `cargo xtask verify` 9/9 (215 lesson unit/integration/doc tests, 19 `xtask` tests, 28 compile-fail examples, 159 exercises, 212 quiz questions, 96 run cases, 57 book pages / 2496 internal links, `cargo deny --locked check`).
-  - CI: pending 3-OS `verify.yml` run and `nightly.yml` 100x stress run on `b743ae8`+.
-  - Remaining: confirm 3-OS `verify.yml` (including Lesson 53's integration test on Linux, macOS, and Windows) and `nightly.yml` 100x loop pass in GitHub Actions, then tick/archive `P3.2` and close Phase 3.
+*(All steps `P3.1`-`P3.2` archived to `docs/build-history.md`.)*
 
 ---
 

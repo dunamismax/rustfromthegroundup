@@ -9,6 +9,21 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-09 (Phase 3 closed)
+
+### Phase 3 step completed (`P3.2`)
+
+- [x] **P3.2 · Part 6 lessons 47-53** · Depends on: P3.1
+  - [x] Lessons 47-53 as in [the curriculum](#part-6--fearless-concurrency-lessons-47-53).
+  - [x] Concurrency tests are deterministic: no sleeps used as
+        synchronisation; every wait has a timeout; run 100 times in a loop
+        in CI's nightly job without a failure.
+  - [x] Lesson 53's integration test starts the server on a free port,
+        connects several clients and checks broadcast, nicknames and
+        disconnects, on all three OSes.
+  - Evidence: Lessons 47-53 committed individually (`db5f93f` Lesson 47 `47-threads` + `E0373` + C Lesson 30 bridge, `67c9acb` Lesson 48 `48-channels` with `mpsc` fan-in, bounded `sync_channel`, and fixed-size worker pool, `ccb5fdc` Lesson 49 `49-shared-state` + `E0277` `Rc`-not-`Send` + ordered-lock deadlock prevention, `3b15bd4` Lesson 50 `50-send-and-sync` with compile-time marker assertions and work-stealing parallel file analyzer + C Lesson 30 bridge, `4831a72` Lesson 51 `51-async-basics` pinning `tokio =1.54.1` and auditing its 7 transitive crates in `deny.toml`, `031cde6` Lesson 52 `52-async-networking` with TCP echo server/client, framing, silent-peer timeout test, `watch` graceful shutdown, and C Lesson 26 bridge, `b743ae8` multi-file Lesson 53 `53-chat-server` Part 6 project with `protocol`/`server`/`lib`/`main`/`tests/chat_integration.rs` + `.github/workflows/nightly.yml`). Local macOS passed 100/100 back-to-back iterations of all 7 Part 6 test suites (zero sleeps for synchronization, every wait bounded by timeout) and `cargo xtask verify` 9/9 (215 lesson unit/integration/doc tests, 19 `xtask` tests, 28 compile-fail examples, 159 exercises, 212 quiz questions, 96 run cases, 57 book pages / 2496 internal links, `cargo deny --locked check`).
+  - CI: green (`verify` `48431472905` on `93766da`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed; `nightly` `48431471536` on `93766da`: 100/100 Part 6 concurrency stress iterations passed).
+
 ## 2026-12-09 (Part 5 verified on 3-OS CI)
 
 ### Phase 3 step completed (`P3.1`)
