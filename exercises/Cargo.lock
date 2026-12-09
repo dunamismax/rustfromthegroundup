@@ -843,6 +843,18 @@ name = "x46-3-filtered-task-view"
 version = "0.1.0"
 
 [[package]]
+name = "x47-1-parallel-chunk-sum"
+version = "0.1.0"
+
+[[package]]
+name = "x47-2-scoped-in-place-clamp"
+version = "0.1.0"
+
+[[package]]
+name = "x47-3-e0373-fix-spawn-move"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

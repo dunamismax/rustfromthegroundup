@@ -1,0 +1,24 @@
+error[E0373]: closure may outlive the current function, but it borrows `numbers`, which is owned by the current function
+  --> E0373-closure-may-outlive-value.rs:17:32
+   |
+17 |     let handle = thread::spawn(|| {
+   |                                ^^ may outlive borrowed value `numbers`
+18 |         println!("Numbers from thread: {numbers:?}");
+   |                                         ------- `numbers` is borrowed here
+   |
+note: function requires argument type to outlive `'static`
+  --> E0373-closure-may-outlive-value.rs:17:18
+   |
+17 |       let handle = thread::spawn(|| {
+   |  __________________^
+18 | |         println!("Numbers from thread: {numbers:?}");
+19 | |     });
+   | |______^
+help: to force the closure to take ownership of `numbers` (and any other referenced variables), use the `move` keyword
+   |
+17 |     let handle = thread::spawn(move || {
+   |                                ++++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0373`.

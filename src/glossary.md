@@ -268,6 +268,12 @@ the lesson where it first appears.
   `Iterator` method (such as `map`, `filter`, `enumerate`, or `zip`) that wraps
   an iterator to produce a new iterator without doing work until consumed.
 
+## J
+
+- **Join handle** ([Lesson 47](chapters/47-threads.md)): The `JoinHandle<T>`
+  returned by `std::thread::spawn` (or `Scope::spawn`); calling `.join()` waits
+  for the thread to finish and returns `thread::Result<T>`.
+
 ## L
 
 - **Lazy evaluation** ([Lesson 34](chapters/34-iterator-adapters.md)): Deferring
@@ -437,6 +443,9 @@ the lesson where it first appears.
 
 - **Scope** ([Lesson 2](chapters/02-variables-and-mutability.md)): The region
   inside curly braces (`{ ... }`) where a variable binding is alive and usable.
+- **Scoped thread** ([Lesson 47](chapters/47-threads.md)): A thread launched
+  inside `std::thread::scope` that is guaranteed to finish before the scope
+  returns, allowing it to borrow non-`'static` stack data safely.
 - **Seed** ([Lesson 9](chapters/09-times-table-quiz.md)): The starting integer
   passed into a pseudorandom number generator; using the same seed always
   reproduces the exact same sequence of numbers.
@@ -501,6 +510,9 @@ the lesson where it first appears.
 - **Test harness** ([Lesson 39](chapters/39-testing.md)): The test runner
   compiled automatically by `cargo test` to discover, execute, filter, and
   report unit, integration, and doc tests.
+- **Thread** ([Lesson 47](chapters/47-threads.md)): An independent path of
+  execution scheduled by the operating system; spawned in Rust via
+  `std::thread::spawn` or `std::thread::scope`.
 - **Token** ([Lesson 38](chapters/38-expression-calculator.md)): One atomic
   unit produced by a lexer from raw text (such as a number, operator, or
   parenthesis) before parsing.

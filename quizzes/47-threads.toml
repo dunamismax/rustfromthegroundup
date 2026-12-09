@@ -1,0 +1,79 @@
+lesson = "47-threads"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "sum = 15\n"
+options = [
+  "sum = 15",
+  "sum = 0",
+  "It fails to compile with E0373 because `nums` is moved",
+  "It prints nothing because `join()` drops the return value",
+]
+correct_option = 0
+explanation = """
+The `move` closure takes ownership of `nums` and returns its sum (`15`) as the
+thread's result. Calling `handle.join()` waits for the thread to finish and
+returns `Ok(15)`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0373"
+options = [
+  "Yes -- it prints `hi` because `handle.join()` runs before `msg` is dropped",
+  "No -- fails with E0373 because `thread::spawn` requires `'static` and the closure borrows `msg`",
+  "No -- fails with E0382 because `msg` was moved twice",
+  "No -- fails with E0596 because `msg` is not mutable",
+]
+correct_option = 1
+explanation = """
+Even though `handle.join()` is called on the next line, `thread::spawn`'s type
+signature requires `F: 'static` because the compiler checks thread lifetimes
+through types, not control flow. Add `move` (or switch to `thread::scope`) to
+fix `E0373`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "total = 21, len = 6\n"
+options = [
+  "total = 21, len = 6",
+  "It fails to compile with E0373 because scoped threads cannot borrow `data`",
+  "It fails to compile with E0382 because `data` is moved into the first thread",
+  "total = 15, len = 6",
+]
+correct_option = 0
+explanation = """
+`std::thread::scope` guarantees every thread spawned on `s` finishes before
+`scope` returns, so both scoped threads can borrow `&data[..3]` and `&data[3..]`
+directly from the stack, and `data` remains usable afterward (`len = 6`).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "[2, 4, 30, 40]\n"
+options = [
+  "[2, 4, 30, 40]",
+  "[1, 2, 3, 4]",
+  "It fails to compile with E0499 because two threads borrow `arr` mutably",
+  "It panics at runtime with a data race error",
+]
+correct_option = 0
+explanation = """
+`split_at_mut(2)` divides `arr` into two disjoint `&mut [i32]` slices (`[1, 2]`
+and `[3, 4]`). Because those slices do not overlap, the borrow checker allows
+two scoped threads to mutate them in parallel with zero locking.
+"""

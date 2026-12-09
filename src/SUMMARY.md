@@ -66,6 +66,8 @@
 
 # Part 6: Fearless Concurrency
 
+- [Lesson 47: Threads](chapters/47-threads.md)
+
 # Part 7: Under the Hood
 
 # Part 8: The Toolsmith Path
