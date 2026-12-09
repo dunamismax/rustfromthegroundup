@@ -115,5 +115,9 @@ name = "l28-contact-book"
 version = "0.1.0"
 
 [[package]]
+name = "l29-generics"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

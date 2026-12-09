@@ -42,6 +42,8 @@
 
 # Part 4: Abstraction
 
+- [Lesson 29: Generics](chapters/29-generics.md)
+
 # Part 5: Building Programs
 
 # Part 6: Fearless Concurrency

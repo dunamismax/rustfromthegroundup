@@ -1,0 +1,80 @@
+lesson = "29-generics"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "(2, 1) (\"b\", \"a\")\n"
+options = [
+  "(1, 2) (\"a\", \"b\")",
+  "(2, 1) (\"b\", \"a\")",
+  "It fails to compile because `swap_pair` cannot be called with both `i32` and `&str`",
+  "It fails to compile because `swap_pair` requires a turbofish annotation",
+]
+correct_option = 1
+explanation = """
+Rust infers `T = i32` on the first call and `T = &str` on the second call,
+generating a specialized monomorphized copy of `swap_pair` for each concrete
+type.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints `1 two`",
+  "No -- fails with E0308 because `SamePair<T>` uses one type parameter `T`, so both fields must have the same type",
+  "No -- fails with E0277 because `&str` cannot be stored in a generic struct",
+  "No -- fails with E0382 because `1` is moved before `\"two\"`",
+]
+correct_option = 1
+explanation = """
+Because `SamePair<T>` declares only one type parameter `T`, the first field `1`
+fixes `T` as an integer type, so passing `\"two\"` (`&str`) for the second field
+is a type mismatch (`E0308`). To allow two different types, declare two type
+parameters: `struct Pair<A, B>(A, B);`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0599"
+options = [
+  "Yes, it prints `false`",
+  "No -- fails with E0599 because `is_positive` is only implemented on `Tagged<i32>`, not `Tagged<&str>`",
+  "No -- fails with E0308 because `&str` cannot be compared with `0`",
+  "No -- fails with E0616 because `value` is private",
+]
+correct_option = 1
+explanation = """
+`impl Tagged<i32>` defines `is_positive` exclusively for `Tagged<i32>`. Calling
+it on a `Tagged<&str>` fails with `E0599` (no method named `is_positive` found
+for `Tagged<&str>`).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "left=hi right=true\n"
+options = [
+  "left=10 right=true",
+  "left=hi right=3.5",
+  "left=hi right=true",
+  "It fails to compile because `p1` and `p2` have different types",
+]
+correct_option = 2
+explanation = """
+`Pair<A, B>::mix<C, D>` declares its own type parameters `<C, D>` for `other`,
+so `p1` (`Pair<&str, i32>`) and `p2` (`Pair<f64, bool>`) can have completely
+different field types. `mix` keeps `self.left` (`\"hi\"`) and `other.right` (`true`).
+"""

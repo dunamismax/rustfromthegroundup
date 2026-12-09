@@ -154,6 +154,12 @@ the lesson where it first appears.
   block of code introduced with `fn`. Every runnable Rust program starts
   executing in its `main` function.
 
+## G
+
+- **Generic** ([Lesson 29](chapters/29-generics.md)): A function, struct,
+  enum, or `impl` block parameterized over one or more placeholder type
+  parameters (such as `<T>`) so one definition works for many concrete types.
+
 ## H
 
 - **Hash map** ([Lesson 25](chapters/25-hash-maps.md)): A heap-allocated
@@ -216,6 +222,9 @@ the lesson where it first appears.
 - **Module path** ([Lesson 27](chapters/27-modules-and-visibility.md)): A
   `::`-separated route to an item inside the module tree, such as
   `crate::catalog::Item` or `super::helper`.
+- **Monomorphization** ([Lesson 29](chapters/29-generics.md)): The compile-time
+  process in which Rust generates specialized machine code for each concrete
+  type passed to a generic function or type, giving generics zero runtime cost.
 - **Move** ([Lesson 11](chapters/11-ownership-and-moves.md)): Transferring
   ownership of a value (such as a `String`) from one variable or function to
   another, invalidating the previous binding so it cannot be used again
@@ -369,6 +378,9 @@ the lesson where it first appears.
   `: Type` explicitly on a variable or constant, such as `let count: u8 = 200;`.
 - **Type inference** ([Lesson 3](chapters/03-numbers-and-types.md)): The
   compiler's ability to deduce a value's type automatically from context.
+- **Type parameter** ([Lesson 29](chapters/29-generics.md)): A placeholder type
+  name declared in angle brackets (such as `<T>` or `<A, B>`) on a generic
+  function, struct, enum, or `impl` block.
 
 ## U
 
