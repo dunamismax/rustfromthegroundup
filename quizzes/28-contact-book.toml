@@ -1,0 +1,77 @@
+lesson = "28-contact-book"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "Some(\"555-0101\") None\n"
+options = [
+  "Some(\"555-0101\") Some(\"555-0101\")",
+  "Some(\"555-0101\") None",
+  "None None",
+  "It panics on the second `remove`",
+]
+correct_option = 1
+explanation = """
+The first `book.remove("ada")` removes `"ada"` and returns `Some("555-0101")`.
+Because `"ada"` is now gone, the second `book.remove("ada")` returns `None`
+without panicking.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "updated to 555-9999\n"
+options = [
+  "updated to 555-0101",
+  "updated to 555-9999",
+  "not found",
+  "It fails to compile because `get_mut` returns an immutable reference",
+]
+correct_option = 1
+explanation = """
+`contacts.get_mut("ada")` returns `Option<&mut Contact>`. Inside `if let Some(c)`,
+assigning `c.phone = String::from("555-9999")` mutates the stored `Contact` in
+place inside the `HashMap`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0616"
+options = [
+  "Yes, it prints `0`",
+  "No -- fails with E0616 because `entries` is a private field of `book::ContactBook`",
+  "No -- fails with E0603 because `ContactBook` is private",
+  "No -- fails with E0599 because `HashMap` has no `len` method",
+]
+correct_option = 1
+explanation = """
+Even though `pub struct ContactBook` is public, its `entries` field has no
+`pub`, so external code (`main`) cannot read `cb.entries` directly (`E0616`).
+Add a `pub fn len(&self) -> usize` method on `ContactBook` instead.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "find: ada\n"
+options = [
+  "quit",
+  "find: ada",
+  "err",
+  "It fails to compile because `Command` variants are private",
+]
+correct_option = 1
+explanation = """
+`"find ada"` splits into `("find", "ada")`, producing `Ok(Command::Find("ada"))`,
+which matches the `Ok(Command::Find(name))` nested pattern and prints `find: ada`.
+"""

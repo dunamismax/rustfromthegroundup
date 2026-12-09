@@ -325,3 +325,15 @@ version = "0.1.0"
 [[package]]
 name = "x27-3-e0616-fix-private-field"
 version = "0.1.0"
+
+[[package]]
+name = "x28-1-contact-book-crud"
+version = "0.1.0"
+
+[[package]]
+name = "x28-2-command-parser"
+version = "0.1.0"
+
+[[package]]
+name = "x28-3-sorted-prefix-search"
+version = "0.1.0"

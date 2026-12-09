@@ -38,6 +38,7 @@
 - [Lesson 25: Hash Maps](chapters/25-hash-maps.md)
 - [Lesson 26: Patterns in Depth](chapters/26-patterns-in-depth.md)
 - [Lesson 27: Modules and Visibility](chapters/27-modules-and-visibility.md)
+- [Lesson 28: Contact Book](chapters/28-contact-book.md)
 
 # Part 4: Abstraction
 

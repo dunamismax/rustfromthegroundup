@@ -1,0 +1,11 @@
+[package]
+name = "x28-1-contact-book-crud"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

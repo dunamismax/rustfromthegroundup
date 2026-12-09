@@ -111,5 +111,9 @@ name = "l27-modules-and-visibility"
 version = "0.1.0"
 
 [[package]]
+name = "l28-contact-book"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

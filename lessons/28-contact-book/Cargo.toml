@@ -1,0 +1,68 @@
+[package]
+name = "l28-contact-book"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = true
+
+[[package.metadata.course.run]]
+name = "valid-crud-session"
+kind = "valid"
+stdin = "add Ada Lovelace | 555-0101 | ada@example.com\nadd Grace Hopper | 555-0102 | grace@example.com\nfind ada lovelace\nedit Ada Lovelace | 555-0199 | ada@analytical.org\nlist\ndelete Grace Hopper\nlist\nquit\n"
+exit_code = 0
+stdout_contains = [
+    "Contact Book (type 'help' for commands, 'quit' to exit)",
+    "Added: Ada Lovelace",
+    "Added: Grace Hopper",
+    "Found: Ada Lovelace | 555-0101 | ada@example.com",
+    "Updated: Ada Lovelace",
+    "Contacts (2):",
+    "  - Ada Lovelace | 555-0199 | ada@analytical.org",
+    "  - Grace Hopper | 555-0102 | grace@example.com",
+    "Deleted: Grace Hopper",
+    "Contacts (1):",
+    "Goodbye!",
+]
+
+[[package.metadata.course.run]]
+name = "garbage-and-crlf-recovery"
+kind = "garbage"
+stdin = "\r\nunknown command\r\nadd missing-pipes\r\nadd Ada | 555-0101 | ada@example.com\r\nadd ada | 555-9999 | dup@example.com\r\nedit Nobody | 555-0000 | x@y.com\r\ndelete Nobody\r\nfind Nobody\r\nquit\r\n"
+exit_code = 0
+stdout_contains = [
+    "Error: unknown command",
+    "Error: add requires",
+    "Added: Ada",
+    "Error: contact 'ada' already exists",
+    "Error: contact 'Nobody' not found",
+    "Not found: Nobody",
+    "Goodbye!",
+]
+
+[[package.metadata.course.run]]
+name = "immediate-eof"
+kind = "eof"
+stdin = ""
+exit_code = 0
+stdout_contains = [
+    "Contact Book",
+    "Goodbye!",
+]
+
+[[package.metadata.course.run]]
+name = "eof-after-add"
+kind = "eof"
+stdin = "add Kai | 555-0155 | kai@example.com\n"
+exit_code = 0
+stdout_contains = [
+    "Added: Kai",
+    "Goodbye!",
+]
