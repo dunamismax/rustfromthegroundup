@@ -1,0 +1,4 @@
+Rust files close automatically on drop.
+
+BufReader reduces system calls.
+Paths work cleanly across operating systems.

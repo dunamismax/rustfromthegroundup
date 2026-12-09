@@ -707,3 +707,15 @@ version = "0.1.0"
 dependencies = [
  "clap",
 ]
+
+[[package]]
+name = "x42-1-path-helpers"
+version = "0.1.0"
+
+[[package]]
+name = "x42-2-buffered-line-filter"
+version = "0.1.0"
+
+[[package]]
+name = "x42-3-safe-file-stats"
+version = "0.1.0"

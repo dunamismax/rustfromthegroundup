@@ -1,0 +1,52 @@
+[package]
+name = "l42-files-and-io"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "self-contained-demo"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "=== 1. Path and PathBuf ===",
+    "file_name: report.txt",
+    "extension: txt",
+    "with_extension: report.csv",
+    "=== 2. Writing with BufWriter + flush() ===",
+    "wrote 4 lines",
+    "=== 3. Reading line by line with BufReader ===",
+    "total lines: 4, non-empty: 3, words: 13",
+]
+
+[[package.metadata.course.run]]
+name = "read-real-sample-file"
+kind = "valid"
+args = ["lessons/42-files-and-io/samples/notes.txt"]
+exit_code = 0
+stdout_contains = [
+    "file_name: notes.txt",
+    "extension: txt",
+    "total lines: 4, non-empty: 3, words: 16",
+]
+
+[[package.metadata.course.run]]
+name = "missing-file-error"
+kind = "garbage"
+args = ["lessons/42-files-and-io/samples/does-not-exist.txt"]
+exit_code = 1
+stderr_contains = [
+    "failed to open",
+    "does-not-exist.txt",
+]

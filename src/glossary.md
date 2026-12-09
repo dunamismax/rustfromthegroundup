@@ -58,6 +58,9 @@ the lesson where it first appears.
   path in an `if` / `else if` / `else` expression.
 - **Buffer** ([Lesson 6](chapters/06-reading-input.md)): A mutable container
   (such as `String::new()`) that holds data read from input.
+- **Buffered I/O** ([Lesson 42](chapters/42-files-and-io.md)): Wrapping a
+  `Read` or `Write` handle in `BufReader` or `BufWriter` so small reads and
+  writes are batched in memory instead of making one OS system call per piece.
 - **Byte** ([Lesson 7](chapters/07-strings.md)): An 8-bit unit of data (`u8`),
   holding a whole number from `0` to `255`. UTF-8 encodes text as a sequence of
   bytes.
@@ -203,6 +206,9 @@ the lesson where it first appears.
   variable or parameter with the same name.
 - **Floating-point** ([Lesson 3](chapters/03-numbers-and-types.md)): A number
   with a fractional part, stored as `f32` or `f64` (default).
+- **Flush** ([Lesson 42](chapters/42-files-and-io.md)): Forcing any bytes
+  sitting in a `BufWriter`'s memory buffer out to the underlying file or stream
+  via `.flush()?` so write errors are caught immediately.
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
   block of code introduced with `fn`. Every runnable Rust program starts
   executing in its `main` function.
@@ -358,6 +364,9 @@ the lesson where it first appears.
 - **Parsing** ([Lesson 6](chapters/06-reading-input.md)): Converting text (such
   as `"42"`) into a typed value (such as the `i32` integer `42`) using
   `.parse::<T>()`.
+- **Path** ([Lesson 42](chapters/42-files-and-io.md)): A filesystem location
+  represented portably by `&Path` (borrowed) or `PathBuf` (owned), joined with
+  `.join(...)` instead of hard-coded slashes.
 - **Pattern matching** ([Lesson 6](chapters/06-reading-input.md)): Inspecting a
   value with `match` and running the arm whose pattern matches its shape (such
   as `Ok(value)` or `Err(_)`).

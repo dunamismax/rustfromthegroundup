@@ -1,0 +1,76 @@
+lesson = "42-files-and-io"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "name=app.log ext=log\n"
+options = [
+  "name=logs/app.log ext=.log",
+  "name=app.log ext=log",
+  "name=app ext=log",
+  "name=app.log ext=.log",
+]
+correct_option = 1
+explanation = """
+`Path::file_name()` returns the final path component (`"app.log"`), and
+`Path::extension()` returns the extension *without* the leading dot (`"log"`).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "report.csv\n"
+options = [
+  "report.txt.csv",
+  "report.csv",
+  "report.txt",
+  "It fails to compile because `Path` is immutable",
+]
+correct_option = 1
+explanation = """
+`Path::with_extension("csv")` returns a new `PathBuf` with the existing
+extension (`txt`) *replaced* by `csv`, yielding `report.csv` (not
+`report.txt.csv`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "before=0 after=5\n"
+options = [
+  "before=5 after=5",
+  "before=0 after=5",
+  "before=0 after=0",
+  "before=5 after=10",
+]
+correct_option = 1
+explanation = """
+`BufWriter` holds small writes in its internal buffer without writing to the
+underlying sink yet, so `writer.get_ref().len()` is `0` before `flush()`.
+Calling `flush()` pushes all 5 buffered bytes (`"hello"`) into the underlying
+`Vec<u8>`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "not found\n"
+options = [
+  "It panics immediately inside `File::open`",
+  "not found",
+  "other error",
+  "opened",
+]
+correct_option = 1
+explanation = """
+`File::open` returns `io::Result<File>` instead of panicking on missing files.
+When the file does not exist, `err.kind()` is `io::ErrorKind::NotFound`.
+"""
