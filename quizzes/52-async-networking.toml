@@ -1,0 +1,77 @@
+lesson = "52-async-networking"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "ephemeral = true\n"
+options = [
+  "ephemeral = true",
+  "ephemeral = false",
+  "It panics because port 0 is illegal",
+  "It fails to compile because port 0 requires root privileges",
+]
+correct_option = 0
+explanation = """
+Binding `127.0.0.1:0` asks the operating system to pick any currently free
+ephemeral port on localhost, so `listener.local_addr()?.port()` is always a
+nonzero port number (`port > 0`).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "hello (5)\n"
+options = [
+  "hello (6)",
+  "hello (5)",
+  "hello\r (6)",
+  "hello\r\n (7)",
+]
+correct_option = 1
+explanation = """
+`trim_end_matches(['\\r', '\\n'])` removes both carriage returns (`\\r`) and
+newlines (`\\n`), handling Windows CRLF (`\\r\\n`) and Unix LF (`\\n`) line
+endings identically without trimming intentional spaces inside the message.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "frame = \"hello\" (5)\n"
+options = [
+  "frame = \"hel\" (3)",
+  "frame = \"hello\" (5)",
+  "frame = \"hello\\nwor\" (9)",
+  "It fails to compile because `BufReader` needs a real `TcpStream`",
+]
+correct_option = 1
+explanation = """
+Even when TCP delivers bytes in arbitrary chunks (`"hel"` then `"lo\\nwor"`),
+`BufReader::read_line` buffers across reads and returns exactly up to the first
+`\\n`, giving the complete framed message `"hello"`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "timed_out = true\n"
+options = [
+  "timed_out = true",
+  "timed_out = false",
+  "It panics because `io::Error::new` expects an OS error code",
+  "It fails to compile because `ErrorKind` does not implement `PartialEq`",
+]
+correct_option = 0
+explanation = """
+Constructing `io::Error::new(io::ErrorKind::TimedOut, ...)` lets async clients
+report `tokio::time::timeout` expirations through the standard `io::Result<T>`
+type so callers can inspect `err.kind() == io::ErrorKind::TimedOut`.
+"""

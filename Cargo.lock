@@ -364,6 +364,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "l52-async-networking"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"

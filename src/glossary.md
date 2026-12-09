@@ -210,6 +210,9 @@ the lesson where it first appears.
 - **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
   signal (`Ok(0)` bytes read from `read_line`) indicating that no more input
   will arrive.
+- **Ephemeral port** ([Lesson 52](chapters/52-async-networking.md)): An unused
+  local TCP/UDP port chosen automatically by the operating system when binding
+  port `0` (such as `127.0.0.1:0`), preventing port collisions in tests.
 - **Error chain** ([Lesson 40](chapters/40-error-types.md)): The linked sequence
   of errors from a high-level context error down through each `.source()` to
   the underlying root cause.
@@ -247,6 +250,9 @@ the lesson where it first appears.
 - **Flush** ([Lesson 42](chapters/42-files-and-io.md)): Forcing any bytes
   sitting in a `BufWriter`'s memory buffer out to the underlying file or stream
   via `.flush()?` so write errors are caught immediately.
+- **Framing** ([Lesson 52](chapters/52-async-networking.md)): Defining message
+  boundaries (such as newline-terminated lines or length prefixes) on top of a
+  continuous byte stream like TCP.
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
   block of code introduced with `fn`. Every runnable Rust program starts
   executing in its `main` function.
@@ -259,6 +265,9 @@ the lesson where it first appears.
 - **Generic** ([Lesson 29](chapters/29-generics.md)): A function, struct,
   enum, or `impl` block parameterized over one or more placeholder type
   parameters (such as `<T>`) so one definition works for many concrete types.
+- **Graceful shutdown** ([Lesson 52](chapters/52-async-networking.md)):
+  Coordinating a server's exit (e.g. via `tokio::sync::watch`) so it stops
+  accepting new connections and waits for active handlers to finish cleanly.
 
 ## H
 
@@ -555,6 +564,9 @@ the lesson where it first appears.
 - **Task** ([Lesson 51](chapters/51-async-basics.md)): A lightweight
   asynchronous unit of execution spawned onto an async runtime with
   `tokio::spawn`, requiring `Send + 'static` on a multi-threaded executor.
+- **TCP** ([Lesson 52](chapters/52-async-networking.md)): "Transmission Control
+  Protocol", a reliable, ordered, connection-oriented byte stream accessed in
+  Tokio via `TcpListener` and `TcpStream`.
 
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program

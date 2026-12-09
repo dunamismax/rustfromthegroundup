@@ -998,6 +998,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "x52-1-framed-line-codec"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
+name = "x52-2-uppercase-tcp-server"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
+name = "x52-3-timed-tcp-client"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
