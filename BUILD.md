@@ -26,13 +26,13 @@ handoff entries. Agents do not read that file during normal work.
 
 | | |
 | --- | --- |
-| **Current phase** | [Phase 2](#phase-2--parts-3-and-4-modeling-data-and-abstraction): Parts 3 and 4 complete locally (`P2.1` confirmed on 3-OS CI and archived; Lessons 29-38 / `P2.2` and Parts 3-4 review `P2.3` ticked locally, awaiting 3-OS CI confirmation to close Phase 2; `P0.5` waits only on the GitHub Pages repo setting). |
-| **Next step** | Verify 3-OS CI green on `0ba58d3`+, archive `P2.2`/`P2.3`, and tick Phase 2 closed, then start **`P3.1`** (Part 5: Building Programs, Lessons 39-46 starting with `39-testing`) or **`W1`** (website pipeline -- core language Lessons 1-38 are now ready for `Q-8` site launch!). |
+| **Current phase** | [Phase 3](#phase-3--parts-5-and-6-building-programs-and-fearless-concurrency): Part 5 Building Programs (Lessons 39-46). Phase 2 closed and verified on 3-OS CI (`verify` `48365512688` on `84e05fb`); `P0.5` waits only on the GitHub Pages repo setting. |
+| **Next step** | **`P3.1`** — Part 5: Building Programs (Lessons 39-46, starting with `39-testing`) or **`W1`** (website pipeline -- core language Lessons 1-38 are ready for `Q-8`). |
 | **In progress** | None. |
 | **Waiting on the maintainer** | None of these blocks Phase 3 or `W1`-`W3`. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `48357728332` built cleanly and stopped at `Configure Pages` 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
 | **Live** | Nothing yet (book mirror publishes to GitHub Pages as soon as the Pages repo setting is enabled). |
 | **`main`** | `0ba58d3` (Lessons 1-38 complete, entire stdlib core language: 139 lesson tests, 19 `xtask` tests, 26 compile-fail examples, 114 exercises, 152 quiz questions, 58 run cases, 42 book pages / 1829 internal links; local macOS `cargo xtask verify` 9/9 passed). |
-| **Last updated** | 2026-12-09 (archived `P2.1` after 3-OS CI confirmation; completed Part 4 Lessons 29-38 / `P2.2` and Parts 3-4 review pass / `P2.3`). |
+| **Last updated** | 2026-12-09 (closed Phase 2 and archived `P2.2`/`P2.3` after 3-OS CI confirmation `48365512688`). |
 
 ## The 1.0 product
 
@@ -153,7 +153,7 @@ answered, record the answer here and, if it is a product decision, add a
 
 - [ ] **Phase 0 · Foundation, checks and the reference lesson.** Workspace, toolchain, lints, CI on three OSes, the `xtask` checks (run cases, compiler errors, exercises, quizzes, book), the mdBook skeleton, and lesson 1 built completely as the template.
 - [x] **Phase 1 · Parts 1 and 2: First Steps and Ownership** (lessons 2-18).
-- [ ] **Phase 2 · Parts 3 and 4: Modeling Data and Abstraction** (lessons 19-38). **Public launch of the site follows this phase** (`Q-8`).
+- [x] **Phase 2 · Parts 3 and 4: Modeling Data and Abstraction** (lessons 19-38). **Public launch of the site follows this phase** (`Q-8`).
 - [ ] **Phase 3 · Parts 5 and 6: Building Programs and Fearless Concurrency** (lessons 39-53).
 - [ ] **Phase 4 · Parts 7 and 8: Under the Hood and The Toolsmith Path** (lessons 54-64, capstone included).
 - [ ] **Phase W · rustfromthegroundup.com.** Starts once `P0.6` is done and runs alongside Phases 1-2: the site from the C course's `site/`, adapted for Cargo lessons, exercises, quizzes and compiler-error cards; production on `ubuntu-vm`; launch after Phase 2.
@@ -350,25 +350,10 @@ and borrowing well enough to read any compiler error about them.
 language, and the site can launch (`Q-8`).
 
 **Exit criteria**
-- [ ] Lessons 1-38 meet the definition of done; CI green on three OSes (pending 3-OS CI run on `0ba58d3`+).
+- [x] Lessons 1-38 meet the definition of done; CI green on three OSes (`verify` `48365512688` on `84e05fb`).
 - [x] `P2.3` review done and fixed (`0ba58d3`).
 
-*(Step `P2.1` archived to `docs/build-history.md` after 3-OS CI `48354972133` passed.)*
-
-- [x] **P2.2 · Part 4 lessons 29-38** · Depends on: P2.1
-  - [x] Lessons 29-38 as in [the curriculum](#part-4--abstraction-lessons-29-38).
-  - [x] Lesson 34 rewrites at least three loops from earlier lessons as
-        iterator chains and shows both versions agree with a test.
-  - [x] Lesson 38's parser has tests for precedence, parentheses, unary
-        minus, division by zero and every error message.
-  - Evidence: Lessons 29-38 committed individually (`a319b4b` Lesson 29 `29-generics`, `260d583` Lesson 30 `30-traits` + `E0277`, `316e352` Lesson 31 `31-trait-objects` + `E0038`, `84b3f53` Lesson 32 `32-closures` + C course Lesson 18 bridge, `d908a78` Lesson 33 `33-iterators`, `9b41239` Lesson 34 `34-iterator-adapters` rewriting Lessons 5, 8, and 24 loops with agreement tests and direct laziness proof, `fd04aee` Lesson 35 `35-lifetimes-in-depth` + `E0106`, `9749430` Lesson 36 `36-smart-pointers` + `E0072` + `RefCell` runtime borrow panic quiz + C course Lesson 20 bridge, `18356f5` Lesson 37 `37-standard-traits` + `E0369`, `e554d4e` multi-file Lesson 38 `38-expression-calculator` Part 4 project with lexer/recursive-descent parser/Eval trait/Display CalcError, tests covering precedence, associativity, parentheses, unary minus, division by zero, and all 8 error variants, 4 valid/garbage+CRLF/EOF run cases, and C course Lesson 16 bridge). Local `cargo xtask verify` passed 9/9 (139 lesson tests, 19 `xtask` tests, 26 compile-fail examples, 114 exercises, 152 quiz questions, 58 run cases, 42 book pages / 1829 internal links, `cargo deny`).
-  - CI: pending 3-OS run on `0ba58d3`+.
-
-- [x] **P2.3 · Review pass for Parts 3-4** · Depends on: P2.2
-  - [x] As `P1.3`, for lessons 19-38, plus: every trait or generic idea is
-        introduced with a concrete non-generic example first.
-  - Evidence: `0ba58d3` — audited Lessons 19-38, chapters, exercises, solutions, quizzes, glossary, C bridge links, and `Run It` outputs: verified zero forward references across Lessons 19-38, verified every UPPERCASE glossary term is defined, verified exact character-for-character `Run It` stdout matches on all 17 non-interactive lessons (and valid/garbage+CRLF/EOF `check-run` cases on interactive Lessons 23, 28, and 38), verified all 17 C course bridge URLs against `../c-from-the-ground-up/src/SUMMARY.md`, verified every trait/generic concept in Lessons 29-37 starts with a concrete non-generic example first, replaced Unicode box-drawing characters with plain ASCII in Lessons 27 and 28 chapters, upgraded plain-text forward references in Lessons 30 and 31 to chapter links, and verified 9/9 local `cargo xtask verify`.
-  - CI: pending 3-OS run on `0ba58d3`+.
+*(All steps `P2.1`-`P2.3` archived to `docs/build-history.md`.)*
 
 ---
 

@@ -9,6 +9,25 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-09 (Phase 2 closed)
+
+### Phase 2 steps completed (`P2.2`, `P2.3`)
+
+- [x] **P2.2 · Part 4 lessons 29-38** · Depends on: P2.1
+  - [x] Lessons 29-38 as in [the curriculum](#part-4--abstraction-lessons-29-38).
+  - [x] Lesson 34 rewrites at least three loops from earlier lessons as
+        iterator chains and shows both versions agree with a test.
+  - [x] Lesson 38's parser has tests for precedence, parentheses, unary
+        minus, division by zero and every error message.
+  - Evidence: Lessons 29-38 committed individually (`a319b4b` Lesson 29 `29-generics`, `260d583` Lesson 30 `30-traits` + `E0277`, `316e352` Lesson 31 `31-trait-objects` + `E0038`, `84b3f53` Lesson 32 `32-closures` + C Lesson 18 bridge, `d908a78` Lesson 33 `33-iterators`, `9b41239` Lesson 34 `34-iterator-adapters` rewriting Lessons 5, 8, and 24 loops with agreement tests and direct laziness proof, `fd04aee` Lesson 35 `35-lifetimes-in-depth` + `E0106`, `9749430` Lesson 36 `36-smart-pointers` + `E0072` + `RefCell` runtime borrow panic quiz + C Lesson 20 bridge, `18356f5` Lesson 37 `37-standard-traits` + `E0369`, `e554d4e` multi-file Lesson 38 `38-expression-calculator` Part 4 project with lexer/recursive-descent parser/Eval trait/Display CalcError, tests covering precedence, associativity, parentheses, unary minus, division by zero, and all 8 error variants, 4 valid/garbage+CRLF/EOF run cases, and C course Lesson 16 bridge). Local `cargo xtask verify` passed 9/9 (139 lesson tests, 19 `xtask` tests, 26 compile-fail examples, 114 exercises, 152 quiz questions, 58 run cases, 42 book pages / 1829 internal links, `cargo deny`).
+  - CI: green (`verify` `48365512688` on `84e05fb`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
+- [x] **P2.3 · Review pass for Parts 3-4** · Depends on: P2.2
+  - [x] As `P1.3`, for lessons 19-38, plus: every trait or generic idea is
+        introduced with a concrete non-generic example first.
+  - Evidence: `0ba58d3` — audited Lessons 19-38, chapters, exercises, solutions, quizzes, glossary, C bridge links, and `Run It` outputs: verified zero forward references across Lessons 19-38, verified every UPPERCASE glossary term is defined, verified exact character-for-character `Run It` stdout matches on all 17 non-interactive lessons (and valid/garbage+CRLF/EOF `check-run` cases on interactive Lessons 23, 28, and 38), verified all 17 C course bridge URLs against `../c-from-the-ground-up/src/SUMMARY.md`, verified every trait/generic concept in Lessons 29-37 starts with a concrete non-generic example first, replaced Unicode box-drawing characters with plain ASCII in Lessons 27 and 28 chapters, upgraded plain-text forward references in Lessons 30 and 31 to chapter links, and verified 9/9 local `cargo xtask verify`.
+  - CI: green (`verify` `48365512688` on `84e05fb`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
 ## 2026-12-09 (Part 3 verified on 3-OS CI)
 
 ### Phase 2 step completed (`P2.1`)
