@@ -9,6 +9,21 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-09 (Part 5 verified on 3-OS CI)
+
+### Phase 3 step completed (`P3.1`)
+
+- [x] **P3.1 · Part 5 lessons 39-46** · Depends on: P2.3
+  - [x] Lessons 39-46 as in [the curriculum](#part-5--building-programs-lessons-39-46).
+  - [x] Lesson 40 explains crates.io, `Cargo.toml` dependencies, `Cargo.lock`
+        and docs.rs before using `thiserror` and `anyhow`.
+  - [x] Lessons 42-46 work on Windows paths and line endings (CI's Windows job
+        runs their run cases on real files).
+  - [x] Lesson 45's parser exposes a function the lesson 63 fuzz target will
+        call, and has tests for every error message.
+  - Evidence: Lessons 39-46 committed individually (`6f138d3` Lesson 39 `39-testing` with unit/integration/doc tests + `#[should_panic]` + `impl BufRead` + C Lesson 38 bridge, `0f135a2` Lesson 40 `40-error-types` introducing crates.io/`Cargo.toml`/`Cargo.lock`/docs.rs + pinned `thiserror =2.0.21` and `anyhow =1.0.105` + `xtask/src/exercises.rs` separate starter/solution target caching, `1e91713` Lesson 41 `41-command-line-arguments` + pinned `clap =4.6.10` derive + C Lesson 15 bridge, `42f2831` Lesson 42 `42-files-and-io` + real-file/missing-file run cases + C Lesson 14 bridge, `c6c7f42` Lesson 43 `43-serialization` + pinned `serde =1.0.230`/`serde_json =1.0.157` persisting Lesson 28's `ContactBook`, `6b33a3b` Lesson 44 `44-build-your-own-grep` with `IsTerminal`/`NO_COLOR`, sorted recursive traversal, binary-safe streaming, Unix 0/1/2 exit codes + C Lesson 27 bridge, `0454b8f` Lesson 45 `45-parsing-text-formats` with fuzz-ready `parse_ini(&str)` and tests for all 10 `ParseError` variants + C Lesson 34 bridge, `8fee291` multi-file Lesson 46 `46-todo-app` Part 5 project with `model`/`storage`/`cli`/`lib`/`main`/`tests/cli_workflow.rs` and 5 real-JSON run cases). Local macOS `cargo xtask verify` passed 9/9 (181 lesson unit/integration/doc tests, 19 `xtask` tests, 26 compile-fail examples, 138 exercises, 184 quiz questions, 87 run cases, 50 book pages / 2188 internal links, `cargo deny --locked check`).
+  - CI: green (`verify` `48421800112` on `48b7349`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
 ## 2026-12-09 (Phase 2 closed)
 
 ### Phase 2 steps completed (`P2.2`, `P2.3`)

@@ -366,18 +366,6 @@ language, and the site can launch (`Q-8`).
 - [ ] Every crate used is on the `Q-3` allowlist, pinned, and passes
       `cargo deny`.
 
-- [ ] **P3.1 · Part 5 lessons 39-46** · Depends on: P2.3
-  - [x] Lessons 39-46 as in [the curriculum](#part-5--building-programs-lessons-39-46).
-  - [x] Lesson 40 explains crates.io, `Cargo.toml` dependencies, `Cargo.lock`
-        and docs.rs before using `thiserror` and `anyhow`.
-  - [ ] Lessons 42-46 work on Windows paths and line endings (CI's Windows job
-        runs their run cases on real files).
-  - [x] Lesson 45's parser exposes a function the lesson 63 fuzz target will
-        call, and has tests for every error message.
-  - Evidence: Lessons 39-46 committed individually (`6f138d3` Lesson 39 `39-testing` with unit/integration/doc tests + `#[should_panic]` + `impl BufRead` + C Lesson 38 bridge, `0f135a2` Lesson 40 `40-error-types` introducing crates.io/`Cargo.toml`/`Cargo.lock`/docs.rs + pinned `thiserror =2.0.21` and `anyhow =1.0.105` + `xtask/src/exercises.rs` separate starter/solution target caching, `1e91713` Lesson 41 `41-command-line-arguments` + pinned `clap =4.6.10` derive + C Lesson 15 bridge, `42f2831` Lesson 42 `42-files-and-io` + real-file/missing-file run cases + C Lesson 14 bridge, `c6c7f42` Lesson 43 `43-serialization` + pinned `serde =1.0.230`/`serde_json =1.0.157` persisting Lesson 28's `ContactBook`, `6b33a3b` Lesson 44 `44-build-your-own-grep` with `IsTerminal`/`NO_COLOR`, sorted recursive traversal, binary-safe streaming, Unix 0/1/2 exit codes + C Lesson 27 bridge, `0454b8f` Lesson 45 `45-parsing-text-formats` with fuzz-ready `parse_ini(&str)` and tests for all 10 `ParseError` variants + C Lesson 34 bridge, `8fee291` multi-file Lesson 46 `46-todo-app` Part 5 project with `model`/`storage`/`cli`/`lib`/`main`/`tests/cli_workflow.rs` and 5 real-JSON run cases). Local macOS `cargo xtask verify` passed 9/9 (181 lesson unit/integration/doc tests, 19 `xtask` tests, 26 compile-fail examples, 138 exercises, 184 quiz questions, 87 run cases, 50 book pages / 2188 internal links, `cargo deny --locked check`).
-  - CI: pending 3-OS run on `8fee291`+.
-  - Remaining: confirm 3-OS CI (including `windows-latest` running real-file run cases for Lessons 42-46) is green, then tick and archive `P3.1`.
-
 - [ ] **P3.2 · Part 6 lessons 47-53** · Depends on: P3.1
   - [ ] Lessons 47-53 as in [the curriculum](#part-6--fearless-concurrency-lessons-47-53).
   - [ ] Concurrency tests are deterministic: no sleeps used as
