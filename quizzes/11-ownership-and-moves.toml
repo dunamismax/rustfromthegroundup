@@ -1,0 +1,79 @@
+lesson = "11-ownership-and-moves"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `Rust Rust`",
+  "No -- fails with E0382 because `a` was moved into `b`",
+  "No -- fails with E0384 because `a` is immutable",
+  "Yes, `let b = a;` copies the heap buffer automatically",
+]
+correct_option = 1
+explanation = """
+`String` owns a heap buffer, so `let b = a;` moves ownership from `a` to `b`
+instead of duplicating the heap bytes or creating two owners. Trying to read `a`
+after the move fails at compile time with `E0382`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `5` then `hello`",
+  "Yes, functions only borrow their arguments by default",
+  "No -- fails with E0382 because `take(word)` moved `word` into the function",
+  "No -- fails with E0308 because `word` is not `&str`",
+]
+correct_option = 2
+explanation = """
+Passing a `String` by value (`take(word)`) moves ownership into the function's
+parameter. When `take` finishes, the `String` is freed, so `word` can no longer
+be used in `main` (`E0382`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Rust!\n"
+options = [
+  "Rust",
+  "Rust!",
+  "Nothing -- it fails to compile with E0382",
+  "Nothing -- `msg` is freed before `add_bang` returns",
+]
+correct_option = 1
+explanation = """
+`msg` is moved into `add_bang`, which appends `'!'` and returns ownership back
+out into `loud`. Because we print `loud` (the new owner) and never touch `msg`
+again, the program compiles cleanly and prints `Rust!`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "10 10\n"
+options = [
+  "10 10",
+  "0 10",
+  "Nothing -- fails to compile with E0382 because `a` moved into `b`",
+  "Nothing -- `i32` requires `mut` to be assigned",
+]
+correct_option = 0
+explanation = """
+Unlike `String`, an `i32` lives entirely on the stack with no heap allocation.
+Assigning `let b = a;` simply copies those 4 stack bytes, so both `a` and `b`
+remain valid and print `10 10`. (Lesson 15 explains `Copy` types in detail.)
+"""

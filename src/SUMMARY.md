@@ -18,6 +18,7 @@
 # Part 2: Ownership
 
 - [Lesson 10: Stack and Heap](chapters/10-stack-and-heap.md)
+- [Lesson 11: Ownership and Moves](chapters/11-ownership-and-moves.md)
 
 # Part 3: Modeling Data
 

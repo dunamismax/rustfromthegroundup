@@ -72,6 +72,9 @@ the lesson where it first appears.
 - **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
   the pieces of a compound value (such as a tuple) into separate variables in a
   single `let` binding, e.g. `let (x, y) = point;`.
+- **Double free** ([Lesson 11](chapters/11-ownership-and-moves.md)): A memory
+  corruption bug where two owners attempt to free the same heap allocation
+  twice; Rust prevents it at compile time through move semantics.
 
 ## E
 
@@ -120,6 +123,10 @@ the lesson where it first appears.
 - **Macro** ([Lesson 1](chapters/01-hello-world.md)): A code-generating
   construct in Rust, recognized by the `!` at the end of its name (such as
   `println!`). Macros expand into ordinary Rust code during compilation.
+- **Move** ([Lesson 11](chapters/11-ownership-and-moves.md)): Transferring
+  ownership of a value (such as a `String`) from one variable or function to
+  another, invalidating the previous binding so it cannot be used again
+  (`E0382`).
 - **Mutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Marked
   with `mut` so a variable's value may be changed in place.
 
@@ -135,6 +142,12 @@ the lesson where it first appears.
   calculation produces a value outside its type's range (panics in debug builds
   and wraps in release builds unless you use `checked_`, `wrapping_`, or
   `saturating_` methods).
+- **Owner** ([Lesson 11](chapters/11-ownership-and-moves.md)): The single
+  variable currently responsible for a value and for freeing its resources when
+  that variable leaves scope.
+- **Ownership** ([Lesson 11](chapters/11-ownership-and-moves.md)): Rust's
+  compile-time memory-management rules: every value has one owner at a time,
+  and when that owner leaves scope, the value is freed automatically.
 
 ## P
 

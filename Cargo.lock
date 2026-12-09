@@ -43,5 +43,9 @@ name = "l10-stack-and-heap"
 version = "0.1.0"
 
 [[package]]
+name = "l11-ownership-and-moves"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"
