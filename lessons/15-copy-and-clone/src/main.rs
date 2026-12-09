@@ -136,7 +136,8 @@ fn main() {
 // - Trying to move a value while a reference to it is still active fails at
 //   compile time with `E0505`.
 
-// Automated tests (`cargo test -p l15-copy-and-clone`).
+// Automated tests (`cargo test -p l15-copy-and-clone`): `#[test]` marks each
+// test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{add_copied_offset, consume_owned, fork_with_tag};

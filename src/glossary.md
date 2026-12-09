@@ -198,6 +198,10 @@ the lesson where it first appears.
 - **Package** ([Lesson 1](chapters/01-hello-world.md)): A directory containing
   a `Cargo.toml` manifest and one or more crates that Cargo knows how to build
   and test.
+- **Panic** ([Lesson 3](chapters/03-numbers-and-types.md)): An immediate,
+  controlled program abort triggered when an unrecoverable runtime check fails
+  (such as integer overflow in debug builds, out-of-bounds array indexing, or
+  slicing inside a multi-byte UTF-8 character).
 - **Parameter** ([Lesson 4](chapters/04-functions-and-expressions.md)): A named
   input variable declared with an explicit type in a function's signature.
 - **Parsing** ([Lesson 6](chapters/06-reading-input.md)): Converting text (such

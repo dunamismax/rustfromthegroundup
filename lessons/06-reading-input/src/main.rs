@@ -112,7 +112,8 @@ fn main() {
 // - Accepting `&mut impl BufRead` keeps interactive logic easy to test without
 //   typing into a terminal.
 
-// Automated tests (`cargo test -p l06-reading-input`).
+// Automated tests (`cargo test -p l06-reading-input`): `#[test]` marks each
+// test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::ask_and_double;

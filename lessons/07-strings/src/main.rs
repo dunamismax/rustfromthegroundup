@@ -155,7 +155,8 @@ fn main() {
 //   splitting multi-byte UTF-8 characters. Use `.chars()`, `.bytes()`, or
 //   methods like `.starts_with()` instead.
 
-// Automated tests (`cargo test -p l07-strings`).
+// Automated tests (`cargo test -p l07-strings`): `#[test]` marks each test
+// function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{build_badge, byte_count, char_count, count_char, first_char_is, format_progress};

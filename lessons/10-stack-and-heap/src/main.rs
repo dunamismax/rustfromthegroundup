@@ -188,7 +188,8 @@ fn main() {
 // - Understanding this stack-header + heap-buffer split is the key to
 //   ownership and moves in Lesson 11.
 
-// Automated tests (`cargo test -p l10-stack-and-heap`).
+// Automated tests (`cargo test -p l10-stack-and-heap`): `#[test]` marks each
+// test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{

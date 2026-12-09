@@ -140,7 +140,8 @@ fn main() {
 // - Prefer `for item in array` when you want every element; check
 //   `index < array.len()` before indexing with a computed `usize`.
 
-// Automated tests (`cargo test -p l08-tuples-and-arrays`).
+// Automated tests (`cargo test -p l08-tuples-and-arrays`): `#[test]` marks
+// each test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{count_at_least, manhattan_distance, safe_lookup, summarize_scores};

@@ -147,7 +147,8 @@ fn main() {
 // - Passing a `String` into a function moves ownership in; returning a `String`
 //   moves ownership back out to the caller.
 
-// Automated tests (`cargo test -p l11-ownership-and-moves`).
+// Automated tests (`cargo test -p l11-ownership-and-moves`): `#[test]` marks
+// each test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{append_tag, consume_and_measure, create_greeting, measure_and_return};

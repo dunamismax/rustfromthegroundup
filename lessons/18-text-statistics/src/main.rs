@@ -19,7 +19,7 @@ use std::io::{self, BufRead, Write};
 //   1. `main` allocates ONE owned `String` (`text`) to hold all stdin bytes.
 //   2. Every analysis function borrows `&str` (or `&mut [usize; 26]` on the
 //      stack) -- never cloning the text or allocating extra strings for words.
-//   3. `longest_word(&text)` returns a `&str` slice pointing DIRECTLY into
+//   3. `longest_word(&text)` returns a `&str` slice pointing directly into
 //      `text`'s heap buffer.
 //   4. When `main` ends, `Drop` frees that single heap buffer automatically.
 //
@@ -209,7 +209,9 @@ fn main() {
 //   explicit lifetimes (`longer_word<'a>`), and deterministic `Drop` produces
 //   fast, memory-safe Rust without manual memory management.
 
-// Automated tests (`cargo test -p l18-text-statistics`).
+// Automated tests (`cargo test -p l18-text-statistics`): `#[test]` marks each
+// test function, `assert_eq!` checks equality, and `Vec::new()` is an in-memory
+// byte buffer (Lesson 24) used here to capture printed output in tests.
 #[cfg(test)]
 mod tests {
     use super::{

@@ -2,7 +2,7 @@
 
 > **What you'll learn:** which types duplicate implicitly on the stack (`Copy`), what `.clone()` allocates on the heap (deep copy), when cloning is the right choice versus borrowing, and why moving a borrowed value fails with `E0505`.
 >
-> **Before you start:** [Lesson 11: Ownership and Moves](11-ownership-and-moves.md) and [Lesson 14: Slices](14-slices.md).
+> **Before you start:** [Lessons 11-14](14-slices.md).
 
 In Lesson 11 you saw that assigning a `String` moves ownership while assigning
 an `i32` leaves both variables valid. This lesson explains the exact rule

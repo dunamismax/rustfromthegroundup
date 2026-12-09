@@ -268,7 +268,9 @@ fn main() {
 // - Reusing `&mut impl BufRead` and `&mut impl Write` lets tests and CI run
 //   cases drive the full interactive quiz deterministically on every OS.
 
-// Automated tests (`cargo test -p l09-times-table-quiz`).
+// Automated tests (`cargo test -p l09-times-table-quiz`): `#[test]` marks each
+// test function, `assert_eq!` checks equality, and `Vec::new()` is an in-memory
+// byte buffer (Lesson 24) used here to capture printed output in tests.
 #[cfg(test)]
 mod tests {
     use super::{

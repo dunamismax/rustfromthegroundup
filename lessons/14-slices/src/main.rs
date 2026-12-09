@@ -163,7 +163,8 @@ fn main() {
 // - Because a returned slice borrows from its owner, mutating that owner while
 //   the slice is still alive is rejected at compile time with `E0502`.
 
-// Automated tests (`cargo test -p l14-slices`).
+// Automated tests (`cargo test -p l14-slices`): `#[test]` marks each test
+// function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{first_word, sum_slice, tail_after_space, zero_negatives};

@@ -123,7 +123,8 @@ fn main() {
 // - Prefix an outer loop with `'label:` so `break 'label;` or
 //   `continue 'label;` can exit or advance the outer loop directly.
 
-// Automated tests (`cargo test -p l05-control-flow`).
+// Automated tests (`cargo test -p l05-control-flow`): `#[test]` marks each
+// test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{

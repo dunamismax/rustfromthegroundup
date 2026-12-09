@@ -136,7 +136,8 @@ fn main() {
 // - Moving a non-`Copy` value out from behind a reference fails with `E0507`,
 //   because leaving the original owner behind would cause a double free.
 
-// Automated tests (`cargo test -p l17-drop-and-cleanup`).
+// Automated tests (`cargo test -p l17-drop-and-cleanup`): `#[test]` marks each
+// test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{Tracked, clone_label, consume_tracked};

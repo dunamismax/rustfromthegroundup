@@ -153,7 +153,8 @@ fn main() {
 // - Prefer `&str` over `&String` for read-only text parameters so callers can
 //   pass both `&String` values and string literals directly.
 
-// Automated tests (`cargo test -p l12-borrowing`).
+// Automated tests (`cargo test -p l12-borrowing`): `#[test]` marks each test
+// function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{byte_len, combine_borrowed_labels, count_words, sum_borrowed};

@@ -2,7 +2,7 @@
 
 > **What you'll learn:** how Rust cleans up values automatically at the end of scope (`Drop` and RAII), reverse-declaration (LIFO) drop order, releasing a value early with `drop(value)`, why Rust has no manual `free`, and why moving out of a shared reference fails with `E0507`.
 >
-> **Before you start:** [Lesson 11: Ownership and Moves](11-ownership-and-moves.md) and [Lesson 15: Copy and Clone](15-copy-and-clone.md).
+> **Before you start:** [Lesson 11: Ownership and Moves](11-ownership-and-moves.md), [Lesson 12: Borrowing](12-borrowing.md), and [Lesson 15: Copy and Clone](15-copy-and-clone.md).
 
 Rule 3 of ownership says that when an owner leaves scope, Rust frees its value
 automatically. That deterministic cleanup step is called **Drop**, and tying

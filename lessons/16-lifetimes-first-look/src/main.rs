@@ -140,7 +140,8 @@ fn main() {
 // - Lifetime annotations describe relationships -- they never extend how long
 //   a value lives. When a function builds new data, return an owned value.
 
-// Automated tests (`cargo test -p l16-lifetimes-first-look`).
+// Automated tests (`cargo test -p l16-lifetimes-first-look`): `#[test]` marks
+// each test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{build_label, choose_first, first_or_fallback, longer, trim_word};

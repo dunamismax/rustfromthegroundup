@@ -148,7 +148,8 @@ fn main() {
 // - A borrow ends at the reference's last use, not at the end of its enclosing
 //   block, so readers and writers can take turns in the same scope.
 
-// Automated tests (`cargo test -p l13-mutable-references`).
+// Automated tests (`cargo test -p l13-mutable-references`): `#[test]` marks
+// each test function and `assert_eq!` checks that both sides match.
 #[cfg(test)]
 mod tests {
     use super::{add_bonus, append_exclaim, append_status_tag, clamp_scores};

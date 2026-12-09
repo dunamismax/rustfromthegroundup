@@ -16,7 +16,7 @@ correct_option = 0
 explanation = """
 Destructuring `let (x, _) = point;` binds `x` to `3` and ignores the second
 element, while `point.1` reads the second element (zero-based index `1`, which
-is `7`). Both work on tuples of Copy numbers.
+is `7`). Both work because integer tuple elements stay usable after reading.
 """
 
 [[question]]
