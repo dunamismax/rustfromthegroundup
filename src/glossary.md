@@ -5,6 +5,9 @@ the lesson where it first appears.
 
 ## A
 
+- **Allocation** ([Lesson 10](chapters/10-stack-and-heap.md)): Requesting a
+  block of memory on the heap at runtime (such as when a `String` stores its
+  first bytes or grows beyond its current capacity).
 - **Argument** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   concrete value passed into a function call for one of its parameters (such as
   `6` and `4` in `area(6, 4)`).
@@ -33,6 +36,9 @@ the lesson where it first appears.
 
 ## C
 
+- **Capacity** ([Lesson 10](chapters/10-stack-and-heap.md)): The total number
+  of bytes currently allocated in a `String`'s heap buffer (`s.capacity()`),
+  always greater than or equal to its length (`s.len()`).
 - **Cargo** ([Lesson 1](chapters/01-hello-world.md)): Rust's official build
   tool and package manager. Commands like `cargo run` and `cargo test` compile
   your code, run it, and check its tests.
@@ -83,6 +89,12 @@ the lesson where it first appears.
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
   block of code introduced with `fn`. Every runnable Rust program starts
   executing in its `main` function.
+
+## H
+
+- **Heap** ([Lesson 10](chapters/10-stack-and-heap.md)): A flexible region of
+  memory used for values whose size can grow or is unknown at compile time
+  (such as a `String`'s text bytes).
 
 ## I
 
@@ -137,6 +149,9 @@ the lesson where it first appears.
 - **Pattern matching** ([Lesson 6](chapters/06-reading-input.md)): Inspecting a
   value with `match` and running the arm whose pattern matches its shape (such
   as `Ok(value)` or `Err(_)`).
+- **Pointer** ([Lesson 10](chapters/10-stack-and-heap.md)): A memory address
+  stored in a variable or header (such as a `String`'s `ptr` field on the
+  stack) that points to where data lives in memory.
 - **Pseudorandom number generator** ([Lesson 9](chapters/09-times-table-quiz.md)):
   An algorithm (such as a Linear Congruential Generator) that computes a
   repeatable sequence of seemingly random numbers from a starting seed.
@@ -164,6 +179,12 @@ the lesson where it first appears.
 - **Shadowing** ([Lesson 2](chapters/02-variables-and-mutability.md)):
   Declaring a new variable with `let` using the same name as an earlier one,
   hiding the previous binding inside the current scope (even with a new type).
+- **Stack** ([Lesson 10](chapters/10-stack-and-heap.md)): A fast, last-in,
+  first-out region of memory where fixed-size local variables and function
+  call frames live and are automatically popped when a function returns.
+- **Stack frame** ([Lesson 10](chapters/10-stack-and-heap.md)): The region on
+  the stack reserved for one active function call's parameters and local
+  variables.
 - **Standard input** ([Lesson 6](chapters/06-reading-input.md)): The default
   input stream (`std::io::stdin()`) where a program reads lines typed at the
   terminal or piped from another command.

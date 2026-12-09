@@ -39,5 +39,9 @@ name = "l09-times-table-quiz"
 version = "0.1.0"
 
 [[package]]
+name = "l10-stack-and-heap"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

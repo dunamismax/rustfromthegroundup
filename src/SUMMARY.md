@@ -17,6 +17,8 @@
 
 # Part 2: Ownership
 
+- [Lesson 10: Stack and Heap](chapters/10-stack-and-heap.md)
+
 # Part 3: Modeling Data
 
 # Part 4: Abstraction

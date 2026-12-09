@@ -1,0 +1,25 @@
+[package]
+name = "l10-stack-and-heap"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Stack value after add_bonus(10): 15",
+    "Empty String: len = 0, capacity = 0 (allocated? false)",
+    "String stack header size: 3 pointer-sized words",
+    "After push_str: len = 11, capacity >= len? true",
+    "Preallocated 'ha' x 5: len = 10, reallocated? false",
+]

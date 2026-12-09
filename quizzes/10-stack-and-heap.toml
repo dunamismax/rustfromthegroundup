@@ -1,0 +1,78 @@
+lesson = "10-stack-and-heap"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "0 0\n"
+options = [
+  "0 0",
+  "0 8",
+  "0 24",
+  "24 24",
+]
+correct_option = 0
+explanation = """
+`String::new()` creates an empty `String` without allocating on the heap at all.
+Both its length (`len()`) and its heap buffer capacity (`capacity()`) are `0`
+until you push at least one byte.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "true\n"
+options = [
+  "true",
+  "false",
+  "It depends on the operating system",
+  "Nothing -- `size_of_val` cannot measure a `String`",
+]
+correct_option = 0
+explanation = """
+`std::mem::size_of_val(&s)` measures the stack footprint of `s`, NOT the heap
+bytes it points to. Every `String` occupies the same 3-word header (`ptr`,
+`len`, `cap`) on the stack whether it holds 2 bytes or 200 bytes.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "0 true\n"
+options = [
+  "20 true",
+  "0 true",
+  "0 false",
+  "20 false",
+]
+correct_option = 1
+explanation = """
+`String::with_capacity(20)` reserves room for at least 20 bytes on the heap,
+but the string itself is still empty (`len() == 0`). Pushing up to 20 bytes
+will fill that reserved space without reallocating.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "11 true\n"
+options = [
+  "5 true",
+  "11 true",
+  "11 false",
+  "Nothing -- `push_str` panics when capacity is exceeded",
+]
+correct_option = 1
+explanation = """
+When `push_str(" world")` needs more room than the initial buffer holds,
+`String` automatically allocates a larger heap buffer, copies the bytes, and
+updates its `ptr`, `len`, and `cap`. So `len()` is `11` and `capacity() >= 11`
+is always `true`.
+"""
