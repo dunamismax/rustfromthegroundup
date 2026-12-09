@@ -13,6 +13,10 @@ license = "MIT"
 repository = "https://github.com/dunamismax/rustfromthegroundup"
 publish = false
 
+[workspace.dependencies]
+anyhow = "=1.0.105"
+thiserror = "=2.0.21"
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 

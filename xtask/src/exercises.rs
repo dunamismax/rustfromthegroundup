@@ -246,10 +246,22 @@ pub fn discover_exercises(root: &Path) -> Result<Vec<ExerciseInfo>, String> {
 /// - Starter compiles & fails tests (or fails with `EXXXX` if a compile-fail exercise).
 /// - Solution, copied over starter in a scratch workspace with the course lints,
 ///   passes `cargo clippy --all-targets -- -D warnings` and `cargo test`.
+#[cfg(test)]
 pub fn verify_exercise(
     exercises_workspace_toml: &str,
     ex: &ExerciseInfo,
     chapter_md: Option<&str>,
+) -> Result<(), String> {
+    verify_exercise_with_cache(exercises_workspace_toml, ex, chapter_md, None, None, None)
+}
+
+fn verify_exercise_with_cache(
+    exercises_workspace_toml: &str,
+    ex: &ExerciseInfo,
+    chapter_md: Option<&str>,
+    exercises_lockfile: Option<&Path>,
+    starter_target_dir: Option<&Path>,
+    solution_target_dir: Option<&Path>,
 ) -> Result<(), String> {
     let label = format!("{}/{}", ex.lesson_slug, ex.dir_name);
 
@@ -316,13 +328,22 @@ pub fn verify_exercise(
         let pkg_dst = starter_tmp.path().join("pkg");
         fs::write(starter_tmp.path().join("Cargo.toml"), &scratch_ws_toml)
             .map_err(|e| format!("{label}: failed to write scratch workspace Cargo.toml: {e}"))?;
+        if let Some(lockfile) = exercises_lockfile {
+            fs::copy(lockfile, starter_tmp.path().join("Cargo.lock"))
+                .map_err(|e| format!("{label}: failed to copy exercises Cargo.lock: {e}"))?;
+        }
         copy_dir_recursive(&ex.exercise_dir, &pkg_dst)?;
 
-        let compiled = run_capture(
-            "cargo",
-            &["test", "--no-run", "-p", &ex.package_name],
-            starter_tmp.path(),
-        )?;
+        let starter_target_str = starter_target_dir.map(|p| p.to_string_lossy().into_owned());
+        let mut compile_args = vec!["test", "--no-run", "-p", &ex.package_name];
+        if exercises_lockfile.is_some() {
+            compile_args.push("--offline");
+        }
+        if let Some(ref td) = starter_target_str {
+            compile_args.push("--target-dir");
+            compile_args.push(td);
+        }
+        let compiled = run_capture("cargo", &compile_args, starter_tmp.path())?;
         if !compiled.status.success() {
             return Err(format!(
                 "{label}: starter failed to compile (starters must compile cleanly):\n{}",
@@ -330,11 +351,15 @@ pub fn verify_exercise(
             ));
         }
 
-        let tested = run_capture(
-            "cargo",
-            &["test", "-p", &ex.package_name],
-            starter_tmp.path(),
-        )?;
+        let mut test_args = vec!["test", "-p", &ex.package_name];
+        if exercises_lockfile.is_some() {
+            test_args.push("--offline");
+        }
+        if let Some(ref td) = starter_target_str {
+            test_args.push("--target-dir");
+            test_args.push(td);
+        }
+        let tested = run_capture("cargo", &test_args, starter_tmp.path())?;
         if tested.status.success() {
             return Err(format!(
                 "{label}: starter ALREADY passes its tests (a starter must fail before the learner solves it)"
@@ -347,6 +372,10 @@ pub fn verify_exercise(
     let pkg_dst = sol_tmp.path().join("pkg");
     fs::write(sol_tmp.path().join("Cargo.toml"), &scratch_ws_toml)
         .map_err(|e| format!("{label}: failed to write solution scratch Cargo.toml: {e}"))?;
+    if let Some(lockfile) = exercises_lockfile {
+        fs::copy(lockfile, sol_tmp.path().join("Cargo.lock"))
+            .map_err(|e| format!("{label}: failed to copy exercises Cargo.lock: {e}"))?;
+    }
     copy_dir_recursive(&ex.exercise_dir, &pkg_dst)?;
     fs::copy(&ex.solution_path, pkg_dst.join("src/lib.rs")).map_err(|e| {
         format!(
@@ -355,19 +384,17 @@ pub fn verify_exercise(
         )
     })?;
 
-    let clippy = run_capture(
-        "cargo",
-        &[
-            "clippy",
-            "--all-targets",
-            "-p",
-            &ex.package_name,
-            "--",
-            "-D",
-            "warnings",
-        ],
-        sol_tmp.path(),
-    )?;
+    let solution_target_str = solution_target_dir.map(|p| p.to_string_lossy().into_owned());
+    let mut clippy_args = vec!["clippy", "--all-targets", "-p", &ex.package_name];
+    if exercises_lockfile.is_some() {
+        clippy_args.push("--offline");
+    }
+    if let Some(ref td) = solution_target_str {
+        clippy_args.push("--target-dir");
+        clippy_args.push(td);
+    }
+    clippy_args.extend(["--", "-D", "warnings"]);
+    let clippy = run_capture("cargo", &clippy_args, sol_tmp.path())?;
     if !clippy.status.success() {
         return Err(format!(
             "{label}: solution failed `cargo clippy --all-targets -- -D warnings`:\n{}",
@@ -375,7 +402,15 @@ pub fn verify_exercise(
         ));
     }
 
-    let test = run_capture("cargo", &["test", "-p", &ex.package_name], sol_tmp.path())?;
+    let mut sol_test_args = vec!["test", "-p", &ex.package_name];
+    if exercises_lockfile.is_some() {
+        sol_test_args.push("--offline");
+    }
+    if let Some(ref td) = solution_target_str {
+        sol_test_args.push("--target-dir");
+        sol_test_args.push(td);
+    }
+    let test = run_capture("cargo", &sol_test_args, sol_tmp.path())?;
     if !test.status.success() {
         return Err(format!(
             "{label}: solution failed `cargo test`:\n{}\n{}",
@@ -420,6 +455,23 @@ pub fn check_all(root: &Path) -> Result<(), String> {
     let ex_ws_path = root.join("exercises/Cargo.toml");
     let ex_ws_toml = fs::read_to_string(&ex_ws_path)
         .map_err(|e| format!("failed to read '{}': {e}", ex_ws_path.display()))?;
+    let ex_lock_path = root.join("exercises/Cargo.lock");
+    let lockfile = ex_lock_path.is_file().then_some(ex_lock_path.as_path());
+    if lockfile.is_some() {
+        let fetched = run_capture("cargo", &["fetch", "--locked"], &root.join("exercises"))?;
+        if !fetched.status.success() {
+            return Err(format!(
+                "failed to fetch exercises dependencies:\n{}",
+                String::from_utf8_lossy(&fetched.stderr)
+            ));
+        }
+    }
+
+    // Keep starter and solution target dirs strictly separate so a solution
+    // build can never collide with a starter binary's mtime fingerprint, while
+    // reusing compiled external dependencies across distinct exercise packages.
+    let starter_target = TempDir::new("ex-starter-target")?;
+    let solution_target = TempDir::new("ex-solution-target")?;
 
     for ex in &exercises {
         let chapter_path = root
@@ -427,7 +479,14 @@ pub fn check_all(root: &Path) -> Result<(), String> {
             .join(format!("{}.md", ex.lesson_slug));
         let chapter_md = fs::read_to_string(&chapter_path)
             .map_err(|e| format!("failed to read chapter '{}': {e}", chapter_path.display()))?;
-        verify_exercise(&ex_ws_toml, ex, Some(&chapter_md))?;
+        verify_exercise_with_cache(
+            &ex_ws_toml,
+            ex,
+            Some(&chapter_md),
+            lockfile,
+            Some(starter_target.path()),
+            Some(solution_target.path()),
+        )?;
     }
 
     println!(

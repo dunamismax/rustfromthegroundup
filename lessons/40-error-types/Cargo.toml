@@ -1,0 +1,36 @@
+[package]
+name = "l40-error-types"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "=== 1. Manual Error enum + Display + Error + From ===",
+    "manual ok: port 8080",
+    "manual err: invalid port number: invalid digit found in string",
+    "  caused by: invalid digit found in string",
+    "=== 2. Box<dyn Error> for heterogeneous errors ===",
+    "boxed err: port 0 must be between 1 and 65535",
+    "=== 3. thiserror: typed library errors without boilerplate ===",
+    "thiserror ok: ServerConfig { host: \"127.0.0.1\", port: 8080 }",
+    "thiserror err: invalid port 'abc' for key 'port'",
+    "  caused by: invalid digit found in string",
+    "=== 4. anyhow: rich context chains for applications ===",
+    "anyhow chain: failed to load server config from 'prod.cfg': invalid port '99999' for key 'port': number too large to fit in target type",
+]

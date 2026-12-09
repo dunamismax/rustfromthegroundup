@@ -39,6 +39,13 @@ allow = [
     { crate = "tokio", reason = "Part 6 async runtime and networking (Lessons 51-53, Q-3)" },
     { crate = "cc", reason = "Part 7 C build script interop (Lesson 55, Q-3)" },
     { crate = "proptest", reason = "Part 8 property-based testing (Lesson 63, Q-3)" },
+    # Transitive dependencies of Q-3 allowlisted crates (direct lesson dependencies
+    # are restricted strictly to the 8 Q-3 crates by `xtask/src/run.rs`).
+    { crate = "proc-macro2", reason = "Transitive dependency of thiserror (Q-3)" },
+    { crate = "quote", reason = "Transitive dependency of thiserror (Q-3)" },
+    { crate = "syn", reason = "Transitive dependency of thiserror (Q-3)" },
+    { crate = "thiserror-impl", reason = "Transitive dependency of thiserror (Q-3)" },
+    { crate = "unicode-ident", reason = "Transitive dependency of thiserror via syn/proc-macro2 (Q-3)" },
 ]
 
 [sources]

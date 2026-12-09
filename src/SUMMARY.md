@@ -56,6 +56,7 @@
 # Part 5: Building Programs
 
 - [Lesson 39: Testing](chapters/39-testing.md)
+- [Lesson 40: Error Types](chapters/40-error-types.md)
 
 # Part 6: Fearless Concurrency
 
