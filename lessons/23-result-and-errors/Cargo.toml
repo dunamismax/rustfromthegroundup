@@ -1,0 +1,54 @@
+[package]
+name = "l23-result-and-errors"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = true
+
+[[package.metadata.course.run]]
+name = "valid-split"
+kind = "valid"
+stdin = "1000 4\n"
+exit_code = 0
+stdout_contains = [
+    "Enter bill total (cents) and people (e.g. 1000 4):",
+    "Each of 4 people pays 250 cents (remainder: 0 cents).",
+]
+
+[[package.metadata.course.run]]
+name = "valid-with-remainder-and-crlf"
+kind = "valid"
+stdin = "100 3\r\n"
+exit_code = 0
+stdout_contains = [
+    "Each of 3 people pays 33 cents (remainder: 1 cents).",
+]
+
+[[package.metadata.course.run]]
+name = "garbage-non-number"
+kind = "garbage"
+stdin = "ten 4\n"
+exit_code = 1
+stderr_contains = ["invalid total"]
+
+[[package.metadata.course.run]]
+name = "garbage-zero-people"
+kind = "garbage"
+stdin = "1000 0\n"
+exit_code = 1
+stderr_contains = ["cannot split a bill among 0 people"]
+
+[[package.metadata.course.run]]
+name = "immediate-eof"
+kind = "eof"
+stdin = ""
+exit_code = 1
+stderr_contains = ["no input received"]

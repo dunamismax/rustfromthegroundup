@@ -33,6 +33,7 @@
 - [Lesson 20: Methods](chapters/20-methods.md)
 - [Lesson 21: Enums and match](chapters/21-enums-and-match.md)
 - [Lesson 22: Option](chapters/22-option.md)
+- [Lesson 23: Result and Errors](chapters/23-result-and-errors.md)
 
 # Part 4: Abstraction
 

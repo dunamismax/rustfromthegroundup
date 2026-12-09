@@ -265,3 +265,15 @@ version = "0.1.0"
 [[package]]
 name = "x22-3-map-and-unwrap-or"
 version = "0.1.0"
+
+[[package]]
+name = "x23-1-parse-and-validate"
+version = "0.1.0"
+
+[[package]]
+name = "x23-2-propagate-with-question-mark"
+version = "0.1.0"
+
+[[package]]
+name = "x23-3-recoverable-vs-fallback"
+version = "0.1.0"

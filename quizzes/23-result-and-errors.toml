@@ -1,0 +1,79 @@
+lesson = "23-result-and-errors"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "Err(\"bad number\")\n"
+options = [
+  "Ok(0)",
+  "Err(\"bad number\")",
+  "It panics at `?`",
+  "It fails to compile because `double_text` cannot use `?`",
+]
+correct_option = 1
+explanation = """
+`parse_positive("oops")` returns `Err("bad number")`. The `?` operator in
+`double_text` immediately returns that `Err` without running `n * 2`, so `main`
+prints `Err("bad number")`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes, it prints `42`",
+  "No -- fails with E0277 because `?` cannot be used in a function returning plain `i32`",
+  "No -- fails with E0308 because `parse` returns a `String`",
+  "No -- fails with E0004 because the `Err` case is not matched",
+]
+correct_option = 1
+explanation = """
+The `?` operator returns early on `Err`, so it may only be used inside a
+function whose return type is `Result` (or `Option`). Returning plain `i32`
+causes `E0277` because `?` has nowhere to propagate the error.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program panic at runtime?"
+snippet = "q3.rs"
+kind = "panic"
+panics = true
+panic_contains = "Result::unwrap()"
+options = [
+  "Yes -- calling `unwrap()` on an `Err` value panics at runtime",
+  "No -- `unwrap()` returns `0` when parsing fails",
+  "No -- it exits cleanly with `Error: ...` and no panic",
+  "No -- it fails to compile with E0277",
+]
+correct_option = 0
+explanation = """
+`"abc".parse::<i32>()` produces `Err(ParseIntError)`. Calling `.unwrap()` on
+any `Err` immediately panics (`called Result::unwrap() on an Err value`). Use
+`?`, `match`, or `unwrap_or` instead of `unwrap()` on untrusted input.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "sum: 15\n"
+options = [
+  "sum: Ok(15)",
+  "sum: 15",
+  "sum: 0",
+  "It fails to compile because `main` cannot return `Result`",
+]
+correct_option = 1
+explanation = """
+`main() -> Result<(), std::num::ParseIntError>` lets you use `?` directly inside
+`main`. Both `"10".parse::<i32>()?` and `"5".parse::<i32>()?` succeed, printing
+`sum: 15` and returning `Ok(())`.
+"""

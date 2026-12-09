@@ -122,6 +122,9 @@ the lesson where it first appears.
 - **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
   signal (`Ok(0)` bytes read from `read_line`) indicating that no more input
   will arrive.
+- **Error propagation** ([Lesson 23](chapters/23-result-and-errors.md)):
+  Passing an `Err` value up to a function's caller rather than handling it
+  locally, usually with the `?` operator.
 - **Exhaustiveness** ([Lesson 21](chapters/21-enums-and-match.md)): The
   compiler's requirement that a `match` expression cover every possible variant
   or value of the matched type (`E0004` when any case is missing).
@@ -252,6 +255,12 @@ the lesson where it first appears.
   An algorithm (such as a Linear Congruential Generator) that computes a
   repeatable sequence of seemingly random numbers from a starting seed.
 
+## Q
+
+- **Question mark operator** ([Lesson 23](chapters/23-result-and-errors.md)):
+  The `?` postfix operator that unwraps an `Ok` (or `Some`) value or returns
+  the `Err` (or `None`) early from the enclosing function.
+
 ## R
 
 - **RAII** ([Lesson 17](chapters/17-drop-and-cleanup.md)): "Resource
@@ -266,6 +275,9 @@ the lesson where it first appears.
 - **Reference** ([Lesson 12](chapters/12-borrowing.md)): A non-owning pointer
   (`&T`) that lets you access a value owned by another variable without taking
   ownership of it.
+- **Result** ([Lesson 23](chapters/23-result-and-errors.md)): The standard
+  library enum `Result<T, E>` (`Ok(T)` or `Err(E)`) representing an operation
+  that can either succeed with a value or fail with an error.
 - **Return type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type written after `->` in a function signature declaring what kind of value
   the function hands back.
