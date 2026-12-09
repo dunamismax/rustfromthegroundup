@@ -135,5 +135,9 @@ name = "l33-iterators"
 version = "0.1.0"
 
 [[package]]
+name = "l34-iterator-adapters"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

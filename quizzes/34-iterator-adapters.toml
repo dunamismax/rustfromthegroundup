@@ -1,0 +1,75 @@
+lesson = "34-iterator-adapters"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "calls = 0\n"
+options = [
+  "calls = 0",
+  "calls = 3",
+  "calls = 1",
+  "It fails to compile because `_iter` is never consumed",
+]
+correct_option = 0
+explanation = """
+`.map(...)` is a lazy iterator adapter: it builds an iterator value without
+running its closure until a consuming adapter (like `.collect()`, `.sum()`, or a
+`for` loop) pulls elements through `.next()`. So `calls` stays `0`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "[4, 8]\n"
+options = [
+  "[2, 4, 6, 8]",
+  "[4, 8]",
+  "[2, 4]",
+  "[1, 2, 3, 4]",
+]
+correct_option = 1
+explanation = """
+`.filter(|n| n % 2 == 0)` keeps only `2` and `4`, and `.map(|n| n * 2)` doubles
+them to `4` and `8`, collected into `[4, 8]`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "[(1, 10), (2, 20)]\n"
+options = [
+  "[(1, 10), (2, 20)]",
+  "[(1, 10), (2, 20), (3, 0)]",
+  "It panics because the two slices have different lengths",
+  "It fails to compile because the two arrays have different sizes",
+]
+correct_option = 0
+explanation = """
+`.zip(...)` pairs elements from both iterators one by one and stops cleanly as
+soon as the shorter iterator returns `None` -- never panicking on length
+mismatches.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "16\n"
+options = [
+  "6",
+  "10",
+  "16",
+  "60",
+]
+correct_option = 2
+explanation = """
+`.fold(10, |acc, &x| acc + x)` starts the accumulator at `10` and adds `1`, `2`,
+and `3` in turn: `10 + 1 + 2 + 3 = 16`.
+"""

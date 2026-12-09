@@ -93,6 +93,9 @@ the lesson where it first appears.
 - **Constructor** ([Lesson 20](chapters/20-methods.md)): An associated function
   (named `new` by convention) inside an `impl` block that builds and returns an
   instance of `Self`.
+- **Consuming adapter** ([Lesson 34](chapters/34-iterator-adapters.md)): An
+  `Iterator` method (such as `collect`, `fold`, `sum`, or `count`) that drives
+  `.next()` to completion and consumes the iterator to produce a final value.
 - **Copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Automatic, cheap
   bitwise duplication on the stack for types with no heap ownership (numbers,
   `bool`, `char`, `&T`, and tuples/arrays containing only `Copy` types), leaving
@@ -205,9 +208,15 @@ the lesson where it first appears.
   `std::iter::Iterator` that yields elements one at a time via
   `next(&mut self) -> Option<Self::Item>`, powering `for` loops and adapter
   pipelines.
+- **Iterator adapter** ([Lesson 34](chapters/34-iterator-adapters.md)): A lazy
+  `Iterator` method (such as `map`, `filter`, `enumerate`, or `zip`) that wraps
+  an iterator to produce a new iterator without doing work until consumed.
 
 ## L
 
+- **Lazy evaluation** ([Lesson 34](chapters/34-iterator-adapters.md)): Deferring
+  computation until a value is actually requested; Rust iterator adapters do
+  zero work until a consuming adapter or `for` loop calls `.next()`.
 - **Let-else** ([Lesson 22](chapters/22-option.md)): A pattern binding
   (`let Pattern = value else { return ...; };`) that binds matched variables in
   the current scope or diverges early if the pattern does not match.

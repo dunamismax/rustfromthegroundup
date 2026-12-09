@@ -397,3 +397,15 @@ version = "0.1.0"
 [[package]]
 name = "x33-3-manual-next-and-generic-iter"
 version = "0.1.0"
+
+[[package]]
+name = "x34-1-filter-map-collect"
+version = "0.1.0"
+
+[[package]]
+name = "x34-2-enumerate-and-zip"
+version = "0.1.0"
+
+[[package]]
+name = "x34-3-fold-accumulators"
+version = "0.1.0"

@@ -47,6 +47,7 @@
 - [Lesson 31: Trait Objects](chapters/31-trait-objects.md)
 - [Lesson 32: Closures](chapters/32-closures.md)
 - [Lesson 33: Iterators](chapters/33-iterators.md)
+- [Lesson 34: Iterator Adapters](chapters/34-iterator-adapters.md)
 
 # Part 5: Building Programs
 
