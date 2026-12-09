@@ -489,6 +489,9 @@ the lesson where it first appears.
 - **Struct update syntax** ([Lesson 19](chapters/19-structs.md)): Writing
   `..other` inside a struct literal to fill in every remaining field by copying
   or moving it from `other`.
+- **Subcommand** ([Lesson 46](chapters/46-todo-app.md)): A named action inside
+  a multi-command CLI (such as `todo add`, `todo list`, or `cargo test`)
+  modeled with `#[derive(Subcommand)]` in `clap`.
 
 ## T
 

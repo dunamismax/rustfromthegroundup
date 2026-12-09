@@ -1,0 +1,76 @@
+lesson = "46-todo-app"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "ids = [1, 3]\n"
+options = [
+  "ids = [1, 2]",
+  "ids = [1, 3]",
+  "ids = [1, 2, 3]",
+  "It panics because ID 2 was removed",
+]
+correct_option = 1
+explanation = """
+Keeping a separate monotonic `next_id` counter means removing task `#2` does
+not reset the counter: the next task gets `#3`, so references to `#2` never
+silently target a different task.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "remaining = [1, 3]\n"
+options = [
+  "remaining = [2]",
+  "remaining = [1, 3]",
+  "remaining = [1, 2, 3]",
+  "It fails to compile because `retain` takes `self` by value",
+]
+correct_option = 1
+explanation = """
+`Vec::retain(|t| !t.done)` keeps only the elements for which the predicate
+returns `true` in place, leaving pending tasks `#1` and `#3`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "[High, Normal, Low]\n"
+options = [
+  "[Low, Normal, High]",
+  "[High, Normal, Low]",
+  "[High, Low, Normal]",
+  "It fails to compile because enums cannot derive `Ord`",
+]
+correct_option = 1
+explanation = """
+When an enum derives `Ord`, variants are ordered in declaration order
+(`Low < Normal < High`), so sorting with `b.cmp(a)` places `High` first and
+`Low` last.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "default empty store\n"
+options = [
+  "fatal error",
+  "default empty store",
+  "opened file",
+  "It panics on missing file",
+]
+correct_option = 1
+explanation = """
+Matching specifically on `ErrorKind::NotFound` lets a CLI tool treat a missing
+storage file as a brand-new empty list while still reporting real errors (like
+permission denied or corrupted JSON).
+"""

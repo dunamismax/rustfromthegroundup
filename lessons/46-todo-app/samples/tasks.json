@@ -1,0 +1,23 @@
+{
+  "next_id": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Write integration tests",
+      "priority": "high",
+      "done": false
+    },
+    {
+      "id": 2,
+      "title": "Pin workspace dependencies",
+      "priority": "normal",
+      "done": true
+    },
+    {
+      "id": 3,
+      "title": "Update README examples",
+      "priority": "low",
+      "done": false
+    }
+  ]
+}

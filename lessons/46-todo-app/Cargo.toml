@@ -1,0 +1,73 @@
+[package]
+name = "l46-todo-app"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "list-all-sample-tasks"
+kind = "valid"
+args = ["--file", "lessons/46-todo-app/samples/tasks.json", "list"]
+exit_code = 0
+stdout_contains = [
+    "[ ] #1 (high) Write integration tests",
+    "[x] #2 (normal) Pin workspace dependencies",
+    "[ ] #3 (low) Update README examples",
+]
+
+[[package.metadata.course.run]]
+name = "list-pending-only"
+kind = "valid"
+args = ["--file", "lessons/46-todo-app/samples/tasks.json", "list", "--pending"]
+exit_code = 0
+stdout_contains = [
+    "[ ] #1 (high) Write integration tests",
+    "[ ] #3 (low) Update README examples",
+]
+
+[[package.metadata.course.run]]
+name = "help-shows-subcommands"
+kind = "valid"
+args = ["--help"]
+exit_code = 0
+stdout_contains = [
+    "add",
+    "list",
+    "done",
+    "remove",
+    "clear-done",
+]
+
+[[package.metadata.course.run]]
+name = "missing-id-returns-clean-error"
+kind = "garbage"
+args = ["--file", "lessons/46-todo-app/samples/tasks.json", "done", "999"]
+exit_code = 1
+stderr_contains = [
+    "task #999 not found",
+]
+
+[[package.metadata.course.run]]
+name = "corrupt-json-returns-clean-error"
+kind = "garbage"
+args = ["--file", "lessons/46-todo-app/samples/corrupt.json", "list"]
+exit_code = 1
+stderr_contains = [
+    "failed to parse tasks JSON",
+    "corrupt.json",
+]
