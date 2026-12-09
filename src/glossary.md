@@ -11,6 +11,9 @@ the lesson where it first appears.
 - **Allocation** ([Lesson 10](chapters/10-stack-and-heap.md)): Requesting a
   block of memory on the heap at runtime (such as when a `String` stores its
   first bytes or grows beyond its current capacity).
+- **ANSI escape code** ([Lesson 44](chapters/44-build-your-own-grep.md)): A
+  special character sequence starting with `\x1b[` (such as `\x1b[1;31m` for
+  bold red and `\x1b[0m` to reset) that terminals interpret to style text.
 - **Argument** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   concrete value passed into a function call for one of its parameters (such as
   `6` and `4` in `area(6, 4)`).
@@ -146,6 +149,9 @@ the lesson where it first appears.
 - **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
   the pieces of a compound value (such as a tuple) into separate variables in a
   single `let` binding, e.g. `let (x, y) = point;`.
+- **Directory traversal** ([Lesson 44](chapters/44-build-your-own-grep.md)):
+  Walking a directory and its nested subdirectories using `std::fs::read_dir`
+  to discover files recursively.
 - **Doc test** ([Lesson 39](chapters/39-testing.md)): A Rust code block inside
   a `///` documentation comment that `cargo test` compiles and executes against
   your library crate's public API so examples stay accurate.

@@ -1,0 +1,77 @@
+lesson = "44-build-your-own-grep"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "0 1 2\n"
+options = [
+  "0 0 1",
+  "0 1 2",
+  "1 0 2",
+  "0 2 1",
+]
+correct_option = 1
+explanation = """
+Standard `grep` uses exit code `0` when at least one match is found, `1` when
+the search succeeded with zero matches, and `2` when an error occurred (even if
+earlier files had matches).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print when its output is captured by a pipe (not an interactive terminal)?"
+snippet = "q2.rs"
+kind = "output"
+answer = "plain\n"
+options = [
+  "colored",
+  "plain",
+  "It panics when stdout is piped",
+  "It fails to compile because `IsTerminal` is nightly-only",
+]
+correct_option = 1
+explanation = """
+`std::io::IsTerminal` is part of the standard library. When stdout is piped or
+redirected to a file, `io::stdout().is_terminal()` returns `false`, so well-
+behaved CLI tools suppress ANSI escape codes (`plain`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Rust makes tools fast\n"
+options = [
+  "rust makes tools fast",
+  "Rust makes tools fast",
+  "no match",
+  "It panics because the cases differ",
+]
+correct_option = 1
+explanation = """
+Lowering copies for the `.contains(...)` check matches `"RUST"` against
+`"Rust"` while still printing the original untouched line (`Rust makes tools
+fast`).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "skipped non-utf8\n"
+options = [
+  "It panics inside `from_utf8`",
+  "skipped non-utf8",
+  "matched",
+  "It prints the raw hex bytes",
+]
+correct_option = 1
+explanation = """
+Reading raw bytes with `read_until(b'\\n', &mut buf)` and checking
+`std::str::from_utf8(&buf)` lets a search tool skip binary files cleanly
+instead of failing or panicking on invalid UTF-8.
+"""

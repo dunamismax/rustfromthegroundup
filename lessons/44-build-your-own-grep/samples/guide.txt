@@ -1,0 +1,3 @@
+Rust makes CLI tools fast and safe.
+Buffers avoid tiny system calls.
+Learning RUST pays off quickly.

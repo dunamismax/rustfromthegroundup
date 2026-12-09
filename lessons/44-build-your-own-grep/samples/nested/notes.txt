@@ -1,0 +1,2 @@
+Nested directories work on every OS.
+rust streams files with BufReader.
