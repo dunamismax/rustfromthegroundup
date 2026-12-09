@@ -1,0 +1,78 @@
+lesson = "22-option"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "missing\n14\n"
+options = [
+  "0\n14",
+  "missing\n14",
+  "missing\n7",
+  "None\nSome(14)",
+]
+correct_option = 1
+explanation = """
+For `None`, `let Some(v) = val else { ... }` takes the `else` branch and returns
+`"missing"`. For `Some(7)`, `v` is bound to `7`, and `v * 2` formats `"14"`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program panic at runtime?"
+snippet = "q2.rs"
+kind = "panic"
+panics = true
+panic_contains = "Option::unwrap()"
+options = [
+  "Yes -- calling `unwrap()` on `None` panics at runtime",
+  "No -- `unwrap()` returns `0` for `Option<i32>` when the value is `None`",
+  "No -- it fails to compile with E0308",
+  "No -- `unwrap()` skips the `println!` line",
+]
+correct_option = 0
+explanation = """
+`Option::unwrap()` succeeds only on `Some(v)`. When called on `None`, it
+immediately panics (`called Option::unwrap() on a None value`), crashing the
+program. Use `unwrap_or(0)` or pattern matching whenever `None` is possible.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes, it prints `15`",
+  "No -- fails with E0277 because you cannot add `Option<i32>` directly to `i32` without handling `None` first",
+  "No -- fails with E0004 because `Option` requires a `match`",
+  "No -- fails with E0382 because `bonus` was moved",
+]
+correct_option = 1
+explanation = """
+`i32` and `Option<i32>` are distinct types, and Rust does not implement `+`
+between them (`E0277`). This is how Rust prevents null-reference bugs: you must
+first unpack or default the `Option<i32>` (for example, `base + bonus.unwrap_or(0)`).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "4 0\n"
+options = [
+  "4 None",
+  "4 0",
+  "0 0",
+  "Some(4) Some(0)",
+]
+correct_option = 1
+explanation = """
+`Some("rust").map(str::len)` produces `Some(4)`, and `.unwrap_or(0)` yields
+`4`. For `None`, `.map(str::len)` stays `None`, and `.unwrap_or(0)` returns the
+fallback `0`.
+"""

@@ -1,0 +1,11 @@
+[package]
+name = "x22-2-let-else-and-if-let"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

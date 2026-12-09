@@ -153,6 +153,9 @@ the lesson where it first appears.
 
 ## I
 
+- **If let** ([Lesson 22](chapters/22-option.md)): Shorthand control flow
+  (`if let Pattern = value { ... }`) that runs a block only when a single
+  pattern matches, avoiding boilerplate `match` arms.
 - **Immutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Unable
   to be reassigned after creation. Every `let` variable in Rust is immutable by
   default unless marked `mut`.
@@ -164,6 +167,9 @@ the lesson where it first appears.
 
 ## L
 
+- **Let-else** ([Lesson 22](chapters/22-option.md)): A pattern binding
+  (`let Pattern = value else { return ...; };`) that binds matched variables in
+  the current scope or diverges early if the pattern does not match.
 - **Lifetime** ([Lesson 16](chapters/16-lifetimes-first-look.md)): The stretch
   of code during which a reference is guaranteed by the borrow checker to point
   at valid, still-alive data.
@@ -208,6 +214,9 @@ the lesson where it first appears.
 
 ## O
 
+- **Option** ([Lesson 22](chapters/22-option.md)): The standard library enum
+  `Option<T>` (`Some(T)` or `None`) used instead of `null` to represent a value
+  that may be absent.
 - **Overflow** ([Lesson 3](chapters/03-numbers-and-types.md)): When an integer
   calculation produces a value outside its type's range (panics in debug builds
   and wraps in release builds unless you use `checked_`, `wrapping_`, or

@@ -253,3 +253,15 @@ version = "0.1.0"
 [[package]]
 name = "x21-3-e0004-fix-exhaustive-match"
 version = "0.1.0"
+
+[[package]]
+name = "x22-1-safe-lookup"
+version = "0.1.0"
+
+[[package]]
+name = "x22-2-let-else-and-if-let"
+version = "0.1.0"
+
+[[package]]
+name = "x22-3-map-and-unwrap-or"
+version = "0.1.0"
