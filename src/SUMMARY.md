@@ -31,6 +31,7 @@
 
 - [Lesson 19: Structs](chapters/19-structs.md)
 - [Lesson 20: Methods](chapters/20-methods.md)
+- [Lesson 21: Enums and match](chapters/21-enums-and-match.md)
 
 # Part 4: Abstraction
 

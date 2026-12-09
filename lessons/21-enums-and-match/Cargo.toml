@@ -1,0 +1,27 @@
+[package]
+name = "l21-enums-and-match"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Priority High -> badge: URGENT (response: 1h)",
+    "Priority Medium -> badge: normal (response: 8h)",
+    "Priority Low -> badge: normal (response: 48h)",
+    "Load 'Rust Radio' (185s) | group: media",
+    "Play | group: transport",
+    "Set volume to 75% | group: media",
+    "Pause | group: transport",
+]

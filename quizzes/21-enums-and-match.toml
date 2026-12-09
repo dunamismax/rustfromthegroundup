@@ -1,0 +1,77 @@
+lesson = "21-enums-and-match"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "Move 4 steps\n"
+options = [
+  "Stop",
+  "Move 4 steps",
+  "Action::Move(4)",
+  "It fails to compile because `Action::Stop` is never constructed",
+]
+correct_option = 1
+explanation = """
+`action` holds `Action::Move(4)`. Matching on `&action` matches the
+`Action::Move(steps)` arm with `steps = &4` and prints `Move 4 steps`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0004"
+options = [
+  "Yes, it prints `go`",
+  "No -- fails with E0004 because `Signal::Yellow` is not handled in the `match`",
+  "No -- fails with E0308 because the arms return string slices",
+  "No -- fails with E0599 because `Signal` has no methods",
+]
+correct_option = 1
+explanation = """
+Rust requires every `match` to be exhaustive. Even though `signal` is
+`Signal::Green` in `main`, the compiler checks all possible variants of
+`Signal` and rejects the missing `Signal::Yellow` arm with `E0004`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "other\n"
+options = [
+  "one",
+  "two",
+  "other",
+  "It fails to compile because `_` cannot be used with integers",
+]
+correct_option = 2
+explanation = """
+`match` tries arms top to bottom. `9` does not match `1` or `2`, so it falls
+into the wildcard arm `_ => "other"` and prints `other`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints `1`",
+  "No -- fails with E0308 because one `match` arm returns an integer and another returns `&str`",
+  "No -- fails with E0004 because the `match` is non-exhaustive",
+  "No -- fails with E0382 because `mode` is moved",
+]
+correct_option = 1
+explanation = """
+`match` is an expression, so every arm must evaluate to the same type. Here the
+first arm produces an integer (`1`) while the second produces `&str`
+(`"off"`), causing a type mismatch (`E0308`).
+"""

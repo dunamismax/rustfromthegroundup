@@ -116,9 +116,15 @@ the lesson where it first appears.
 
 ## E
 
+- **Enum** ([Lesson 21](chapters/21-enums-and-match.md)): A custom type that
+  holds exactly one of a fixed set of named variants, each of which may carry
+  its own data.
 - **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
   signal (`Ok(0)` bytes read from `read_line`) indicating that no more input
   will arrive.
+- **Exhaustiveness** ([Lesson 21](chapters/21-enums-and-match.md)): The
+  compiler's requirement that a `match` expression cover every possible variant
+  or value of the matched type (`E0004` when any case is missing).
 - **Expression** ([Lesson 4](chapters/04-functions-and-expressions.md)): A
   piece of code that evaluates to a value (such as `2 + 3`, a function call, or
   a `{ ... }` block ending without a semicolon).
@@ -335,3 +341,11 @@ the lesson where it first appears.
 
 - **Variable** ([Lesson 2](chapters/02-variables-and-mutability.md)): A name
   bound to a value with `let`.
+- **Variant** ([Lesson 21](chapters/21-enums-and-match.md)): One of the named
+  possibilities inside an `enum` (unit-like, tuple-like, or struct-like).
+
+## W
+
+- **Wildcard pattern** ([Lesson 21](chapters/21-enums-and-match.md)): The `_`
+  pattern in a `match` arm (or binding) that matches any remaining value
+  without binding it to a name.

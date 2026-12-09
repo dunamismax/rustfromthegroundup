@@ -241,3 +241,15 @@ version = "0.1.0"
 [[package]]
 name = "x20-3-e0599-fix-method-call"
 version = "0.1.0"
+
+[[package]]
+name = "x21-1-shape-area"
+version = "0.1.0"
+
+[[package]]
+name = "x21-2-command-router"
+version = "0.1.0"
+
+[[package]]
+name = "x21-3-e0004-fix-exhaustive-match"
+version = "0.1.0"

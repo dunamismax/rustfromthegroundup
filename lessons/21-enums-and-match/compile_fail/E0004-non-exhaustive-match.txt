@@ -1,0 +1,24 @@
+error[E0004]: non-exhaustive patterns: `&Priority::High` not covered
+  --> E0004-non-exhaustive-match.rs:12:11
+   |
+12 |     match p {
+   |           ^ pattern `&Priority::High` not covered
+   |
+note: `Priority` defined here
+  --> E0004-non-exhaustive-match.rs:5:6
+   |
+ 5 | enum Priority {
+   |      ^^^^^^^^
+...
+ 8 |     High,
+   |     ---- not covered
+   = note: the matched value is of type `&Priority`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+   |
+14 ~         Priority::Medium => "medium",
+15 ~         &Priority::High => todo!(),
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0004`.
