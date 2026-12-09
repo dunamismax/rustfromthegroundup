@@ -74,6 +74,8 @@ allow = [
     { crate = "socket2", reason = "Transitive dependency of tokio net (Q-3)" },
     { crate = "tokio-macros", reason = "Transitive dependency of tokio macros feature (Q-3)" },
     { crate = "wasi", reason = "Transitive dependency of tokio/mio on WASI targets (Q-3)" },
+    { crate = "find-msvc-tools", reason = "Transitive dependency of cc on Windows MSVC (Q-3)" },
+    { crate = "shlex", reason = "Transitive dependency of cc (Q-3)" },
 ]
 
 [sources]

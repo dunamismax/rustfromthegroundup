@@ -77,6 +77,7 @@
 # Part 7: Under the Hood
 
 - [Lesson 54: Unsafe Rust](chapters/54-unsafe-rust.md)
+- [Lesson 55: Calling C from Rust](chapters/55-calling-c-from-rust.md)
 
 # Part 8: The Toolsmith Path
 

@@ -1,0 +1,79 @@
+lesson = "55-calling-c-from-rust"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "ok = false, nul_pos = 3\n"
+options = [
+  "ok = true, nul_pos = 0",
+  "ok = false, nul_pos = 3",
+  "ok = false, nul_pos = 6",
+  "It panics inside `CString::new`",
+]
+correct_option = 1
+explanation = """
+C strings end at the first `\\0` byte, so `CString::new("abc\\0def")` returns
+`Err(NulError)` instead of silently truncating the string. `err.nul_position()`
+reports `3`, the byte index of the offending interior NUL byte.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "with_nul = 5, bytes = 4\n"
+options = [
+  "with_nul = 4, bytes = 4",
+  "with_nul = 5, bytes = 4",
+  "with_nul = 5, bytes = 5",
+  "It fails to compile because `CString` has no `as_bytes` method",
+]
+correct_option = 1
+explanation = """
+`CString::new("rust")` appends one trailing `\\0` terminator byte.
+`as_bytes_with_nul()` includes that terminator (length `5`), while `as_bytes()`
+returns only the payload bytes before the terminator (length `4`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0133"
+options = [
+  "Yes -- it prints `7` because `abs` is already inside an `unsafe extern \"C\"` block",
+  "No -- fails with E0133 because calling a foreign C function requires an `unsafe` block",
+  "No -- fails with E0308 because `-7` is not a `c_int`",
+  "No -- fails with E0425 because `abs` is not defined in Rust",
+]
+correct_option = 1
+explanation = """
+Declaring a function inside `unsafe extern "C"` makes that function an
+`unsafe fn` by default. Even though the `extern` block itself is marked
+`unsafe`, every call site (`abs(-7)`) still requires an `unsafe` block
+(`E0133` otherwise).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "text = hi\n"
+options = [
+  "text = hi\\0extra",
+  "text = hi",
+  "It returns an error because of the trailing bytes after the first `\\0`",
+  "It panics at runtime",
+]
+correct_option = 1
+explanation = """
+`CStr::from_bytes_until_nul` stops at the FIRST `\\0` byte (ignoring any
+padding bytes after it, which is common in fixed-size C buffers), so
+`b"hi\\0extra\\0"` decodes cleanly to `"hi"`.
+"""

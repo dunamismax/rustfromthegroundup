@@ -5,6 +5,10 @@ the lesson where it first appears.
 
 ## A
 
+- **ABI** ([Lesson 55](chapters/55-calling-c-from-rust.md)): "Application
+  Binary Interface" -- the low-level calling convention and memory-layout rules
+  (such as `extern "C"` and `#[repr(C)]`) that allow code compiled by different
+  languages or compilers to call one another.
 - **Abstract syntax tree** ([Lesson 38](chapters/38-expression-calculator.md)):
   A tree representation (often built with recursive enums and `Box<Expr>`) of
   the nested grammatical structure of an expression or program.
@@ -83,11 +87,18 @@ the lesson where it first appears.
 - **Buffered I/O** ([Lesson 42](chapters/42-files-and-io.md)): Wrapping a
   `Read` or `Write` handle in `BufReader` or `BufWriter` so small reads and
   writes are batched in memory instead of making one OS system call per piece.
+- **Build script** ([Lesson 55](chapters/55-calling-c-from-rust.md)): A
+  `build.rs` program at the root of a Cargo package that Cargo compiles and
+  runs before building the crate (used with the `cc` crate to compile C code).
 - **Byte** ([Lesson 7](chapters/07-strings.md)): An 8-bit unit of data (`u8`),
   holding a whole number from `0` to `255`. UTF-8 encodes text as a sequence of
   bytes.
 
 ## C
+
+- **C representation** ([Lesson 55](chapters/55-calling-c-from-rust.md)): The
+  `#[repr(C)]` attribute on a Rust struct or enum that guarantees C-compatible
+  field ordering and alignment across an FFI boundary.
 
 - **Capacity** ([Lesson 10](chapters/10-stack-and-heap.md)): The total number
   of bytes currently allocated in a `String`'s heap buffer (`s.capacity()`),
@@ -243,6 +254,10 @@ the lesson where it first appears.
 - **Feature flag** ([Lesson 41](chapters/41-command-line-arguments.md)): An
   optional capability declared by a crate in `Cargo.toml` and enabled by
   dependents with `features = ["..."]` (such as `clap`'s `derive` feature).
+- **FFI** ([Lesson 55](chapters/55-calling-c-from-rust.md)): "Foreign Function
+  Interface" -- Rust's mechanism (`extern "C"`, `CString`, `CStr`) for calling
+  functions written in another language (usually C) or exposing Rust functions
+  to it.
 - **Field** ([Lesson 19](chapters/19-structs.md)): One named piece of data
   inside a `struct`, accessed with dot notation (`book.title`).
 - **Field init shorthand** ([Lesson 19](chapters/19-structs.md)): Writing just
@@ -403,6 +418,9 @@ the lesson where it first appears.
 - **Newline** ([Lesson 1](chapters/01-hello-world.md)): The line-break
   character, written as `\n` inside a string literal, that moves subsequent text
   onto the next line.
+- **NUL terminator** ([Lesson 55](chapters/55-calling-c-from-rust.md)): The
+  zero byte (`\0`) that marks the end of a C string; `CString::new` appends one
+  automatically and rejects Rust strings containing interior `\0` bytes.
 
 ## O
 

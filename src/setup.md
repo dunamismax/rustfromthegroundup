@@ -8,8 +8,12 @@ works natively on Linux, macOS, and Windows — no WSL required.
 
 - **Rust (`rustup`, `rustc`, and `cargo`)** — `rustup` installs and manages the
   Rust compiler (`rustc`) and build tool (`cargo`).
-- **A C linker** — Rust uses your operating system's native linker to assemble
-  final executable binaries. The platform steps below make sure you have one.
+- **A C compiler and linker** — Rust uses your operating system's native linker
+  for every program, and Part 7's C interop lessons (Lessons 55 and 56) also
+  invoke your native C compiler directly: Apple `clang` via Xcode Command Line
+  Tools on macOS, `gcc` (or `clang`) via `build-essential`/`gcc`/`base-devel`
+  on Linux, and MSVC `cl.exe` via Microsoft C++ Build Tools on Windows. The
+  platform steps below make sure you have them.
 - **A terminal** — Terminal on macOS, your Linux terminal emulator, or Windows
   Terminal / PowerShell on Windows.
 - **A text editor with `rust-analyzer`** — VS Code with the `rust-analyzer`
