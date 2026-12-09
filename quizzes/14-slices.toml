@@ -1,0 +1,80 @@
+lesson = "14-slices"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0502"
+options = [
+  "Yes, it prints `hi`",
+  "Yes, it prints an empty line because `s` was cleared",
+  "No -- fails with E0502 because `s.clear()` mutates `s` while the slice `head` still borrows it",
+  "No -- fails with E0382 because `head` moved `s`",
+]
+correct_option = 2
+explanation = """
+`head` is a `&str` slice pointing directly into `s`'s heap bytes. Because
+`head` is printed after `s.clear()`, the shared borrow is still active when
+`clear()` tries to borrow `s` mutably, so the borrow checker rejects it with
+`E0502`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "rust lang\n"
+options = [
+  "rust lang",
+  "rustl ang",
+  "rus tlang",
+  "Nothing -- `..4` includes index 4",
+]
+correct_option = 0
+explanation = """
+Range `..4` covers byte indices `0, 1, 2, 3` (`"rust"`), and `4..` starts at
+byte index `4` through the end (`"lang"`). The end of `..end` is exclusive.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "2\n"
+options = [
+  "1",
+  "2",
+  "3",
+  "Nothing -- `&nums[1..4]` cannot be passed to `&[i32]`",
+]
+correct_option = 1
+explanation = """
+`&nums[1..4]` is the 3-element slice `[2, 3, 4]`, which contains two even
+numbers (`2` and `4`). Any array or sub-slice can be passed to a `&[i32]`
+parameter regardless of its length.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program panic at runtime?"
+snippet = "q4.rs"
+kind = "panic"
+panics = true
+panic_contains = "is not a char boundary"
+options = [
+  "Yes -- it panics because byte index 4 splits a multi-byte UTF-8 character in half",
+  "No -- it prints `caf`",
+  "No -- it prints `caf` followed by a question mark",
+  "No -- it fails to compile with E0277",
+]
+correct_option = 0
+explanation = """
+In UTF-8, `'c'`, `'a'`, and `'f'` take 1 byte each (indices 0, 1, 2), and
+`'\\u{00e9}'` (e with acute accent) takes 2 bytes (indices 3 and 4). Slicing
+`&word[..4]` tries to cut right through the middle of that 2-byte character,
+so Rust panics at runtime rather than producing invalid UTF-8.
+"""

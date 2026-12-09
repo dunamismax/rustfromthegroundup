@@ -1,0 +1,13 @@
+error[E0502]: cannot borrow `sentence` as mutable because it is also borrowed as immutable
+  --> E0502-mutate-while-sliced.rs:27:5
+   |
+26 |     let word = first_word(&sentence);
+   |                           --------- immutable borrow occurs here
+27 |     sentence.clear();
+   |     ^^^^^^^^^^^^^^^^ mutable borrow occurs here
+28 |     println!("first word: {word}");
+   |                            ---- immutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.

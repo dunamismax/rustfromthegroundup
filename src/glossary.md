@@ -96,6 +96,9 @@ the lesson where it first appears.
 
 ## F
 
+- **Fat pointer** ([Lesson 14](chapters/14-slices.md)): A two-word reference
+  (such as `&str` or `&[T]`) that stores both a memory address (`ptr`) and a
+  length (`len`).
 - **Floating-point** ([Lesson 3](chapters/03-numbers-and-types.md)): A number
   with a fractional part, stored as `f32` or `f64` (default).
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
@@ -211,6 +214,9 @@ the lesson where it first appears.
 - **Shared reference** ([Lesson 12](chapters/12-borrowing.md)): An immutable
   reference (`&T`); any number of shared references to the same value may
   coexist because none of them can mutate the data (`E0596`).
+- **Slice** ([Lesson 14](chapters/14-slices.md)): A borrowed, non-owning view
+  (`&str`, `&[T]`, or `&mut [T]`) into a contiguous range of elements inside a
+  `String` or array, stored as a pointer and a length with zero copying.
 - **Stack** ([Lesson 10](chapters/10-stack-and-heap.md)): A fast, last-in,
   first-out region of memory where fixed-size local variables and function
   call frames live and are automatically popped when a function returns.

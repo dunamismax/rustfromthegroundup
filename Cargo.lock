@@ -55,5 +55,9 @@ name = "l13-mutable-references"
 version = "0.1.0"
 
 [[package]]
+name = "l14-slices"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

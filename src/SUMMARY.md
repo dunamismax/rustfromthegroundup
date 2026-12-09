@@ -21,6 +21,7 @@
 - [Lesson 11: Ownership and Moves](chapters/11-ownership-and-moves.md)
 - [Lesson 12: Borrowing](chapters/12-borrowing.md)
 - [Lesson 13: Mutable References](chapters/13-mutable-references.md)
+- [Lesson 14: Slices](chapters/14-slices.md)
 
 # Part 3: Modeling Data
 
