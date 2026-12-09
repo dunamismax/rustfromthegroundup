@@ -879,6 +879,18 @@ name = "x49-3-e0277-fix-rc-to-arc"
 version = "0.1.0"
 
 [[package]]
+name = "x50-1-send-sync-types"
+version = "0.1.0"
+
+[[package]]
+name = "x50-2-work-stealing-text-stats"
+version = "0.1.0"
+
+[[package]]
+name = "x50-3-e0277-fix-refcell-not-sync"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

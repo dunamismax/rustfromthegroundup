@@ -69,6 +69,7 @@
 - [Lesson 47: Threads](chapters/47-threads.md)
 - [Lesson 48: Channels](chapters/48-channels.md)
 - [Lesson 49: Shared State](chapters/49-shared-state.md)
+- [Lesson 50: Send and Sync](chapters/50-send-and-sync.md)
 
 # Part 7: Under the Hood
 

@@ -1,0 +1,3 @@
+Threads share immutable data freely.
+Mutex guards mutable state.
+Channels move ownership.

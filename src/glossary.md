@@ -42,6 +42,9 @@ the lesson where it first appears.
 - **Attribute** ([Lesson 19](chapters/19-structs.md)): Metadata written in
   `#[...]` (or `#![...]`) attached to a Rust item or crate to instruct the
   compiler, such as `#[derive(Debug)]` or `#[test]`.
+- **Auto trait** ([Lesson 50](chapters/50-send-and-sync.md)): A compiler-derived
+  marker trait (such as `Send` or `Sync`) automatically implemented for a
+  struct or enum whenever all of its fields implement it.
 
 ## B
 
@@ -328,6 +331,9 @@ the lesson where it first appears.
 - **Macro** ([Lesson 1](chapters/01-hello-world.md)): A code-generating
   construct in Rust, recognized by the `!` at the end of its name (such as
   `println!`). Macros expand into ordinary Rust code during compilation.
+- **Marker trait** ([Lesson 50](chapters/50-send-and-sync.md)): A trait with no
+  methods (such as `Send`, `Sync`, or `Copy`) that encodes a compile-time
+  guarantee about a type.
 - **Match guard** ([Lesson 26](chapters/26-patterns-in-depth.md)): An extra
   `if condition` attached to a `match` arm that must evaluate to `true` for
   that arm to be selected.
@@ -476,6 +482,9 @@ the lesson where it first appears.
 - **Seed** ([Lesson 9](chapters/09-times-table-quiz.md)): The starting integer
   passed into a pseudorandom number generator; using the same seed always
   reproduces the exact same sequence of numbers.
+- **Send** ([Lesson 50](chapters/50-send-and-sync.md)): Marker auto trait
+  indicating that ownership of a value can be safely transferred to another
+  thread (`Rc<T>` is not `Send`).
 - **Serialization** ([Lesson 43](chapters/43-serialization.md)): Converting
   in-memory Rust structs and enums into a structured text or binary format
   (such as JSON with `serde` and `serde_json`) for storage or transmission.
@@ -528,6 +537,9 @@ the lesson where it first appears.
 - **Subcommand** ([Lesson 46](chapters/46-todo-app.md)): A named action inside
   a multi-command CLI (such as `todo add`, `todo list`, or `cargo test`)
   modeled with `#[derive(Subcommand)]` in `clap`.
+- **Sync** ([Lesson 50](chapters/50-send-and-sync.md)): Marker auto trait
+  indicating that `&T` can be safely shared across threads (`T: Sync` iff
+  `&T: Send`; `RefCell<T>` is not `Sync`, while `Mutex<T>` is).
 
 ## T
 

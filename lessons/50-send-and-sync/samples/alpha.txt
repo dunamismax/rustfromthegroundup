@@ -1,0 +1,2 @@
+Rust checks Send and Sync at compile time.
+Zero data races!

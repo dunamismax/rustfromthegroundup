@@ -1,0 +1,40 @@
+[package]
+name = "l50-send-and-sync"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "analyze-bundled-samples"
+kind = "valid"
+args = [
+    "lessons/50-send-and-sync/samples/alpha.txt",
+    "lessons/50-send-and-sync/samples/beta.txt",
+    "lessons/50-send-and-sync/samples/gamma.txt",
+]
+exit_code = 0
+stdout_contains = [
+    "Marker checks passed: FileStats, Arc<FileStats>, AtomicUsize, and Mutex<Vec<FileStats>> are Send + Sync.",
+    "alpha.txt: 2 lines, 11 words, 60 bytes",
+    "beta.txt: 3 lines, 12 words, 90 bytes",
+    "gamma.txt: 1 lines, 4 words, 37 bytes",
+    "Total (3 files): 6 lines, 27 words, 187 bytes",
+]
+
+[[package.metadata.course.run]]
+name = "missing-file-reports-error"
+kind = "garbage"
+args = ["lessons/50-send-and-sync/samples/does-not-exist.txt"]
+exit_code = 1
+stderr_contains = [
+    "failed to read",
+    "does-not-exist.txt",
+]

@@ -1,0 +1,80 @@
+lesson = "50-send-and-sync"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes -- `Arc` makes any inner type thread-safe automatically",
+  "No -- fails with E0277 because `RefCell<i32>` is not `Sync`",
+  "No -- fails with E0373 because `shared` is borrowed",
+  "Yes -- it prints `1`",
+]
+correct_option = 1
+explanation = """
+`Arc<T>` implements `Send` only when `T: Send + Sync`, because cloning an `Arc`
+lets multiple threads obtain `&T` simultaneously. `RefCell<i32>` is NOT `Sync`
+(its borrow counter is non-atomic), so `Arc<RefCell<i32>>` fails with `E0277`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile, and if so what does it print?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = true
+answer = "cell = 7\n"
+options = [
+  "Yes -- it compiles and prints `cell = 7` because `RefCell<i32>` IS `Send`",
+  "No -- fails with E0277 because `RefCell<i32>` is neither `Send` nor `Sync`",
+  "It panics at runtime because `RefCell` cannot be used outside `main`",
+  "No -- fails with E0373 because `cell` is moved",
+]
+correct_option = 0
+explanation = """
+Moving sole ownership of a `RefCell<i32>` to another thread is completely safe
+because only ONE thread holds it at a time -- so `RefCell<T>` IS `Send` (when
+`T: Send`), even though it is NOT `Sync`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Record is Send + Sync\n"
+options = [
+  "Record is Send + Sync",
+  "It fails to compile with E0277 because `Record` did not write `impl Send`",
+  "It fails to compile because `String` is not `Sync`",
+  "It prints nothing",
+]
+correct_option = 0
+explanation = """
+`Send` and `Sync` are auto traits: because both `String` and `u64` implement
+`Send + Sync`, the compiler automatically implements `Send + Sync` for `Record`
+without any manual `impl` block.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes -- `Wrapper` is private so `Send` only checks public fields",
+  "No -- fails with E0277 because a private `Rc<usize>` field stops `Wrapper` from being `Send`",
+  "Yes -- it prints `ok`",
+  "No -- fails with E0616 because `inner` is private",
+]
+correct_option = 1
+explanation = """
+Auto traits inspect every field of a struct, private or public. Adding even one
+`Rc<usize>` field automatically removes `Send` (and `Sync`) from `Wrapper`,
+which `assert_send::<Wrapper>()` catches immediately with `E0277`.
+"""
