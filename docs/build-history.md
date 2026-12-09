@@ -9,6 +9,29 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-09 (Phase 1 closed)
+
+### Phase 1 steps completed (`P1.2`, `P1.3`)
+
+- [x] **P1.2 · Part 2 lessons 10-18** · Depends on: P1.1
+  - [x] Lessons 10-18 as in [the curriculum](#part-2--ownership-lessons-10-18).
+  - [x] Every ownership idea has an ASCII diagram in the comments showing
+        the stack and the heap before and after (`D-11`), and the chapter
+        shows the same diagram.
+  - [x] Lesson 18 contains no `clone()` that is not needed, checked by a
+        test that runs Clippy's `redundant_clone` lint on it.
+  - Evidence: Lessons 10-18 committed individually (`8ceb124` Lesson 10 `10-stack-and-heap`, `2d3522e` Lesson 11 `11-ownership-and-moves` + `E0382`, `75a516a` Lesson 12 `12-borrowing` + `E0596`, `9c49119` Lesson 13 `13-mutable-references` + `E0499`/`E0502`, `804424f` Lesson 14 `14-slices` + `E0502`, `3e6d992` Lesson 15 `15-copy-and-clone` + `E0505`, `e947d93` Lesson 16 `16-lifetimes-first-look` + `E0106`/`E0597`, `c73dc04` Lesson 17 `17-drop-and-cleanup` + `E0507`, `a1390e4` Lesson 18 `18-text-statistics` with `xtask` test `lesson_18_has_no_redundant_clones` running `clippy::redundant_clone` in an isolated target dir). Local `cargo xtask verify` passed 9/9 (64 lesson tests, 19 `xtask` tests, 16 compile-fail examples, 54 exercises, 72 quiz questions, 28 run cases, 22 book pages / 930 internal links, `cargo deny`).
+  - CI: green (`verify` `48326753869` on `efaf379`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
+- [x] **P1.3 · Review pass for Parts 1-2** · Depends on: P1.2
+  - [x] Read lessons 1-18 in order as a beginner: list every term used
+        before it is explained and every forward reference, then fix them.
+  - [x] Check the glossary covers every UPPERCASE term, and every
+        "Before you start" line names the right lessons.
+  - [x] Record findings and fixes in the handoff log.
+  - Evidence: `d759592` — audited Lessons 1-18, chapters, quizzes, Run It outputs (all 15 non-interactive lessons matched character-for-character; interactive Lessons 6, 9, 18 checked with valid/garbage/EOF inputs), and glossary; added missing `Panic` glossary entry (Lesson 3), removed `Copy` forward reference in Lesson 8 quiz, added `#[test]`/`assert_eq!` one-line reminders to Lessons 5-18 and `Vec::new()` test buffer notes to Lessons 9 and 18, tightened `Before you start` links in Lessons 15 and 17, and verified 9/9 local `cargo xtask verify`.
+  - CI: green (`verify` `48326753869` on `efaf379`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` all passed).
+
 ## 2026-12-09
 
 ### Phase 1 step completed (`P1.1`)

@@ -26,13 +26,13 @@ handoff entries. Agents do not read that file during normal work.
 
 | | |
 | --- | --- |
-| **Current phase** | [Phase 1](#phase-1--parts-1-and-2-first-steps-and-ownership): Parts 1 and 2 complete locally (Lessons 1-18, `P1.2` and `P1.3` ticked locally; awaiting 3-OS CI confirmation to archive `P1.2`-`P1.3` and close Phase 1; `P0.5` waits only on the GitHub Pages repo setting). |
-| **Next step** | Verify 3-OS CI green on `d759592`+ and archive `P1.2`/`P1.3` (closing Phase 1), then start **`P2.1`** (Part 3: Modeling Data, Lessons 19-28 starting with `19-structs`). **`W1`** (website pipeline) is also unblocked. |
-| **In progress** | None. |
-| **Waiting on the maintainer** | None of these blocks Phase 1 or Phase 2. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `47687572697` built the book cleanly and failed only at `Configure Pages` with 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
+| **Current phase** | [Phase 2](#phase-2--parts-3-and-4-modeling-data-and-abstraction): Parts 3 and 4 (Lessons 19-38). Phase 1 closed and archived after 3-OS + Miri CI green (`verify` `48326753869`); `P0.5` waits only on the GitHub Pages repo setting. |
+| **Next step** | **`P2.1`** (Part 3: Modeling Data, Lessons 19-28 starting with `19-structs`). **`W1`** (website pipeline) is also unblocked. |
+| **In progress** | `P2.1` — Building Part 3: Modeling Data (Lessons 19-28), started 2026-12-09. |
+| **Waiting on the maintainer** | None of these blocks Phase 2. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `48329250472` built cleanly and stopped at `Configure Pages` 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
 | **Live** | Nothing yet (book mirror publishes to GitHub Pages as soon as the Pages repo setting is enabled). |
-| **`main`** | `d759592` (Lessons 1-18 complete + `P1.3` review fixes: 64 lesson tests, 19 `xtask` tests including `lesson_18_has_no_redundant_clones`, 16 compile-fail examples, 54 exercises, 72 quiz questions, 28 run cases, 22 book pages / 930 internal links; local macOS `cargo xtask verify` 9/9 passed). |
-| **Last updated** | 2026-12-09 (completed Part 2 Lessons 13-18 / `P1.2` and Parts 1-2 review pass `P1.3`). |
+| **`main`** | `efaf379` (Lessons 1-18 complete + `P1.3` review fixes; 3-OS + Miri CI `verify` `48326753869` green). |
+| **Last updated** | 2026-12-09 (closed Phase 1 after 3-OS CI confirmation; starting `P2.1`). |
 
 ## The 1.0 product
 
@@ -152,7 +152,7 @@ answered, record the answer here and, if it is a product decision, add a
 ## Phase overview
 
 - [ ] **Phase 0 · Foundation, checks and the reference lesson.** Workspace, toolchain, lints, CI on three OSes, the `xtask` checks (run cases, compiler errors, exercises, quizzes, book), the mdBook skeleton, and lesson 1 built completely as the template.
-- [ ] **Phase 1 · Parts 1 and 2: First Steps and Ownership** (lessons 2-18).
+- [x] **Phase 1 · Parts 1 and 2: First Steps and Ownership** (lessons 2-18).
 - [ ] **Phase 2 · Parts 3 and 4: Modeling Data and Abstraction** (lessons 19-38). **Public launch of the site follows this phase** (`Q-8`).
 - [ ] **Phase 3 · Parts 5 and 6: Building Programs and Fearless Concurrency** (lessons 39-53).
 - [ ] **Phase 4 · Parts 7 and 8: Under the Hood and The Toolsmith Path** (lessons 54-64, capstone included).
@@ -337,27 +337,10 @@ a beginner can write small interactive programs and understands ownership
 and borrowing well enough to read any compiler error about them.
 
 **Exit criteria**
-- [ ] Lessons 1-18 meet the definition of done; CI green on three OSes.
+- [x] Lessons 1-18 meet the definition of done; CI green on three OSes (`verify` `48326753869` on `efaf379`).
 - [x] A review pass (`P1.3`) has been done and its findings fixed.
 
-- [x] **P1.2 · Part 2 lessons 10-18** · Depends on: P1.1
-  - [x] Lessons 10-18 as in [the curriculum](#part-2--ownership-lessons-10-18).
-  - [x] Every ownership idea has an ASCII diagram in the comments showing
-        the stack and the heap before and after (`D-11`), and the chapter
-        shows the same diagram.
-  - [x] Lesson 18 contains no `clone()` that is not needed, checked by a
-        test that runs Clippy's `redundant_clone` lint on it.
-  - Evidence: Lessons 10-18 committed individually (`8ceb124` Lesson 10 `10-stack-and-heap`, `2d3522e` Lesson 11 `11-ownership-and-moves` + `E0382`, `75a516a` Lesson 12 `12-borrowing` + `E0596`, `9c49119` Lesson 13 `13-mutable-references` + `E0499`/`E0502`, `804424f` Lesson 14 `14-slices` + `E0502`, `3e6d992` Lesson 15 `15-copy-and-clone` + `E0505`, `e947d93` Lesson 16 `16-lifetimes-first-look` + `E0106`/`E0597`, `c73dc04` Lesson 17 `17-drop-and-cleanup` + `E0507`, `a1390e4` Lesson 18 `18-text-statistics` with `xtask` test `lesson_18_has_no_redundant_clones` running `clippy::redundant_clone` in an isolated target dir). Local `cargo xtask verify` passed 9/9 (64 lesson tests, 19 `xtask` tests, 16 compile-fail examples, 54 exercises, 72 quiz questions, 28 run cases, 22 book pages / 930 internal links, `cargo deny`).
-  - CI: pending 3-OS run on `d759592`+.
-
-- [x] **P1.3 · Review pass for Parts 1-2** · Depends on: P1.2
-  - [x] Read lessons 1-18 in order as a beginner: list every term used
-        before it is explained and every forward reference, then fix them.
-  - [x] Check the glossary covers every UPPERCASE term, and every
-        "Before you start" line names the right lessons.
-  - [x] Record findings and fixes in the handoff log.
-  - Evidence: `d759592` — audited Lessons 1-18, chapters, quizzes, Run It outputs (all 15 non-interactive lessons matched character-for-character; interactive Lessons 6, 9, 18 checked with valid/garbage/EOF inputs), and glossary; added missing `Panic` glossary entry (Lesson 3), removed `Copy` forward reference in Lesson 8 quiz, added `#[test]`/`assert_eq!` one-line reminders to Lessons 5-18 and `Vec::new()` test buffer notes to Lessons 9 and 18, tightened `Before you start` links in Lessons 15 and 17, and verified 9/9 local `cargo xtask verify`.
-  - CI: pending 3-OS run on `d759592`+.
+*(All steps `P1.1`-`P1.3` archived to `docs/build-history.md`.)*
 
 ---
 
