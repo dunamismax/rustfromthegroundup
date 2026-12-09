@@ -385,3 +385,15 @@ version = "0.1.0"
 [[package]]
 name = "x32-3-returning-move-closure"
 version = "0.1.0"
+
+[[package]]
+name = "x33-1-countdown-iterator"
+version = "0.1.0"
+
+[[package]]
+name = "x33-2-step-range-iterator"
+version = "0.1.0"
+
+[[package]]
+name = "x33-3-manual-next-and-generic-iter"
+version = "0.1.0"

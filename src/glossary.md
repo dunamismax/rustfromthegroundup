@@ -17,6 +17,9 @@ the lesson where it first appears.
 - **Associated function** ([Lesson 20](chapters/20-methods.md)): Any function
   defined inside an `impl` block for a type; those without `self` are called
   with `Type::name(...)`.
+- **Associated type** ([Lesson 33](chapters/33-iterators.md)): A placeholder
+  type declared inside a trait (such as `type Item;` in `Iterator`) and fixed
+  to one concrete type by each `impl Trait for Type` block.
 - **At-binding** ([Lesson 26](chapters/26-patterns-in-depth.md)): Writing
   `name @ pattern` in a pattern so the compiler checks that a value matches
   `pattern` while simultaneously binding that value to `name`.
@@ -198,6 +201,10 @@ the lesson where it first appears.
 - **Integer** ([Lesson 3](chapters/03-numbers-and-types.md)): A whole number
   with no decimal point (`i8`..`i128`, `isize` signed; `u8`..`u128`, `usize`
   unsigned).
+- **Iterator** ([Lesson 33](chapters/33-iterators.md)): A type implementing
+  `std::iter::Iterator` that yields elements one at a time via
+  `next(&mut self) -> Option<Self::Item>`, powering `for` loops and adapter
+  pipelines.
 
 ## L
 

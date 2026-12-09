@@ -1,0 +1,78 @@
+lesson = "33-iterators"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "Some(10) Some(20) None\n"
+options = [
+  "10 20 0",
+  "Some(10) Some(20) None",
+  "Some(10) Some(20) Some(10)",
+  "It panics on the third `.next()` call",
+]
+correct_option = 1
+explanation = """
+Each call to `.next()` yields `Some(&elem)` until the slice is exhausted, then
+returns `None` (never panicking or wrapping back to the beginning).
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0596"
+options = [
+  "Yes, it prints `Some(1)`",
+  "No -- fails with E0596 because `.next(&mut self)` requires `iter` to be declared `mut`",
+  "No -- fails with E0382 because `[1, 2]` was moved",
+  "No -- fails with E0599 because slices do not have a `.next()` method",
+]
+correct_option = 1
+explanation = """
+Advancing an iterator mutates its internal cursor (`fn next(&mut self)`), so
+calling `iter.next()` directly requires `let mut iter = ...;` (`E0596`). A `for`
+loop handles creating that `mut` binding for you automatically.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "1 2 3\n"
+options = [
+  "0 1 2",
+  "1 2 3",
+  "1 2 3 4",
+  "It fails to compile because `UpTo` does not implement `IntoIterator` explicitly",
+]
+correct_option = 1
+explanation = """
+Every type that implements `Iterator` automatically gets an `IntoIterator`
+implementation from the standard library, so `for n in UpTo { current: 0, max:
+3 }` calls `.next()` repeatedly and yields `1`, `2`, `3`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `a 2`",
+  "No -- fails with E0382 because `words.into_iter()` moved `words`, so `words.len()` cannot be called afterward",
+  "No -- fails with E0502 because `iter` mutably borrows `words`",
+  "No -- fails with E0596 because `words` is not mutable",
+]
+correct_option = 1
+explanation = """
+`.into_iter()` takes `self` by value and consumes the `Vec` to yield owned
+`String`s. Calling `words.len()` afterward fails with `E0382` (borrow of moved
+value). Use `words.iter()` if you want to keep `words` usable.
+"""
