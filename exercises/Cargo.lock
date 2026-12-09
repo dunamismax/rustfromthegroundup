@@ -313,3 +313,15 @@ version = "0.1.0"
 [[package]]
 name = "x26-3-matches-macro"
 version = "0.1.0"
+
+[[package]]
+name = "x27-1-module-and-reexport"
+version = "0.1.0"
+
+[[package]]
+name = "x27-2-e0603-fix-private-item"
+version = "0.1.0"
+
+[[package]]
+name = "x27-3-e0616-fix-private-field"
+version = "0.1.0"

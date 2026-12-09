@@ -37,6 +37,7 @@
 - [Lesson 24: Vectors](chapters/24-vectors.md)
 - [Lesson 25: Hash Maps](chapters/25-hash-maps.md)
 - [Lesson 26: Patterns in Depth](chapters/26-patterns-in-depth.md)
+- [Lesson 27: Modules and Visibility](chapters/27-modules-and-visibility.md)
 
 # Part 4: Abstraction
 

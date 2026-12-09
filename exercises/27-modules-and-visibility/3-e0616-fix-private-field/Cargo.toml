@@ -1,0 +1,11 @@
+[package]
+name = "x27-3-e0616-fix-private-field"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

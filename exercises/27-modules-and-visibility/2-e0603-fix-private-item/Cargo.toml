@@ -1,0 +1,11 @@
+[package]
+name = "x27-2-e0603-fix-private-item"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

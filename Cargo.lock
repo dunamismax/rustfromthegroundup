@@ -107,5 +107,9 @@ name = "l26-patterns-in-depth"
 version = "0.1.0"
 
 [[package]]
+name = "l27-modules-and-visibility"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

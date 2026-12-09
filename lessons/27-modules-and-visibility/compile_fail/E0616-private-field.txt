@@ -1,0 +1,14 @@
+error[E0616]: field `price_cents` of struct `Item` is private
+  --> E0616-private-field.rs:24:40
+   |
+24 |     println!("{}: {}", item.name, item.price_cents);
+   |                                        ^^^^^^^^^^^ private field
+   |
+help: a method `price_cents` also exists, call it with parentheses
+   |
+24 |     println!("{}: {}", item.name, item.price_cents());
+   |                                                   ++
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0616`.

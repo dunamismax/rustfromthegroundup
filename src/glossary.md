@@ -210,6 +210,12 @@ the lesson where it first appears.
 - **Method** ([Lesson 20](chapters/20-methods.md)): An associated function in
   an `impl` block whose first parameter is a `self` receiver (`&self`,
   `&mut self`, or `self`), called with dot syntax (`value.method()`).
+- **Module** ([Lesson 27](chapters/27-modules-and-visibility.md)): A named
+  namespace (`mod name`) that groups related code and controls what is private
+  or `pub` across a crate.
+- **Module path** ([Lesson 27](chapters/27-modules-and-visibility.md)): A
+  `::`-separated route to an item inside the module tree, such as
+  `crate::catalog::Item` or `super::helper`.
 - **Move** ([Lesson 11](chapters/11-ownership-and-moves.md)): Transferring
   ownership of a value (such as a `String`) from one variable or function to
   another, invalidating the previous binding so it cannot be used again
@@ -284,6 +290,9 @@ the lesson where it first appears.
 - **Range** ([Lesson 5](chapters/05-control-flow.md)): A sequence of
   consecutive numbers written `start..end` (excluding `end`) or `start..=end`
   (including `end`).
+- **Re-export** ([Lesson 27](chapters/27-modules-and-visibility.md)): Using
+  `pub use` to expose an item from a deeper submodule at a shorter public path
+  (such as the crate root).
 - **Receiver** ([Lesson 20](chapters/20-methods.md)): A method's first
   parameter (`&self`, `&mut self`, or `self`), specifying whether the method
   borrows, mutably borrows, or consumes the instance it is called on.
@@ -381,6 +390,9 @@ the lesson where it first appears.
   possibilities inside an `enum` (unit-like, tuple-like, or struct-like).
 - **Vector** ([Lesson 24](chapters/24-vectors.md)): A growable, heap-allocated
   list of same-type elements (`Vec<T>`) backed by a contiguous buffer.
+- **Visibility** ([Lesson 27](chapters/27-modules-and-visibility.md)): Whether
+  an item or struct field is private (the default) or `pub` and accessible from
+  outside its defining module (`E0603`, `E0616`).
 
 ## W
 

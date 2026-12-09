@@ -1,0 +1,15 @@
+error[E0603]: function `apply_discount` is private
+  --> E0603-private-function.rs:11:32
+   |
+11 |     let final_price = pricing::apply_discount(500);
+   |                                ^^^^^^^^^^^^^^ private function
+   |
+note: the function `apply_discount` is defined here
+  --> E0603-private-function.rs:5:5
+   |
+ 5 |     fn apply_discount(cents: u32) -> u32 {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0603`.

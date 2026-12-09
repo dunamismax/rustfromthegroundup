@@ -1,0 +1,79 @@
+lesson = "27-modules-and-visibility"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0603"
+options = [
+  "Yes, it prints `6`",
+  "No -- fails with E0603 because `triple` inside `mod util` is private by default",
+  "No -- fails with E0616 because `util` has private fields",
+  "No -- fails with E0599 because `triple` is not a method",
+]
+correct_option = 1
+explanation = """
+Every function inside a module is private unless marked `pub`. Calling
+`util::triple(2)` from `main` (outside `mod util`) fails with `E0603` (function
+`triple` is private).
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0616"
+options = [
+  "Yes, it prints `99`",
+  "No -- fails with E0616 because `secret` is a private field on a `pub struct`",
+  "No -- fails with E0603 because `Vault` is private",
+  "No -- fails with E0594 because `v` is not mutable",
+]
+correct_option = 1
+explanation = """
+Marking `pub struct Vault` makes the type name public, NOT its fields. Each
+field stays private unless individually marked `pub`, so reading `v.secret`
+from outside `mod store` fails with `E0616`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "ready\n"
+options = [
+  "State::Ready",
+  "ready",
+  "It fails to compile with E0603 because `State::Ready` is not marked `pub`",
+  "It fails to compile because `use` cannot import enums",
+]
+correct_option = 1
+explanation = """
+Unlike struct fields, making an `enum` `pub` automatically makes all of its
+variants public. Importing `state::State` with `use` lets `main` construct and
+match `State::Ready`, printing `ready`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "42\n"
+options = [
+  "42",
+  "It fails to compile with E0603 because `answer` is private in the parent module",
+  "It fails to compile because `super::` is only valid in `#[cfg(test)]`",
+  "Nothing",
+]
+correct_option = 0
+explanation = """
+Child modules can always see private items defined in their ancestor modules
+using `super::`. That is why `#[cfg(test)] mod tests` can test private helpers
+without making them `pub`.
+"""
