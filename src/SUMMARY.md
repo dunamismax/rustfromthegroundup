@@ -43,6 +43,7 @@
 # Part 4: Abstraction
 
 - [Lesson 29: Generics](chapters/29-generics.md)
+- [Lesson 30: Traits](chapters/30-traits.md)
 
 # Part 5: Building Programs
 

@@ -1,0 +1,29 @@
+[package]
+name = "l30-traits"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Concrete article: Rust Basics by Ada",
+    "Concrete video: Ownership in 10 Minutes (12m)",
+    "Article badge (default): [Summary] Rust Basics by Ada (850 words)",
+    "Video badge (overridden): [Video | 12m] Ownership in 10 Minutes -- host: Grace",
+    "Card line: -> [Summary] Rust Basics by Ada (850 words)",
+    "Card line: -> [Video | 12m] Ownership in 10 Minutes -- host: Grace",
+    "Same-type pair: Rust Basics by Ada (850 words) | Traits Explained by Lin (1100 words)",
+    "Debug summary: Video { title: \"Ownership in 10 Minutes\", host: \"Grace\", minutes: 12 } => Ownership in 10 Minutes -- host: Grace",
+    "Returned impl Summary: [Summary] Quick Start by Team (300 words)",
+]

@@ -100,6 +100,9 @@ the lesson where it first appears.
 - **Deep copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Duplicating both
   a value's stack header and the heap memory it points to (as `String::clone()`
   does), creating two completely independent owners.
+- **Default method** ([Lesson 30](chapters/30-traits.md)): A method inside a
+  `trait` definition that already provides a body; implementing types inherit
+  it automatically or may override it.
 - **Dereference** ([Lesson 13](chapters/13-mutable-references.md)): Following a
   reference with `*` (such as `*score += bonus`) to read or overwrite the
   underlying value it points to.
@@ -362,6 +365,12 @@ the lesson where it first appears.
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
   behaves as expected.
+- **Trait** ([Lesson 30](chapters/30-traits.md)): A named contract of methods
+  (required or default) that different types can implement with
+  `impl Trait for Type` to share behavior.
+- **Trait bound** ([Lesson 30](chapters/30-traits.md)): A constraint on a
+  generic type parameter (such as `<T: Summary>` or `&impl Summary`) requiring
+  that concrete types implement specific traits (`E0277`).
 - **Tuple** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size group
   of values that may have different types, written in parentheses such as
   `("Ada", 95_u32, true)`.
@@ -408,6 +417,9 @@ the lesson where it first appears.
 
 ## W
 
+- **Where clause** ([Lesson 30](chapters/30-traits.md)): A `where T: TraitA +
+  TraitB` section placed after a function's return type to keep complex or
+  multi-parameter trait bounds readable.
 - **Wildcard pattern** ([Lesson 21](chapters/21-enums-and-match.md)): The `_`
   pattern in a `match` arm (or binding) that matches any remaining value
   without binding it to a name.

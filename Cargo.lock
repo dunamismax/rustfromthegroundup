@@ -119,5 +119,9 @@ name = "l29-generics"
 version = "0.1.0"
 
 [[package]]
+name = "l30-traits"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

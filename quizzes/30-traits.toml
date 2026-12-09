@@ -1,0 +1,79 @@
+lesson = "30-traits"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "default:a | custom:b\n"
+options = [
+  "default:a | default:b",
+  "default:a | custom:b",
+  "custom:a | custom:b",
+  "It fails to compile because `Alpha` does not implement `tag`",
+]
+correct_option = 1
+explanation = """
+`Label::tag` has a default implementation, so `Alpha` inherits `default:a`
+without writing `tag`. `Beta` overrides `tag` to produce `custom:b`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes, it prints `hello`",
+  "No -- fails with E0277 because `Draft` does not implement `Summary`",
+  "No -- fails with E0599 because `Summary` has no method `headline`",
+  "No -- fails with E0308 because `&Draft` is not a `String`",
+]
+correct_option = 1
+explanation = """
+`show` requires its argument to implement `Summary`. Because `Draft` has no
+`impl Summary for Draft` block, the compiler rejects the call with `E0277`
+(the trait bound `Draft: Summary` is not satisfied).
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints `A and B`",
+  "No -- fails with E0308 because `<T: Name>` forces `first` and `second` to have the exact same concrete type",
+  "No -- fails with E0277 because `B` does not implement `Name`",
+  "No -- fails with E0382 because `a` is moved into `pair`",
+]
+correct_option = 1
+explanation = """
+With `fn pair<T: Name>(first: &T, second: &T)`, both parameters share the same
+type parameter `T`. Passing `&A` fixes `T = A`, so passing `&B` as the second
+argument fails with `E0308`. To allow two different types, write
+`(first: &impl Name, second: &impl Name)` or `<T: Name, U: Name>`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "ready\n"
+options = [
+  "ready",
+  "It fails to compile because `impl Status` cannot be used as a return type",
+  "It fails to compile because `Ready` is private",
+  "It panics at runtime",
+]
+correct_option = 0
+explanation = """
+`fn make_status() -> impl Status` returns a single concrete type (`Ready`) that
+implements `Status`. The caller can invoke any method on `Status` (like
+`.label()`), and the call is resolved at compile time with zero runtime cost.
+"""

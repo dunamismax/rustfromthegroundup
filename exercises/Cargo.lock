@@ -349,3 +349,15 @@ version = "0.1.0"
 [[package]]
 name = "x29-3-generic-either-enum"
 version = "0.1.0"
+
+[[package]]
+name = "x30-1-define-and-implement-trait"
+version = "0.1.0"
+
+[[package]]
+name = "x30-2-trait-bounds-and-where"
+version = "0.1.0"
+
+[[package]]
+name = "x30-3-e0277-fix-missing-bound"
+version = "0.1.0"
