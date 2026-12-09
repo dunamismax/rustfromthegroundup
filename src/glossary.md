@@ -364,6 +364,8 @@ the lesson where it first appears.
   bound to a value with `let`.
 - **Variant** ([Lesson 21](chapters/21-enums-and-match.md)): One of the named
   possibilities inside an `enum` (unit-like, tuple-like, or struct-like).
+- **Vector** ([Lesson 24](chapters/24-vectors.md)): A growable, heap-allocated
+  list of same-type elements (`Vec<T>`) backed by a contiguous buffer.
 
 ## W
 

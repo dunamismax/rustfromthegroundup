@@ -1,0 +1,6 @@
+fn main() {
+    let mut nums = vec![10, 20, 30];
+    let first = &nums[0];
+    nums.push(40);
+    println!("{first}");
+}

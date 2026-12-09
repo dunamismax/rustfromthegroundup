@@ -1,0 +1,27 @@
+[package]
+name = "l24-vectors"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Initial readings: [42, 18, 35, 29]",
+    "Index 1 via get: Some(18)",
+    "Index 9 via get: None",
+    "Sum by reference: 124 (len still 4)",
+    "After +5 and sort: [23, 34, 40, 47]",
+    "Popped highest: Some(47)",
+    "Consumed labels: alpha | beta | gamma",
+]

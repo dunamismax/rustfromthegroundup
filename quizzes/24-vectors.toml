@@ -1,0 +1,78 @@
+lesson = "24-vectors"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0502"
+options = [
+  "Yes, it prints `10`",
+  "No -- fails with E0502 because `nums.push(40)` borrows `nums` mutably while `first` still borrows it immutably",
+  "No -- fails with E0382 because `first` moved `nums`",
+  "No -- fails with E0596 because `nums` is not mutable",
+]
+correct_option = 1
+explanation = """
+Pushing to a `Vec` may allocate a larger heap buffer and free the old one, which
+would leave `first` (`&nums[0]`) pointing at freed memory. The borrow checker
+forbids mutably borrowing `nums` while `first` is still used afterward (`E0502`).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "Some(20) None\n"
+options = [
+  "20 0",
+  "Some(20) None",
+  "Some(10) None",
+  "It panics on `nums.get(5)`",
+]
+correct_option = 1
+explanation = """
+Vectors are zero-indexed, so `nums.get(1)` returns `Some(&20)` (formatted as
+`Some(20)`). `nums.get(5)` is out of bounds, so `.get()` returns `None` instead
+of panicking.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `hi` then `1`",
+  "No -- fails with E0382 because `for w in words` moved `words` by value, so `words.len()` cannot be called afterward",
+  "No -- fails with E0502 because `words` is borrowed by the loop",
+  "No -- fails with E0596 because `words` is not mutable",
+]
+correct_option = 1
+explanation = """
+Iterating with `for w in words` (without `&`) consumes the `Vec`, moving every
+element out of it. To keep using `words` after the loop, iterate by reference:
+`for w in &words`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "[2, 4, 6]\n"
+options = [
+  "[6, 2, 4]",
+  "[2, 4, 6]",
+  "[3, 1, 2]",
+  "It fails to compile because you cannot sort a vector after mutating it",
+]
+correct_option = 1
+explanation = """
+The mutable loop doubles each element in place (`[6, 2, 4]`), and `nums.sort()`
+reorders them in ascending order to `[2, 4, 6]`.
+"""

@@ -277,3 +277,15 @@ version = "0.1.0"
 [[package]]
 name = "x23-3-recoverable-vs-fallback"
 version = "0.1.0"
+
+[[package]]
+name = "x24-1-safe-indexing-and-push"
+version = "0.1.0"
+
+[[package]]
+name = "x24-2-mutate-and-sort"
+version = "0.1.0"
+
+[[package]]
+name = "x24-3-e0502-fix-push-while-borrowed"
+version = "0.1.0"
