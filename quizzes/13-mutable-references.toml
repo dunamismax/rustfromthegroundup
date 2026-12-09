@@ -1,0 +1,79 @@
+lesson = "13-mutable-references"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0499"
+options = [
+  "Yes, it prints `Rust!!`",
+  "No -- fails with E0499 because `a` and `b` are two overlapping mutable references to `word`",
+  "No -- fails with E0502 because `word` is borrowed as both immutable and mutable",
+  "No -- fails with E0382 because `a` moved `word`",
+]
+correct_option = 1
+explanation = """
+Both `a` and `b` are mutable references (`&mut String`) to `word`, and `a` is
+still used after `b` is created. The borrow checker allows at most one active
+mutable reference to a value at a time, so this fails with `E0499`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0502"
+options = [
+  "Yes, it prints `Rust!`",
+  "No -- fails with E0499 because there are two mutable references",
+  "No -- fails with E0502 because `reader` (shared) is still used after `writer` (mutable) borrows `word`",
+  "No -- fails with E0596 because `reader` is immutable",
+]
+correct_option = 2
+explanation = """
+`reader` borrows `word` as shared (`&String`) and is printed at the end of
+`main`. Taking `&mut word` while `reader` is still alive violates "many readers
+OR one writer" and fails with `E0502`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "4 Rust!\n"
+options = [
+  "4 Rust!",
+  "Nothing -- fails with E0502 because `reader` is still in scope until `}`",
+  "5 Rust!",
+  "Nothing -- fails with E0499 because `word` is borrowed twice",
+]
+correct_option = 0
+explanation = """
+A borrow ends at its last use, not at the closing brace of the block. Because
+`reader` is last used on `let n = reader.len();`, the shared borrow finishes
+before `let writer = &mut word;` begins, so the program compiles and prints
+`4 Rust!`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "15\n"
+options = [
+  "10",
+  "15",
+  "Nothing -- fails with E0596 because `bump` needs `mut x: i32`",
+  "Nothing -- fails with E0382 because `score` was moved into `bump`",
+]
+correct_option = 1
+explanation = """
+`bump` takes `&mut i32` and dereferences it with `*value += 5`, modifying
+`score` in `main` directly from `10` to `15`.
+"""

@@ -1,0 +1,23 @@
+//! # Exercise 2: Dereference and Update Numbers
+//!
+//! Implement two functions that use `*` to read and write through `&mut`:
+//! - `increment_capped(counter: &mut u32, max_value: u32) -> bool`: if
+//!   `*counter < max_value`, add `1` to `*counter` and return `true`;
+//!   otherwise leave `*counter` unchanged and return `false`.
+//! - `transfer(from: &mut i32, to: &mut i32, amount: i32) -> bool`: if
+//!   `amount > 0` and `*from >= amount`, subtract `amount` from `*from`, add
+//!   `amount` to `*to`, and return `true`; otherwise leave both unchanged and
+//!   return `false`.
+
+pub fn increment_capped(counter: &mut u32, max_value: u32) -> bool {
+    let _ = counter;
+    let _ = max_value;
+    todo!()
+}
+
+pub fn transfer(from: &mut i32, to: &mut i32, amount: i32) -> bool {
+    let _ = from;
+    let _ = to;
+    let _ = amount;
+    todo!()
+}

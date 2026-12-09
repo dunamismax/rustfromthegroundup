@@ -1,0 +1,13 @@
+error[E0499]: cannot borrow `text` as mutable more than once at a time
+  --> E0499-two-mutable-borrows.rs:14:18
+   |
+13 |     let first = &mut text;
+   |                 --------- first mutable borrow occurs here
+14 |     let second = &mut text;
+   |                  ^^^^^^^^^ second mutable borrow occurs here
+15 |     first.push_str(" is");
+   |     ----- first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.

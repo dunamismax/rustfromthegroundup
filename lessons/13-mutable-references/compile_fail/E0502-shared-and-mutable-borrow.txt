@@ -1,0 +1,14 @@
+error[E0502]: cannot borrow `text` as mutable because it is also borrowed as immutable
+  --> E0502-shared-and-mutable-borrow.rs:14:18
+   |
+13 |     let reader = &text;
+   |                  ----- immutable borrow occurs here
+14 |     let writer = &mut text;
+   |                  ^^^^^^^^^ mutable borrow occurs here
+15 |     writer.push_str("!");
+16 |     println!("{reader}");
+   |                ------ immutable borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0502`.

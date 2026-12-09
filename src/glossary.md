@@ -22,6 +22,9 @@ the lesson where it first appears.
   its final expression when there is no trailing semicolon.
 - **Boolean** ([Lesson 3](chapters/03-numbers-and-types.md)): The `bool` type,
   holding either `true` or `false`.
+- **Borrow checker** ([Lesson 13](chapters/13-mutable-references.md)): The part
+  of the Rust compiler that verifies all borrowing rules at compile time (many
+  shared readers OR one mutable writer, and no reference outliving its owner).
 - **Borrowing** ([Lesson 12](chapters/12-borrowing.md)): Creating a reference
   (`&T`) to a value so another binding or function can read it temporarily
   while the original variable keeps ownership.
@@ -72,6 +75,9 @@ the lesson where it first appears.
 
 ## D
 
+- **Dereference** ([Lesson 13](chapters/13-mutable-references.md)): Following a
+  reference with `*` (such as `*score += bonus`) to read or overwrite the
+  underlying value it points to.
 - **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
   the pieces of a compound value (such as a tuple) into separate variables in a
   single `let` binding, e.g. `let (x, y) = point;`.
@@ -132,6 +138,10 @@ the lesson where it first appears.
   (`E0382`).
 - **Mutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Marked
   with `mut` so a variable's value may be changed in place.
+- **Mutable reference** ([Lesson 13](chapters/13-mutable-references.md)): An
+  exclusive read-write reference (`&mut T`) that lets code modify a borrowed
+  value in place; at most one mutable reference to a value may be active at a
+  time (`E0499`, `E0502`).
 
 ## N
 
