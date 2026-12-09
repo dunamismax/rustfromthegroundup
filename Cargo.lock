@@ -127,5 +127,9 @@ name = "l31-trait-objects"
 version = "0.1.0"
 
 [[package]]
+name = "l32-closures"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

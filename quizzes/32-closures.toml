@@ -1,0 +1,78 @@
+lesson = "32-closures"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "13 10\n"
+options = [
+  "13 10",
+  "13 13",
+  "It fails to compile because `base` was moved into `add_base`",
+  "It fails to compile because `add_base` has no parameter type annotation",
+]
+correct_option = 0
+explanation = """
+`add_base` only reads `base`, so Rust captures `base` by shared reference
+(`&i32`). `base` stays readable right after calling `add_base(3)`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "hits = 2\n"
+options = [
+  "hits = 0",
+  "hits = 1",
+  "hits = 2",
+  "It fails to compile because a closure cannot mutate an outer variable",
+]
+correct_option = 2
+explanation = """
+Because `bump` mutates `hits`, Rust captures `&mut hits` and implements `FnMut`.
+Marking `mut bump` lets us call it twice; after the second call, the mutable
+borrow ends so `println!` can read `hits` (`2`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `4` twice",
+  "No -- fails with E0382 because `consume` moves `word` inside its body, making it `FnOnce` (callable only once)",
+  "No -- fails with E0596 because `consume` is not declared `mut`",
+  "No -- fails with E0502 because `word` is borrowed twice",
+]
+correct_option = 1
+explanation = """
+Moving `word` out of the closure's captured environment means the closure
+implements only `FnOnce`. Calling `consume()` the first time consumes the
+closure itself, so calling `consume()` a second time fails with `E0382`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints `5 hi`",
+  "No -- fails with E0308 because once a closure's parameter type is inferred as an integer, it cannot be called with `&str`",
+  "No -- fails with E0284 because `identity` needs a turbofish",
+  "No -- fails with E0382 because `identity` is `FnOnce`",
+]
+correct_option = 1
+explanation = """
+Unlike a generic function `fn identity<T>(x: T) -> T`, a closure is NOT generic
+over its arguments. The first call `identity(5)` locks `x`'s type to an integer,
+so `identity(\"hi\")` fails with `E0308`.
+"""

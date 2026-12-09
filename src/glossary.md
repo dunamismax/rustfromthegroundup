@@ -54,6 +54,9 @@ the lesson where it first appears.
 - **Capacity** ([Lesson 10](chapters/10-stack-and-heap.md)): The total number
   of bytes currently allocated in a `String`'s heap buffer (`s.capacity()`),
   always greater than or equal to its length (`s.len()`).
+- **Capture** ([Lesson 32](chapters/32-closures.md)): A closure grabbing a
+  variable from its surrounding scope by shared reference (`&T`), mutable
+  reference (`&mut T`), or move (`T`).
 - **Cargo** ([Lesson 1](chapters/01-hello-world.md)): Rust's official build
   tool and package manager. Commands like `cargo run` and `cargo test` compile
   your code, run it, and check its tests.
@@ -66,6 +69,9 @@ the lesson where it first appears.
 - **Clone** ([Lesson 15](chapters/15-copy-and-clone.md)): An explicit
   `.clone()` call that duplicates a value, including allocating a fresh heap
   buffer for heap-owning types like `String`.
+- **Closure** ([Lesson 32](chapters/32-closures.md)): An anonymous inline
+  function (`|params| body`) that can capture variables from its surrounding
+  scope and implements `Fn`, `FnMut`, and/or `FnOnce`.
 - **Comment** ([Lesson 1](chapters/01-hello-world.md)): Notes written inside
   source code for human readers that the compiler ignores (`//` for a line
   comment, `//!` at the top of a file for module documentation).
@@ -239,6 +245,9 @@ the lesson where it first appears.
   ownership of a value (such as a `String`) from one variable or function to
   another, invalidating the previous binding so it cannot be used again
   (`E0382`).
+- **Move closure** ([Lesson 32](chapters/32-closures.md)): A closure written
+  with the `move` keyword (`move |x| ...`) that takes ownership of all variables
+  it captures from the enclosing scope.
 - **Mutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Marked
   with `mut` so a variable's value may be changed in place.
 - **Mutable reference** ([Lesson 13](chapters/13-mutable-references.md)): An

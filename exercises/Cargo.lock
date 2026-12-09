@@ -373,3 +373,15 @@ version = "0.1.0"
 [[package]]
 name = "x31-3-e0038-fix-dyn-compatible"
 version = "0.1.0"
+
+[[package]]
+name = "x32-1-apply-and-filter"
+version = "0.1.0"
+
+[[package]]
+name = "x32-2-fnmut-accumulator"
+version = "0.1.0"
+
+[[package]]
+name = "x32-3-returning-move-closure"
+version = "0.1.0"

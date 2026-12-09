@@ -1,0 +1,25 @@
+[package]
+name = "l32-closures"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Concrete double twice: 20",
+    "Captured by &: [15, 25, 35] (offset still 5)",
+    "Captured by &mut: running total = 60",
+    "Captured by move (FnOnce): consumed 'draft' (len 5)",
+    "Returned move closure: 10 + 7 = 17, 25 + 7 = 32",
+]
