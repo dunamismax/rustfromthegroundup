@@ -1,0 +1,79 @@
+lesson = "15-copy-and-clone"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0505"
+options = [
+  "Yes, it prints `rust 4`",
+  "No -- fails with E0505 because `s` is moved into `drop_it` while `view` still borrows it",
+  "No -- fails with E0502 because `drop_it` borrows `s` mutably",
+  "No -- fails with E0596 because `s` is not declared `mut`",
+]
+correct_option = 1
+explanation = """
+`view` borrows `s` and is used inside `println!`. Passing `s` by value to
+`drop_it(s)` moves `s` out while `view` still needs it alive, which the borrow
+checker rejects with `E0505` ("cannot move out of `s` because it is borrowed").
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `10` because `i32` is `Copy`",
+  "Yes, tuples are always `Copy`",
+  "No -- fails with E0382 because `(i32, String)` is NOT `Copy`, so `let b = a;` moved the whole tuple",
+  "No -- fails with E0505 because `a.0` is still borrowed",
+]
+correct_option = 2
+explanation = """
+A tuple is `Copy` only if EVERY element inside it is `Copy`. Because the second
+element is a `String` (which owns heap memory), `(i32, String)` moves on
+assignment, making `a` unusable afterward (`E0382`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "hi hi!\n"
+options = [
+  "hi hi!",
+  "hi! hi!",
+  "Nothing -- fails with E0382 because `orig` was moved by `clone()`",
+  "Nothing -- fails with E0596 because `orig` is not `mut`",
+]
+correct_option = 0
+explanation = """
+`orig.clone()` borrows `orig` and allocates a brand-new heap buffer with its
+own copy of `"hi"`. Pushing `'!'` onto `copy` leaves `orig` untouched, so it
+prints `hi hi!`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "1 99\n"
+options = [
+  "99 99",
+  "1 99",
+  "Nothing -- arrays are not `Copy` and must be cloned",
+  "Nothing -- fails with E0382 on `a[0]`",
+]
+correct_option = 1
+explanation = """
+An array `[i32; 3]` contains only `Copy` elements (`i32`), so the array itself
+is `Copy`. `let mut b = a;` copies all three integers on the stack, leaving `a`
+valid and independent of changes to `b`.
+"""

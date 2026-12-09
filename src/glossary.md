@@ -54,6 +54,9 @@ the lesson where it first appears.
 - **Character** ([Lesson 3](chapters/03-numbers-and-types.md)): A `char`
   written in single quotes (such as `'A'`), storing one 4-byte Unicode scalar
   value.
+- **Clone** ([Lesson 15](chapters/15-copy-and-clone.md)): An explicit
+  `.clone()` call that duplicates a value, including allocating a fresh heap
+  buffer for heap-owning types like `String`.
 - **Comment** ([Lesson 1](chapters/01-hello-world.md)): Notes written inside
   source code for human readers that the compiler ignores (`//` for a line
   comment, `//!` at the top of a file for module documentation).
@@ -69,12 +72,19 @@ the lesson where it first appears.
 - **Constant** ([Lesson 2](chapters/02-variables-and-mutability.md)): A named
   compile-time value declared with `const` and an explicit type, never mutable,
   named in `SCREAMING_SNAKE_CASE`.
+- **Copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Automatic, cheap
+  bitwise duplication on the stack for types with no heap ownership (numbers,
+  `bool`, `char`, `&T`, and tuples/arrays containing only `Copy` types), leaving
+  the original variable valid.
 - **Crate** ([Lesson 1](chapters/01-hello-world.md)): A single unit of Rust
   code that the compiler compiles at once — either a binary crate (an
   executable program) or a library crate (reusable code used by other crates).
 
 ## D
 
+- **Deep copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Duplicating both
+  a value's stack header and the heap memory it points to (as `String::clone()`
+  does), creating two completely independent owners.
 - **Dereference** ([Lesson 13](chapters/13-mutable-references.md)): Following a
   reference with `*` (such as `*score += bonus`) to read or overwrite the
   underlying value it points to.
