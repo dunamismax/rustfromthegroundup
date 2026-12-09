@@ -63,5 +63,9 @@ name = "l15-copy-and-clone"
 version = "0.1.0"
 
 [[package]]
+name = "l16-lifetimes-first-look"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

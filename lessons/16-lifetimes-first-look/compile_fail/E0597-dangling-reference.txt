@@ -1,0 +1,15 @@
+error[E0597]: `temp` does not live long enough
+  --> E0597-dangling-reference.rs:16:13
+   |
+15 |         let temp = String::from("short-lived");
+   |             ---- binding `temp` declared here
+16 |         r = temp.as_str();
+   |             ^^^^ borrowed value does not live long enough
+17 |     }
+   |     - `temp` dropped here while still borrowed
+18 |     println!("{r}");
+   |                - borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0597`.

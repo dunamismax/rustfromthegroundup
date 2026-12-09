@@ -82,6 +82,9 @@ the lesson where it first appears.
 
 ## D
 
+- **Dangling reference** ([Lesson 16](chapters/16-lifetimes-first-look.md)): A
+  reference pointing at memory whose owner has already been freed; Rust's
+  borrow checker prevents dangling references at compile time (`E0597`).
 - **Deep copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Duplicating both
   a value's stack header and the heap memory it points to (as `String::clone()`
   does), creating two completely independent owners.
@@ -134,6 +137,17 @@ the lesson where it first appears.
 
 ## L
 
+- **Lifetime** ([Lesson 16](chapters/16-lifetimes-first-look.md)): The stretch
+  of code during which a reference is guaranteed by the borrow checker to point
+  at valid, still-alive data.
+- **Lifetime annotation** ([Lesson 16](chapters/16-lifetimes-first-look.md)): A
+  label starting with an apostrophe (such as `'a`) that tells the borrow
+  checker how the lifetimes of a function's input and output references relate
+  (`E0106`).
+- **Lifetime elision** ([Lesson 16](chapters/16-lifetimes-first-look.md)): The
+  compiler's built-in rules for inferring obvious lifetime annotations
+  automatically (such as a function with one input reference and one output
+  reference).
 - **Loop** ([Lesson 5](chapters/05-control-flow.md)): A control-flow construct
   (`loop`, `while`, or `for`) that repeats a block of code.
 - **Loop label** ([Lesson 5](chapters/05-control-flow.md)): A name prefixed

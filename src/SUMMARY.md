@@ -23,6 +23,7 @@
 - [Lesson 13: Mutable References](chapters/13-mutable-references.md)
 - [Lesson 14: Slices](chapters/14-slices.md)
 - [Lesson 15: Copy and Clone](chapters/15-copy-and-clone.md)
+- [Lesson 16: Lifetimes: First Look](chapters/16-lifetimes-first-look.md)
 
 # Part 3: Modeling Data
 

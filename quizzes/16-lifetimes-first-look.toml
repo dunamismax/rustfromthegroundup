@@ -1,0 +1,82 @@
+lesson = "16-lifetimes-first-look"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0597"
+options = [
+  "Yes, it prints `hi`",
+  "No -- fails with E0597 because `inner` is dropped at `}` before `r` is printed",
+  "No -- fails with E0106 because `r` needs a `'a` annotation",
+  "No -- fails with E0382 because `inner` was moved",
+]
+correct_option = 1
+explanation = """
+`inner` only lives inside the `{ ... }` block and is freed at the closing `}`.
+Using `r` on `println!("{r}")` afterward would read freed memory, so the borrow
+checker rejects it with `E0597` ("`inner` does not live long enough").
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0106"
+options = [
+  "Yes, it prints `longer`",
+  "No -- fails with E0597 because string literals do not live long enough",
+  "No -- fails with E0106 because `pick` takes two `&str` inputs and returns `&str` without a lifetime annotation",
+  "No -- fails with E0308 because `if` branches have different types",
+]
+correct_option = 2
+explanation = """
+Lifetime elision works automatically when a function has a single input
+reference, not two. Because `pick` takes two `&str` arguments and returns
+`&str`, the compiler requires `<'a>` and rejects the signature with `E0106`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "outer text\n"
+options = [
+  "outer text",
+  "hi",
+  "Nothing -- fails with E0597 because `inner` lives in a smaller scope than `outer`",
+  "Nothing -- fails with E0106",
+]
+correct_option = 0
+explanation = """
+`best` is created AND printed inside the inner block, where BOTH `outer` and
+`inner` are still alive. That satisfies `'a` (the overlap of both lifetimes),
+so the program compiles and prints `outer text`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0597"
+options = [
+  "Yes, it prints `outer text` because `outer` is longer and still alive",
+  "No -- fails with E0597 because `best`'s lifetime is bounded by the shorter input (`inner`), which dies at `}`",
+  "No -- fails with E0106 because `longer` needs two lifetime parameters",
+  "No -- fails with E0505 because `outer` is moved",
+]
+correct_option = 1
+explanation = """
+The signature `longer<'a>(a: &'a str, b: &'a str) -> &'a str` means the return
+value is only guaranteed to live for the overlap of `a` and `b` -- the SHORTER
+lifetime (`inner`). Even though `outer` happens to be longer at runtime, the
+borrow checker checks only the signature and rejects printing `best` after
+`inner` is dropped (`E0597`).
+"""
