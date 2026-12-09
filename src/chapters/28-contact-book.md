@@ -16,12 +16,12 @@ with focused submodules and keeps `src/main.rs` thin:
 
 ```text
 lessons/28-contact-book/
-├── Cargo.toml
-└── src/
-    ├── lib.rs         pub mod book, pub mod command, execute_command, run_session
-    ├── book.rs        Contact & ContactBook (HashMap storage, validation, sorted listing)
-    ├── command.rs     Command enum & parse_command (Result-based parser)
-    └── main.rs        locks stdin/stdout and delegates to run_session
+|-- Cargo.toml
+\-- src/
+    |-- lib.rs         pub mod book, pub mod command, execute_command, run_session
+    |-- book.rs        Contact & ContactBook (HashMap storage, validation, sorted listing)
+    |-- command.rs     Command enum & parse_command (Result-based parser)
+    \-- main.rs        locks stdin/stdout and delegates to run_session
 ```
 
 Notice how each Part 3 concept carries a real job:

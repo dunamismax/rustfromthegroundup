@@ -20,7 +20,8 @@ sizes in memory, a trait object always lives behind a pointer:
 - `&dyn Drawable` borrows any value implementing `Drawable` (zero heap
   allocation).
 - `Box<dyn Drawable>` owns a value stored on the heap with `Box::new(...)`
-  (Lesson 36 covers `Box` and other smart pointers in full).
+  ([Lesson 36: Smart Pointers](36-smart-pointers.md) covers `Box` and other
+  smart pointers in full).
 
 Both `&dyn Drawable` and `Box<dyn Drawable>` are two-word fat pointers pairing a
 data pointer with a pointer to the type's **vtable** (virtual method table):

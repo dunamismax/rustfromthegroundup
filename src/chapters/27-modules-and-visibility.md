@@ -19,12 +19,12 @@ Look at the four files under `lessons/27-modules-and-visibility/src/`:
 
 ```text
 lessons/27-modules-and-visibility/
-├── Cargo.toml           package name: `l27-modules-and-visibility`
-└── src/
-    ├── lib.rs           library crate root (crate name: `l27_modules_and_visibility`)
-    ├── catalog.rs       loaded by `pub mod catalog;` inside `src/lib.rs`
-    ├── formatting.rs    loaded by `pub mod formatting;` inside `src/lib.rs`
-    └── main.rs          binary crate root; imports from `l27_modules_and_visibility`
+|-- Cargo.toml           package name: `l27-modules-and-visibility`
+\-- src/
+    |-- lib.rs           library crate root (crate name: `l27_modules_and_visibility`)
+    |-- catalog.rs       loaded by `pub mod catalog;` inside `src/lib.rs`
+    |-- formatting.rs    loaded by `pub mod formatting;` inside `src/lib.rs`
+    \-- main.rs          binary crate root; imports from `l27_modules_and_visibility`
 ```
 
 1. **Two crate roots by convention:** Cargo automatically treats `src/lib.rs`

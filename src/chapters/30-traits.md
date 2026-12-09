@@ -66,8 +66,8 @@ where
 
 - **Returning `impl Trait`:** `fn starter_article() -> impl Summary` returns a
   single concrete type hidden behind the trait. Every return path must still
-  produce the same concrete type (for mixing different types at runtime, Lesson
-  31 introduces `Box<dyn Trait>`).
+  produce the same concrete type (for mixing different types at runtime, see
+  [Lesson 31: Trait Objects](31-trait-objects.md)).
 
 ## When the compiler says no
 
