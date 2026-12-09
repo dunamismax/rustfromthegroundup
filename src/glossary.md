@@ -231,6 +231,10 @@ the lesson where it first appears.
   compiler's built-in rules for inferring obvious lifetime annotations
   automatically (such as a function with one input reference and one output
   reference).
+- **Lifetime parameter** ([Lesson 35](chapters/35-lifetimes-in-depth.md)): A
+  generic lifetime label declared in angle brackets on a struct, enum, `impl`,
+  or function (such as `struct Excerpt<'a>`) tying borrowed fields or outputs
+  to their source (`E0106`).
 - **Loop** ([Lesson 5](chapters/05-control-flow.md)): A control-flow construct
   (`loop`, `while`, or `for`) that repeats a block of code.
 - **Loop label** ([Lesson 5](chapters/05-control-flow.md)): A name prefixed
@@ -382,6 +386,9 @@ the lesson where it first appears.
 - **Static dispatch** ([Lesson 31](chapters/31-trait-objects.md)): Resolving
   trait method calls at compile time through monomorphization (`<T: Trait>` or
   `impl Trait`), with zero runtime indirection.
+- **Static lifetime** ([Lesson 35](chapters/35-lifetimes-in-depth.md)): The
+  special lifetime `'static`, meaning a reference remains valid for the entire
+  duration of the running program (such as string literals `&'static str`).
 - **Statement** ([Lesson 1](chapters/01-hello-world.md)): An instruction that
   performs an action and usually ends with a semicolon (`;`).
 - **String literal** ([Lesson 1](chapters/01-hello-world.md)): Fixed text

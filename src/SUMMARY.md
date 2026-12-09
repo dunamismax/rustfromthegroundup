@@ -48,6 +48,7 @@
 - [Lesson 32: Closures](chapters/32-closures.md)
 - [Lesson 33: Iterators](chapters/33-iterators.md)
 - [Lesson 34: Iterator Adapters](chapters/34-iterator-adapters.md)
+- [Lesson 35: Lifetimes in Depth](chapters/35-lifetimes-in-depth.md)
 
 # Part 5: Building Programs
 

@@ -1,0 +1,79 @@
+lesson = "35-lifetimes-in-depth"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0106"
+options = [
+  "Yes, it prints `rust`",
+  "No -- fails with E0106 because `Tag` stores a `&str` without declaring a lifetime parameter `<'a>`",
+  "No -- fails with E0597 because `name` does not live long enough",
+  "No -- fails with E0308 because `&str` cannot be a struct field",
+]
+correct_option = 1
+explanation = """
+Rust does not elide lifetimes on struct definitions. Any struct holding a
+reference must declare a lifetime parameter (`struct Tag<'a> { name: &'a str }`),
+or it fails with `E0106`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0597"
+options = [
+  "Yes, it prints `hello`",
+  "No -- fails with E0597 because `source` is dropped at the end of the inner block while `view` still borrows it",
+  "No -- fails with E0106 because `View` is missing a lifetime parameter",
+  "No -- fails with E0382 because `source` was moved into `view`",
+]
+correct_option = 1
+explanation = """
+`View<'a>` promises it will not outlive the string it borrows. `source` is
+dropped when the inner `{ ... }` block ends, so printing `view.text` outside
+would read freed memory; the borrow checker rejects it with `E0597`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "outer\n"
+options = [
+  "outer",
+  "inner",
+  "It fails to compile with E0597 because `inner` is dropped before `println!`",
+  "It fails to compile with E0106 because `'b` is unused in the return type",
+]
+correct_option = 0
+explanation = """
+Because `pick_first<'a, 'b>` returns `&'a str`, the returned slice borrows ONLY
+from `outer` (`'a`), not from `inner` (`'b`). Dropping `inner` at the end of the
+block is completely safe.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "online\n"
+options = [
+  "online",
+  "It fails to compile with E0106 because `label` has no input references",
+  "It fails to compile with E0597 because `\"online\"` is dropped when `label` returns",
+  "It panics at runtime",
+]
+correct_option = 0
+explanation = """
+String literals live inside the compiled binary for the entire program run, so
+`\"online\"` has type `&'static str` and can be returned from a function that
+takes no reference parameters at all.
+"""

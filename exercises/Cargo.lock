@@ -409,3 +409,15 @@ version = "0.1.0"
 [[package]]
 name = "x34-3-fold-accumulators"
 version = "0.1.0"
+
+[[package]]
+name = "x35-1-borrowing-struct"
+version = "0.1.0"
+
+[[package]]
+name = "x35-2-multiple-lifetimes-and-static"
+version = "0.1.0"
+
+[[package]]
+name = "x35-3-e0106-fix-struct-lifetime"
+version = "0.1.0"
