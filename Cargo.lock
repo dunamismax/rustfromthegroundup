@@ -99,5 +99,9 @@ name = "l24-vectors"
 version = "0.1.0"
 
 [[package]]
+name = "l25-hash-maps"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

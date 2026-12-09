@@ -289,3 +289,15 @@ version = "0.1.0"
 [[package]]
 name = "x24-3-e0502-fix-push-while-borrowed"
 version = "0.1.0"
+
+[[package]]
+name = "x25-1-word-counter"
+version = "0.1.0"
+
+[[package]]
+name = "x25-2-inventory-updates"
+version = "0.1.0"
+
+[[package]]
+name = "x25-3-defaults-and-sorted-keys"
+version = "0.1.0"

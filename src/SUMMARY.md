@@ -35,6 +35,7 @@
 - [Lesson 22: Option](chapters/22-option.md)
 - [Lesson 23: Result and Errors](chapters/23-result-and-errors.md)
 - [Lesson 24: Vectors](chapters/24-vectors.md)
+- [Lesson 25: Hash Maps](chapters/25-hash-maps.md)
 
 # Part 4: Abstraction
 

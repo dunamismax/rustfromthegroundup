@@ -119,6 +119,9 @@ the lesson where it first appears.
 - **Enum** ([Lesson 21](chapters/21-enums-and-match.md)): A custom type that
   holds exactly one of a fixed set of named variants, each of which may carry
   its own data.
+- **Entry API** ([Lesson 25](chapters/25-hash-maps.md)): `HashMap::entry(key)`
+  paired with methods like `.or_insert(default)` to inspect, initialize, or
+  mutate a map entry in a single lookup.
 - **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
   signal (`Ok(0)` bytes read from `read_line`) indicating that no more input
   will arrive.
@@ -150,6 +153,9 @@ the lesson where it first appears.
 
 ## H
 
+- **Hash map** ([Lesson 25](chapters/25-hash-maps.md)): A heap-allocated
+  key-value collection (`std::collections::HashMap<K, V>`) that provides fast
+  lookup by key with randomized iteration order.
 - **Heap** ([Lesson 10](chapters/10-stack-and-heap.md)): A flexible region of
   memory used for values whose size can grow or is unknown at compile time
   (such as a `String`'s text bytes).

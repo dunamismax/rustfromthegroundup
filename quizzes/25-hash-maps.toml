@@ -1,0 +1,78 @@
+lesson = "25-hash-maps"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "Some(10) Some(25)\n"
+options = [
+  "None Some(10)",
+  "Some(10) Some(25)",
+  "Some(25) Some(25)",
+  "None Some(25)",
+]
+correct_option = 1
+explanation = """
+The first `insert` sets `"a"` to `10`. The second `insert` overwrites `"a"`
+with `25` and returns the PREVIOUS value (`Some(10)`). Afterward,
+`map.get("a")` returns `Some(&25)`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "10 99\n"
+options = [
+  "50 99",
+  "10 99",
+  "10 0",
+  "50 0",
+]
+correct_option = 1
+explanation = """
+`.entry(key).or_insert(default)` only inserts `default` when the key is missing.
+Because `"a"` is already `10`, `.or_insert(50)` leaves it as `10`; because `"b"`
+is missing, `.or_insert(99)` inserts `99`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `gold: 5`",
+  "No -- fails with E0382 because `scores.insert(team, 5)` moved `team` into the `HashMap`",
+  "No -- fails with E0502 because `scores` is mutably borrowed",
+  "No -- fails with E0308 because keys must be `&str`",
+]
+correct_option = 1
+explanation = """
+`String` is not `Copy`, so `scores.insert(team, 5)` moves ownership of `team`
+into the `HashMap`. Trying to print `team` afterward fails with `E0382` (borrow
+of moved value).
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "cat=2 dog=1\n"
+options = [
+  "cat=1 dog=1",
+  "cat=2 dog=1",
+  "cat=0 dog=0",
+  "It fails to compile because `*c += 1` cannot mutate through `.or_insert(0)`",
+]
+correct_option = 1
+explanation = """
+`.entry(word).or_insert(0)` returns a mutable reference (`&mut usize`) to the
+stored count, so `*c += 1` increments it in place: `"cat"` reaches `2` and
+`"dog"` reaches `1`.
+"""
