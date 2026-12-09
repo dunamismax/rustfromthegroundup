@@ -44,6 +44,7 @@
 
 - [Lesson 29: Generics](chapters/29-generics.md)
 - [Lesson 30: Traits](chapters/30-traits.md)
+- [Lesson 31: Trait Objects](chapters/31-trait-objects.md)
 
 # Part 5: Building Programs
 

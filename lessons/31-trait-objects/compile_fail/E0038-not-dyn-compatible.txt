@@ -1,0 +1,19 @@
+error[E0038]: the trait `CloneableItem` is not dyn compatible
+  --> E0038-not-dyn-compatible.rs:12:25
+   |
+12 | fn inspect_item(_item: &dyn CloneableItem) {}
+   |                         ^^^^^^^^^^^^^^^^^ `CloneableItem` is not dyn compatible
+   |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+  --> E0038-not-dyn-compatible.rs:9:28
+   |
+ 8 | trait CloneableItem {
+   |       ------------- this trait is not dyn compatible...
+ 9 |     fn duplicate(&self) -> Self;
+   |                            ^^^^ ...because method `duplicate` references the `Self` type in its return type
+   = help: consider moving `duplicate` to another trait
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0038`.

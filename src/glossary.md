@@ -119,6 +119,13 @@ the lesson where it first appears.
   cleanup step run when an owner goes out of scope (in reverse order of
   declaration), freeing heap memory and releasing other resources without
   manual `free()` calls.
+- **Dyn compatible** ([Lesson 31](chapters/31-trait-objects.md)): A property of
+  a trait whose methods can be dispatched through a vtable (no methods returning
+  `Self` by value or declaring generic type parameters), allowing `dyn Trait`
+  (`E0038`).
+- **Dynamic dispatch** ([Lesson 31](chapters/31-trait-objects.md)): Choosing
+  which concrete trait method implementation to call at runtime by looking up
+  its address in a trait object's vtable.
 
 ## E
 
@@ -347,6 +354,9 @@ the lesson where it first appears.
 - **Standard input** ([Lesson 6](chapters/06-reading-input.md)): The default
   input stream (`std::io::stdin()`) where a program reads lines typed at the
   terminal or piped from another command.
+- **Static dispatch** ([Lesson 31](chapters/31-trait-objects.md)): Resolving
+  trait method calls at compile time through monomorphization (`<T: Trait>` or
+  `impl Trait`), with zero runtime indirection.
 - **Statement** ([Lesson 1](chapters/01-hello-world.md)): An instruction that
   performs an action and usually ends with a semicolon (`;`).
 - **String literal** ([Lesson 1](chapters/01-hello-world.md)): Fixed text
@@ -371,6 +381,10 @@ the lesson where it first appears.
 - **Trait bound** ([Lesson 30](chapters/30-traits.md)): A constraint on a
   generic type parameter (such as `<T: Summary>` or `&impl Summary`) requiring
   that concrete types implement specific traits (`E0277`).
+- **Trait object** ([Lesson 31](chapters/31-trait-objects.md)): A dynamically
+  sized value behind a pointer (`&dyn Trait` or `Box<dyn Trait>`) that pairs a
+  data pointer with a vtable pointer so different concrete types can be mixed
+  at runtime.
 - **Tuple** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size group
   of values that may have different types, written in parentheses such as
   `("Ada", 95_u32, true)`.
@@ -414,6 +428,9 @@ the lesson where it first appears.
 - **Visibility** ([Lesson 27](chapters/27-modules-and-visibility.md)): Whether
   an item or struct field is private (the default) or `pub` and accessible from
   outside its defining module (`E0603`, `E0616`).
+- **Vtable** ([Lesson 31](chapters/31-trait-objects.md)): A compiler-generated
+  table of function pointers ("virtual method table") referenced by a trait
+  object so Rust can invoke the right concrete method at runtime.
 
 ## W
 

@@ -361,3 +361,15 @@ version = "0.1.0"
 [[package]]
 name = "x30-3-e0277-fix-missing-bound"
 version = "0.1.0"
+
+[[package]]
+name = "x31-1-heterogeneous-vec"
+version = "0.1.0"
+
+[[package]]
+name = "x31-2-borrowed-trait-object"
+version = "0.1.0"
+
+[[package]]
+name = "x31-3-e0038-fix-dyn-compatible"
+version = "0.1.0"

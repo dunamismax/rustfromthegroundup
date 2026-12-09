@@ -1,0 +1,29 @@
+[package]
+name = "l31-trait-objects"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Concrete button: [Save]",
+    "Concrete label: Status: ready",
+    "Static dispatch: [Save] / Status: ready",
+    "Dynamic dispatch (&dyn): [Save] / Status: ready",
+    "Mixed screen:",
+    "  - [Submit]",
+    "  - Welcome!",
+    "  - [Cancel]",
+    "Factory widget: Notice: saved",
+]

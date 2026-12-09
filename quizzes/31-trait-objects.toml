@@ -1,0 +1,78 @@
+lesson = "31-trait-objects"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "woof\nmeow\n"
+options = [
+  "woof\nmeow",
+  "woof\nwoof",
+  "It fails to compile because a `Vec` cannot hold both `Dog` and `Cat`",
+  "It fails to compile because `Box<dyn Speak>` cannot be iterated with `for`",
+]
+correct_option = 0
+explanation = """
+Wrapping `Dog` and `Cat` in `Box<dyn Speak>` gives every element the same
+trait-object type (`Box<dyn Speak>`), so one `Vec` can hold both and dispatch
+`.sound()` dynamically through each value's vtable.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0038"
+options = [
+  "Yes, it compiles cleanly",
+  "No -- fails with E0038 because `Builder` returns `Self`, so it is not dyn compatible",
+  "No -- fails with E0277 because `Builder` is not implemented for any struct",
+  "No -- fails with E0308 because `&dyn Builder` must be wrapped in `Box`",
+]
+correct_option = 1
+explanation = """
+A method returning `Self` by value has a return size that depends on the
+concrete type, so Rust cannot build a `dyn Builder` vtable (`E0038`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0308"
+options = [
+  "Yes, it prints `meow`",
+  "No -- fails with E0308 because `-> impl Speak` must return a single concrete type across all branches",
+  "No -- fails with E0038 because `Speak` is not dyn compatible",
+  "No -- fails with E0277 because `Cat` does not implement `Speak`",
+]
+correct_option = 1
+explanation = """
+`-> impl Speak` uses static dispatch and must resolve to ONE concrete type at
+compile time. Returning `Dog` in the `if` branch and `Cat` in the `else` branch
+is a type mismatch (`E0308`). Returning `Box<dyn Speak>` solves this.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "woof / meow\n"
+options = [
+  "woof / meow",
+  "woof / woof",
+  "It fails to compile with E0308 because the branches return different concrete types",
+  "It fails to compile with E0038",
+]
+correct_option = 0
+explanation = """
+Both `Box::new(Dog)` and `Box::new(Cat)` coerce to `Box<dyn Speak>`, so
+`pick(true)` and `pick(false)` both return the exact same trait-object type and
+dispatch dynamically at runtime.
+"""
