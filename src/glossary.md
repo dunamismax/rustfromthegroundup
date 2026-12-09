@@ -137,6 +137,9 @@ the lesson where it first appears.
 - **Pattern matching** ([Lesson 6](chapters/06-reading-input.md)): Inspecting a
   value with `match` and running the arm whose pattern matches its shape (such
   as `Ok(value)` or `Err(_)`).
+- **Pseudorandom number generator** ([Lesson 9](chapters/09-times-table-quiz.md)):
+  An algorithm (such as a Linear Congruential Generator) that computes a
+  repeatable sequence of seemingly random numbers from a starting seed.
 
 ## R
 
@@ -155,6 +158,9 @@ the lesson where it first appears.
 
 - **Scope** ([Lesson 2](chapters/02-variables-and-mutability.md)): The region
   inside curly braces (`{ ... }`) where a variable binding is alive and usable.
+- **Seed** ([Lesson 9](chapters/09-times-table-quiz.md)): The starting integer
+  passed into a pseudorandom number generator; using the same seed always
+  reproduces the exact same sequence of numbers.
 - **Shadowing** ([Lesson 2](chapters/02-variables-and-mutability.md)):
   Declaring a new variable with `let` using the same name as an earlier one,
   hiding the previous binding inside the current scope (even with a new type).

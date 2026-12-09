@@ -1,0 +1,79 @@
+lesson = "09-times-table-quiz"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "true\n"
+options = [
+  "true",
+  "false",
+  "It varies each time you run the program",
+  "Nothing -- `wrapping_mul` panics on large u64 values",
+]
+correct_option = 0
+explanation = """
+A pseudorandom number generator is completely deterministic: given the same
+starting `seed` (`42`), running the exact same wrapping multiplication and
+addition always produces the exact same next state (`a == b` is `true`).
+That determinism is why a seed parameter makes tests repeatable.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program panic in a default debug build?"
+snippet = "q2.rs"
+kind = "panic"
+panics = true
+panic_contains = "overflow"
+options = [
+  "Yes -- plain `*` panics on `u64` overflow in debug builds",
+  "No -- `u64` always wraps silently on `*`",
+  "No -- it saturates at `u64::MAX`",
+  "No -- it prints 0",
+]
+correct_option = 0
+explanation = """
+`42 * 6_364_136_223_846_793_005` overflows `u64`. In debug builds, Rust checks
+plain `*` and panics on overflow. That is why Lesson 9's LCG uses
+`.wrapping_mul()` and `.wrapping_add()` instead of `*` and `+`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "2\n"
+options = [
+  "0",
+  "1",
+  "2",
+  "12",
+]
+correct_option = 2
+explanation = """
+`0 % 11` is `0`, and adding `2` shifts the range `0..=10` up to `2..=12`.
+So the smallest factor `(x % 11) + 2` can ever produce is `2`, skipping
+trivial `0x` and `1x` multiplication questions.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "stopped early\n"
+options = [
+  "got 0",
+  "stopped early",
+  "Nothing -- it loops forever waiting for input",
+  "Nothing -- it panics on empty input",
+]
+correct_option = 1
+explanation = """
+Returning a tuple `(bool, u32)` lets the caller tell the difference between a
+real `0` typed by the user (`(true, 0)`) and EOF (`(false, 0)`). Here the
+empty input triggers `Ok(0)` immediately and prints `stopped early`.
+"""

@@ -13,6 +13,7 @@
 - [Lesson 6: Reading Input](chapters/06-reading-input.md)
 - [Lesson 7: Strings](chapters/07-strings.md)
 - [Lesson 8: Tuples and Arrays](chapters/08-tuples-and-arrays.md)
+- [Lesson 9: Times-Table Quiz](chapters/09-times-table-quiz.md)
 
 # Part 2: Ownership
 

@@ -1,0 +1,70 @@
+[package]
+name = "l09-times-table-quiz"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = true
+
+[[package.metadata.course.run]]
+name = "valid-default-seed-perfect"
+kind = "valid"
+stdin = "\n12\n55\n54\n84\n120\n"
+exit_code = 0
+stdout_contains = [
+    "Starting 5-question times-table quiz (seed 42)!",
+    "Question 1/5: 4 x 3 =",
+    "Question 5/5: 10 x 12 =",
+    "Score: 5 / 5 [O O O O O]",
+    "Perfect score!",
+]
+
+[[package.metadata.course.run]]
+name = "garbage-empty-crlf-and-mixed-score"
+kind = "garbage"
+stdin = "notaseed\r\n42\r\n\r\noops\r\n12\r\n99\r\n54\r\n84\r\n120\r\n"
+exit_code = 0
+stdout_contains = [
+    "'notaseed' is not a valid non-negative integer.",
+    "Please type a whole number.",
+    "'oops' is not a whole number.",
+    "Not quite -- 5 x 11 = 55.",
+    "Score: 4 / 5 [O X O O O]",
+    "Strong work -- almost flawless!",
+]
+
+[[package.metadata.course.run]]
+name = "immediate-eof"
+kind = "eof"
+stdin = ""
+exit_code = 0
+stdout_contains = ["End of input reached; exiting."]
+
+[[package.metadata.course.run]]
+name = "mid-quiz-eof"
+stdin = "42\n12\n0\n"
+exit_code = 0
+stdout_contains = [
+    "Correct!",
+    "Not quite -- 5 x 11 = 55.",
+    "End of input reached; quiz stopped early.",
+    "Score: 1 / 2 [O X - - -]",
+]
+
+[[package.metadata.course.run]]
+name = "custom-seed-deterministic"
+stdin = "7\n72\n24\n56\n12\n12\n"
+exit_code = 0
+stdout_contains = [
+    "Starting 5-question times-table quiz (seed 7)!",
+    "Question 1/5: 8 x 9 =",
+    "Score: 5 / 5 [O O O O O]",
+    "Perfect score!",
+]

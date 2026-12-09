@@ -35,5 +35,9 @@ name = "l08-tuples-and-arrays"
 version = "0.1.0"
 
 [[package]]
+name = "l09-times-table-quiz"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"
