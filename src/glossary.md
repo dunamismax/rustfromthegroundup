@@ -5,6 +5,9 @@ the lesson where it first appears.
 
 ## A
 
+- **Abstract syntax tree** ([Lesson 38](chapters/38-expression-calculator.md)):
+  A tree representation (often built with recursive enums and `Box<Expr>`) of
+  the nested grammatical structure of an expression or program.
 - **Allocation** ([Lesson 10](chapters/10-stack-and-heap.md)): Requesting a
   block of memory on the heap at runtime (such as when a `String` stores its
   first bytes or grows beyond its current capacity).
@@ -355,6 +358,10 @@ the lesson where it first appears.
 - **Receiver** ([Lesson 20](chapters/20-methods.md)): A method's first
   parameter (`&self`, `&mut self`, or `self`), specifying whether the method
   borrows, mutably borrows, or consumes the instance it is called on.
+- **Recursive descent** ([Lesson 38](chapters/38-expression-calculator.md)): A
+  top-down parsing technique where each grammar rule is written as a function,
+  encoding operator precedence directly in the order those functions call one
+  another.
 - **Reference** ([Lesson 12](chapters/12-borrowing.md)): A non-owning pointer
   (`&T`) that lets you access a value owned by another variable without taking
   ownership of it.
@@ -425,6 +432,9 @@ the lesson where it first appears.
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
   behaves as expected.
+- **Token** ([Lesson 38](chapters/38-expression-calculator.md)): One atomic
+  unit produced by a lexer from raw text (such as a number, operator, or
+  parenthesis) before parsing.
 - **Trait** ([Lesson 30](chapters/30-traits.md)): A named contract of methods
   (required or default) that different types can implement with
   `impl Trait for Type` to share behavior.

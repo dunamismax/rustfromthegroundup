@@ -1,0 +1,65 @@
+[package]
+name = "l38-expression-calculator"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+reads_input = true
+
+[[package.metadata.course.run]]
+name = "valid-expressions"
+kind = "valid"
+stdin = "2 + 3 * 4\n(2 + 3) * 4\n-5 + 12 / 4\n-(3 + 2) * 2\n10 - 3 - 2\nquit\n"
+exit_code = 0
+stdout_contains = [
+    "Expression Calculator (enter an expression, or 'quit' to exit)",
+    "= 14",
+    "= 20",
+    "= -2",
+    "= -10",
+    "= 5",
+    "Goodbye!",
+]
+
+[[package.metadata.course.run]]
+name = "garbage-and-crlf-recovery"
+kind = "garbage"
+stdin = "\r\n1 / 0\r\n2 + * 3\r\n(2 + 3\r\n2 + @\r\n1.2.3\r\n2 3\r\n2 +\r\nquit\r\n"
+exit_code = 0
+stdout_contains = [
+    "Error: division by zero",
+    "Error: unexpected token '*'",
+    "Error: expected ')' to close '('",
+    "Error: unexpected character '@' at position 4",
+    "Error: invalid number '1.2.3' at position 0",
+    "Error: unexpected trailing token '3'",
+    "Error: unexpected end of expression",
+    "Goodbye!",
+]
+
+[[package.metadata.course.run]]
+name = "immediate-eof"
+kind = "eof"
+stdin = ""
+exit_code = 0
+stdout_contains = [
+    "Expression Calculator",
+    "Goodbye!",
+]
+
+[[package.metadata.course.run]]
+name = "eof-after-expression"
+kind = "eof"
+stdin = "1.5 * (4 + 2)\n"
+exit_code = 0
+stdout_contains = [
+    "= 9",
+    "Goodbye!",
+]

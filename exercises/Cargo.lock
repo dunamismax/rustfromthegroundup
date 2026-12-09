@@ -445,3 +445,15 @@ version = "0.1.0"
 [[package]]
 name = "x37-3-e0369-fix-add-operator"
 version = "0.1.0"
+
+[[package]]
+name = "x38-1-simple-tokenizer"
+version = "0.1.0"
+
+[[package]]
+name = "x38-2-boxed-expr-eval"
+version = "0.1.0"
+
+[[package]]
+name = "x38-3-precedence-parser"
+version = "0.1.0"

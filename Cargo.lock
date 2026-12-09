@@ -151,5 +151,9 @@ name = "l37-standard-traits"
 version = "0.1.0"
 
 [[package]]
+name = "l38-expression-calculator"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

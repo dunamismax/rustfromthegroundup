@@ -1,0 +1,75 @@
+lesson = "38-expression-calculator"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "-20\n"
+options = [
+  "-14",
+  "-20",
+  "20",
+  "It fails to compile with E0072",
+]
+correct_option = 1
+explanation = """
+The AST represents `-(2 + 3) * 4`: `Add(2, 3)` evaluates to `5`, `Neg` turns it
+into `-5`, and `Mul(-5, 4)` produces `-20`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "5\n"
+options = [
+  "9",
+  "5",
+  "-5",
+  "15",
+]
+correct_option = 1
+explanation = """
+Subtraction is left-associative: `10 - 3 - 2` parses as `((10 - 3) - 2) = 5`.
+Folding right-to-left (`10 - (3 - 2) = 9`) is a classic parser bug avoided by
+looping left-to-right in `parse_expr`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Err(\"division by zero\")\n"
+options = [
+  "Ok(0)",
+  "Err(\"division by zero\")",
+  "It panics at runtime with divide-by-zero",
+  "It fails to compile because `?` cannot be used inside a match arm",
+]
+correct_option = 1
+explanation = """
+Checking `rhs == 0` before dividing returns `Err(\"division by zero\")`, and the
+`?` operator in `Add` propagates that error up immediately without panicking.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0072"
+options = [
+  "Yes, it prints `3`",
+  "No -- fails with E0072 because recursive `Expr::Add(Expr, Expr)` has infinite size without `Box`",
+  "No -- fails with E0382 because `Expr` is not `Copy`",
+  "No -- fails with E0369 because `Expr` does not implement `Add`",
+]
+correct_option = 1
+explanation = """
+Any recursive AST enum must indirection its child nodes through `Box<Expr>` so
+Rust can compute a finite stack size (`E0072`).
+"""
