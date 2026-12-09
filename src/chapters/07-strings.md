@@ -9,7 +9,7 @@ In Lesson 6 you created a `String::new()` buffer for reading input without
 stopping to ask why Rust has both `"hello"` (`&str`) and `String`. This lesson
 unpacks both types and shows why Rust takes UTF-8 seriously from day one. (If
 you came from the C course, compare this with
-[Lesson 11 of C From The Ground Up](https://cfromthegroundup.com/lessons/11-strings):
+[Lesson 9 of C From The Ground Up](https://cfromthegroundup.com/lessons/09-strings):
 Rust strings carry their byte length instead of a `\0` terminator and guarantee
 valid UTF-8 everywhere.)
 

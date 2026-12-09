@@ -9,7 +9,7 @@ coordinates, a function that returns `(min, max, sum)` together, or a fixed
 list of five test scores. Rust's two built-in fixed-size compound types --
 **tuples** and **arrays** -- cover both cases cleanly. (If you came from the C
 course, compare this with
-[Lesson 9 of C From The Ground Up](https://cfromthegroundup.com/lessons/09-arrays):
+[Lesson 8 of C From The Ground Up](https://cfromthegroundup.com/lessons/08-arrays):
 in Rust, arrays know their own `.len()` and every `arr[i]` access is
 bounds-checked at runtime so out-of-bounds reads panic instead of silently
 corrupting memory.)
