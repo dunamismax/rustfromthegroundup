@@ -190,6 +190,9 @@ the lesson where it first appears.
 - **Error propagation** ([Lesson 23](chapters/23-result-and-errors.md)):
   Passing an `Err` value up to a function's caller rather than handling it
   locally, usually with the `?` operator.
+- **Escape sequence** ([Lesson 45](chapters/45-parsing-text-formats.md)): A
+  two-character code starting with a backslash inside a quoted string (such as
+  `\"`, `\\`, `\n`, or `\t`) representing a special character.
 - **Exhaustiveness** ([Lesson 21](chapters/21-enums-and-match.md)): The
   compiler's requirement that a `match` expression cover every possible variant
   or value of the matched type (`E0004` when any case is missing).
@@ -456,6 +459,9 @@ the lesson where it first appears.
 - **Source error** ([Lesson 40](chapters/40-error-types.md)): The lower-level
   underlying error returned by `std::error::Error::source()` (or wired via
   `#[source]` / `#[from]` in `thiserror`) that caused a higher-level error.
+- **Source span** ([Lesson 45](chapters/45-parsing-text-formats.md)): A
+  1-based `(line, col)` source position attached to a parser error so users can
+  locate the exact character that caused a failure.
 - **Stack** ([Lesson 10](chapters/10-stack-and-heap.md)): A fast, last-in,
   first-out region of memory where fixed-size local variables and function
   call frames live and are automatically popped when a function returns.

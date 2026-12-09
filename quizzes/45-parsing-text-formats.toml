@@ -1,0 +1,77 @@
+lesson = "45-parsing-text-formats"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "[\"a\", \"b\"]\n"
+options = [
+  "[\"a\\r\", \"b\\r\"]",
+  "[\"a\", \"b\"]",
+  "[\"a\", \"b\", \"\"]",
+  "It panics on `\\r\\n` on Linux and macOS",
+]
+correct_option = 1
+explanation = """
+`str::lines()` strips both `\\n` and `\\r\\n` on every operating system and does
+not yield a trailing empty line for a final newline, so `"a\\r\\nb\\r\\n".lines()`
+produces `["a", "b"]`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program panic?"
+snippet = "q2.rs"
+kind = "panic"
+panics = true
+panic_contains = "byte index 1 is not a char boundary"
+options = [
+  "No -- it prints the first byte of the character",
+  "Yes -- slicing `&s[..1]` panics because the 2-byte UTF-8 character starts at 0 and ends at 2",
+  "No -- Rust rounds the slice index up to 2",
+  "It fails to compile with E0277",
+]
+correct_option = 1
+explanation = """
+Slicing a `&str` at a byte index that lands inside a multi-byte UTF-8 scalar
+value panics at runtime. Parsers that accept untrusted text must walk
+`char_indices()` or check `is_char_boundary(...)` instead of slicing blindly.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "safe: boundary=false\n"
+options = [
+  "safe: boundary=true",
+  "safe: boundary=false",
+  "It panics inside `is_char_boundary`",
+  "It fails to compile",
+]
+correct_option = 1
+explanation = """
+Checking `s.is_char_boundary(1)` returns `false` without panicking, letting a
+parser reject or skip invalid byte offsets safely.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "col = 5\n"
+options = [
+  "col = 6",
+  "col = 5",
+  "col = 4",
+  "col = 3",
+]
+correct_option = 1
+explanation = """
+Byte index `5` in `"caf\\u{00e9}!"` points to `'!'`. Counting Unicode scalar
+values (`chars().count()`) before byte 5 gives 4 characters (`c`, `a`, `f`,
+`e-acute`), so the 1-based column is `4 + 1 = 5` (not byte index `5 + 1 = 6`).
+"""

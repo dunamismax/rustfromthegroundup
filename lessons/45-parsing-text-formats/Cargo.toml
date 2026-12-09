@@ -1,0 +1,59 @@
+[package]
+name = "l45-parsing-text-formats"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-demo"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "[database]",
+    "  host = 127.0.0.1",
+    "  port = 5432",
+    "[server]",
+    "  greeting = Hello, \"Rust\"!",
+]
+
+[[package.metadata.course.run]]
+name = "valid-sample-file"
+kind = "valid"
+args = ["lessons/45-parsing-text-formats/samples/server.ini"]
+exit_code = 0
+stdout_contains = [
+    "[app]",
+    "  name = Rust Course",
+    "[network]",
+    "  listen = 127.0.0.1:8080",
+]
+
+[[package.metadata.course.run]]
+name = "invalid-sample-file"
+kind = "garbage"
+args = ["lessons/45-parsing-text-formats/samples/bad.ini"]
+exit_code = 1
+stderr_contains = [
+    "line 3, col 1: unclosed section header",
+]
+
+[[package.metadata.course.run]]
+name = "missing-file"
+kind = "garbage"
+args = ["lessons/45-parsing-text-formats/samples/missing.ini"]
+exit_code = 1
+stderr_contains = [
+    "failed to read",
+    "missing.ini",
+]

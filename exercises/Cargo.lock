@@ -813,6 +813,18 @@ name = "x44-3-grep-exit-code"
 version = "0.1.0"
 
 [[package]]
+name = "x45-1-section-header"
+version = "0.1.0"
+
+[[package]]
+name = "x45-2-quoted-value"
+version = "0.1.0"
+
+[[package]]
+name = "x45-3-line-col-tracker"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

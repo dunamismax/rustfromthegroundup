@@ -61,6 +61,7 @@
 - [Lesson 42: Files and I/O](chapters/42-files-and-io.md)
 - [Lesson 43: Serialization](chapters/43-serialization.md)
 - [Lesson 44: Build Your Own grep](chapters/44-build-your-own-grep.md)
+- [Lesson 45: Parsing Text Formats](chapters/45-parsing-text-formats.md)
 
 # Part 6: Fearless Concurrency
 
