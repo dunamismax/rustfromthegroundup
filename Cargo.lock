@@ -67,5 +67,9 @@ name = "l16-lifetimes-first-look"
 version = "0.1.0"
 
 [[package]]
+name = "l17-drop-and-cleanup"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

@@ -1,0 +1,81 @@
+lesson = "17-drop-and-cleanup"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0507"
+options = [
+  "Yes, it prints `rust`",
+  "No -- fails with E0507 because you cannot move a `String` out from behind a shared reference",
+  "No -- fails with E0382 because `pair` was moved into `take_first`",
+  "No -- fails with E0596 because `pair` is not mutable",
+]
+correct_option = 1
+explanation = """
+`pair` is a shared reference (`&(String, i32)`), so the caller still owns the
+`String` and will drop it when `main` ends. Moving `pair.0` out would leave two
+owners responsible for freeing the same heap buffer, so Rust rejects it with
+`E0507`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "[B][A]\n"
+options = [
+  "[A][B]",
+  "[B][A]",
+  "Nothing -- `Drop` only runs if you call `drop(...)` manually",
+  "[B]",
+]
+correct_option = 1
+explanation = """
+Local variables in the same block are dropped automatically in REVERSE order of
+declaration (LIFO): `_b` was created after `_a`, so `_b` drops first (`[B]`)
+and `_a` drops second (`[A]`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "[temp] middle [keep]\n"
+options = [
+  "middle [temp][keep]",
+  "[temp] middle [keep]",
+  "[keep] middle [temp]",
+  "Nothing -- calling `drop(temp)` causes a double free at `}`",
+]
+correct_option = 1
+explanation = """
+`drop(temp)` moves `temp` into an empty function and immediately drops it
+(`[temp]`) before `print!(" middle ")` runs. Because `temp` was moved, Rust
+does NOT drop it a second time at `}` -- only `_keep` drops at the end of the
+inner block (`[keep]`).
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `hi`",
+  "No -- fails with E0382 because `drop(s)` moved `s`, so `s` cannot be used afterward",
+  "No -- fails with E0507 because `drop` borrows `s`",
+  "No -- fails with E0596 because `s` is not declared `mut`",
+]
+correct_option = 1
+explanation = """
+`drop(s)` takes `s` by value (moving ownership). Once moved into `drop`, `s` is
+invalid and its heap buffer has already been freed, so trying to print `s`
+afterward is caught at compile time with `E0382` -- preventing use-after-free.
+"""

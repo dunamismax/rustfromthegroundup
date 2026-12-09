@@ -1,0 +1,15 @@
+error[E0507]: cannot move out of `*text` which is behind a shared reference
+  --> E0507-move-out-of-ref.rs:14:5
+   |
+14 |     *text
+   |     ^^^^^ move occurs because `*text` has type `String`, which does not implement the `Copy` trait
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+14 -     *text
+14 +     text.clone()
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0507`.

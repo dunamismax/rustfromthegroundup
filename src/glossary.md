@@ -97,6 +97,10 @@ the lesson where it first appears.
 - **Double free** ([Lesson 11](chapters/11-ownership-and-moves.md)): A memory
   corruption bug where two owners attempt to free the same heap allocation
   twice; Rust prevents it at compile time through move semantics.
+- **Drop** ([Lesson 17](chapters/17-drop-and-cleanup.md)): Rust's automatic
+  cleanup step run when an owner goes out of scope (in reverse order of
+  declaration), freeing heap memory and releasing other resources without
+  manual `free()` calls.
 
 ## E
 
@@ -211,6 +215,9 @@ the lesson where it first appears.
 
 ## R
 
+- **RAII** ([Lesson 17](chapters/17-drop-and-cleanup.md)): "Resource
+  Acquisition Is Initialization" -- tying a resource's lifetime and cleanup to
+  the owning variable's scope so `Drop` releases it automatically at `}`.
 - **Range** ([Lesson 5](chapters/05-control-flow.md)): A sequence of
   consecutive numbers written `start..end` (excluding `end`) or `start..=end`
   (including `end`).
