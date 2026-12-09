@@ -75,6 +75,9 @@ the lesson where it first appears.
   the buffer is full, applying backpressure to fast producers.
 - **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
   path in an `if` / `else if` / `else` expression.
+- **Broadcast channel** ([Lesson 53](chapters/53-chat-server.md)): A
+  multi-producer, multi-consumer channel (`tokio::sync::broadcast`) where every
+  subscribed receiver receives a clone of every message sent after subscribing.
 - **Buffer** ([Lesson 6](chapters/06-reading-input.md)): A mutable container
   (such as `String::new()`) that holds data read from input.
 - **Buffered I/O** ([Lesson 42](chapters/42-files-and-io.md)): Wrapping a

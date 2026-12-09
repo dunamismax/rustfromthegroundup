@@ -1,0 +1,53 @@
+name: nightly
+
+# Nightly stress run for Part 6 concurrency tests (BUILD.md, P3.2).
+# Runs every concurrency lesson's unit and integration tests 100 times in a loop
+# to prove determinism (no sleeps as synchronization, every wait bounded).
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  concurrency-stress:
+    name: concurrency stress (100x)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain
+
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Build Part 6 test binaries once
+        run: >
+          cargo test --locked --no-run
+          -p l47-threads
+          -p l48-channels
+          -p l49-shared-state
+          -p l50-send-and-sync
+          -p l51-async-basics
+          -p l52-async-networking
+          -p l53-chat-server
+
+      - name: Run Part 6 concurrency tests 100 times
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 100); do
+            cargo test --locked --quiet \
+              -p l47-threads \
+              -p l48-channels \
+              -p l49-shared-state \
+              -p l50-send-and-sync \
+              -p l51-async-basics \
+              -p l52-async-networking \
+              -p l53-chat-server
+          done
+          echo "All Part 6 concurrency tests passed 100/100 iterations."

@@ -1019,6 +1019,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "x53-1-chat-command-parser"
+version = "0.1.0"
+
+[[package]]
+name = "x53-2-room-roster"
+version = "0.1.0"
+
+[[package]]
+name = "x53-3-broadcast-fanout"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -72,6 +72,7 @@
 - [Lesson 50: Send and Sync](chapters/50-send-and-sync.md)
 - [Lesson 51: Async Basics](chapters/51-async-basics.md)
 - [Lesson 52: Async Networking](chapters/52-async-networking.md)
+- [Lesson 53: Chat Server](chapters/53-chat-server.md)
 
 # Part 7: Under the Hood
 

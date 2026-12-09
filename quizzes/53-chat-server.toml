@@ -1,0 +1,76 @@
+lesson = "53-chat-server"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "nick = \"ada\"\n"
+options = [
+  "nick = \"/nick ada\"",
+  "nick = \"ada\"",
+  "nick = \" ada\"",
+  "It panics if the prefix is missing",
+]
+correct_option = 1
+explanation = """
+`strip_prefix("/nick")` returns `Some(" ada")`, and `.trim()` strips the
+leading space, cleanly extracting `"ada"` without risking UTF-8 byte-index
+panics.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "duplicate = true\n"
+options = [
+  "duplicate = false",
+  "duplicate = true",
+  "It fails to compile because `String` has no `eq_ignore_ascii_case` method",
+  "It panics on uppercase ASCII letters",
+]
+correct_option = 1
+explanation = """
+`eq_ignore_ascii_case` compares ASCII strings case-insensitively without
+allocating temporary lowercase `String`s, preventing `"Ada"` and `"ada"` from
+impersonating each other in the chat room.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "online: ada, bob, cara\n"
+options = [
+  "online: cara, ada, bob",
+  "online: ada, bob, cara",
+  "The order is random on every run",
+  "It fails to compile because `BTreeMap` values cannot be collected into a `Vec`",
+]
+correct_option = 1
+explanation = """
+Collecting the nicknames and calling `names.sort()` guarantees deterministic,
+alphabetical `/who` output regardless of connection order or map hashing.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "ids = [1, 2, 3]\n"
+options = [
+  "ids = [0, 1, 2]",
+  "ids = [1, 2, 3]",
+  "ids = [2, 3, 4]",
+  "It fails to compile because `next_id` is not declared `mut`",
+]
+correct_option = 1
+explanation = """
+Starting `AtomicU64::new(1)` and calling `fetch_add(1, Ordering::Relaxed)`
+returns the previous value each time (`1`, `2`, `3`), assigning unique
+monotonic client IDs without needing a lock or `&mut`.
+"""
