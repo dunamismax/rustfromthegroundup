@@ -1,0 +1,76 @@
+lesson = "48-channels"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "received: cargo\n"
+options = [
+  "received: cargo",
+  "It fails to compile because `String` cannot be sent over a channel",
+  "It prints nothing because the thread is not joined first",
+  "received: None",
+]
+correct_option = 0
+explanation = """
+`tx.send(msg)` moves the owned `String` into the channel. `rx.recv()` blocks
+until that message arrives and returns `Ok(String::from("cargo"))`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes -- it prints `msg` in both threads",
+  "No -- fails with E0382 because `tx.send(msg)` moved `msg` out of the sender thread",
+  "No -- fails with E0373 because `msg` was borrowed",
+  "No -- fails with E0596 because `tx` is not mutable",
+]
+correct_option = 1
+explanation = """
+`Sender::send` takes `T` by value, transferring ownership into the channel.
+Trying to print `msg` afterward triggers `E0382` (borrow of moved value),
+preventing two threads from mutating or reading the same buffer unsafely.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "total = 30\n"
+options = [
+  "total = 30",
+  "total = 10",
+  "It hangs forever because the channel never closes",
+  "It fails to compile because `Sender` does not implement `Clone`",
+]
+correct_option = 0
+explanation = """
+`Sender` implements `Clone` for multiple producers. Because both `tx1` and `tx2`
+are moved into threads (and the original `tx` is dropped), the channel closes
+once both threads finish, so `for n in rx` sums `10 + 20 = 30` and exits cleanly.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "disconnected: 99\n"
+options = [
+  "sent",
+  "disconnected: 99",
+  "It panics inside `tx.send(99)`",
+  "It hangs forever waiting for a receiver",
+]
+correct_option = 1
+explanation = """
+When `rx` has already been dropped, `tx.send(99)` does not panic or hang -- it
+returns `Err(SendError(99))`, handing the unsent value back to the sender.
+"""

@@ -67,6 +67,7 @@
 # Part 6: Fearless Concurrency
 
 - [Lesson 47: Threads](chapters/47-threads.md)
+- [Lesson 48: Channels](chapters/48-channels.md)
 
 # Part 7: Under the Hood
 

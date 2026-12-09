@@ -57,6 +57,9 @@ the lesson where it first appears.
   automatic runtime check that an array index is less than `array.len()`,
   panicking immediately on out-of-bounds access instead of reading invalid
   memory.
+- **Bounded channel** ([Lesson 48](chapters/48-channels.md)): A fixed-capacity
+  channel (`std::sync::mpsc::sync_channel(bound)`) whose `send()` blocks once
+  the buffer is full, applying backpressure to fast producers.
 - **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
   path in an `if` / `else if` / `else` expression.
 - **Buffer** ([Lesson 6](chapters/06-reading-input.md)): A mutable container
@@ -82,6 +85,9 @@ the lesson where it first appears.
 - **Cast** ([Lesson 3](chapters/03-numbers-and-types.md)): An explicit
   conversion from one primitive type to another using `as` (such as
   `whole as f64`).
+- **Channel** ([Lesson 48](chapters/48-channels.md)): A typed one-way pipe
+  (`Sender<T>` and `Receiver<T>`) that moves owned values safely from one
+  thread to another.
 - **Character** ([Lesson 3](chapters/03-numbers-and-types.md)): A `char`
   written in single quotes (such as `'A'`), storing one 4-byte Unicode scalar
   value.
@@ -333,6 +339,9 @@ the lesson where it first appears.
 - **Move closure** ([Lesson 32](chapters/32-closures.md)): A closure written
   with the `move` keyword (`move |x| ...`) that takes ownership of all variables
   it captures from the enclosing scope.
+- **MPSC** ([Lesson 48](chapters/48-channels.md)): "Multiple Producer, Single
+  Consumer" (`std::sync::mpsc`), a channel design where `Sender` can be cloned
+  for many sending threads while one `Receiver` consumes all messages.
 - **Mutable** ([Lesson 2](chapters/02-variables-and-mutability.md)): Marked
   with `mut` so a variable's value may be changed in place.
 - **Mutable reference** ([Lesson 13](chapters/13-mutable-references.md)): An
@@ -588,3 +597,6 @@ the lesson where it first appears.
 - **Wildcard pattern** ([Lesson 21](chapters/21-enums-and-match.md)): The `_`
   pattern in a `match` arm (or binding) that matches any remaining value
   without binding it to a name.
+- **Worker pool** ([Lesson 48](chapters/48-channels.md)): A fixed set of
+  long-lived worker threads that receive jobs from channels and return results,
+  avoiding the overhead of spawning a new OS thread for every small task.

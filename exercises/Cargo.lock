@@ -855,6 +855,18 @@ name = "x47-3-e0373-fix-spawn-move"
 version = "0.1.0"
 
 [[package]]
+name = "x48-1-fan-in-word-counts"
+version = "0.1.0"
+
+[[package]]
+name = "x48-2-two-stage-pipeline"
+version = "0.1.0"
+
+[[package]]
+name = "x48-3-channel-worker-pool"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
