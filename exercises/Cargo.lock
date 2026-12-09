@@ -73,3 +73,159 @@ version = "0.1.0"
 [[package]]
 name = "x06-3-e0284-fix-parse"
 version = "0.1.0"
+
+[[package]]
+name = "x07-1-build-greeting"
+version = "0.1.0"
+
+[[package]]
+name = "x07-2-utf8-metrics"
+version = "0.1.0"
+
+[[package]]
+name = "x07-3-e0277-fix-string-index"
+version = "0.1.0"
+
+[[package]]
+name = "x08-1-swap-and-order"
+version = "0.1.0"
+
+[[package]]
+name = "x08-2-array-stats"
+version = "0.1.0"
+
+[[package]]
+name = "x08-3-bounded-lookup"
+version = "0.1.0"
+
+[[package]]
+name = "x09-1-lcg-step"
+version = "0.1.0"
+
+[[package]]
+name = "x09-2-grade-quiz"
+version = "0.1.0"
+
+[[package]]
+name = "x09-3-score-from-reader"
+version = "0.1.0"
+
+[[package]]
+name = "x10-1-capacity-headroom"
+version = "0.1.0"
+
+[[package]]
+name = "x10-2-build-without-realloc"
+version = "0.1.0"
+
+[[package]]
+name = "x10-3-stack-size-check"
+version = "0.1.0"
+
+[[package]]
+name = "x11-1-transfer-and-return"
+version = "0.1.0"
+
+[[package]]
+name = "x11-2-ownership-pipeline"
+version = "0.1.0"
+
+[[package]]
+name = "x11-3-e0382-fix-use-after-move"
+version = "0.1.0"
+
+[[package]]
+name = "x12-1-borrow-to-inspect"
+version = "0.1.0"
+
+[[package]]
+name = "x12-2-borrow-array-and-labels"
+version = "0.1.0"
+
+[[package]]
+name = "x12-3-e0596-fix-shared-borrow"
+version = "0.1.0"
+
+[[package]]
+name = "x13-1-mutate-in-place"
+version = "0.1.0"
+
+[[package]]
+name = "x13-2-deref-and-transfer"
+version = "0.1.0"
+
+[[package]]
+name = "x13-3-e0499-fix-double-mut"
+version = "0.1.0"
+
+[[package]]
+name = "x14-1-string-slices"
+version = "0.1.0"
+
+[[package]]
+name = "x14-2-array-slices"
+version = "0.1.0"
+
+[[package]]
+name = "x14-3-e0502-fix-sliced-mutation"
+version = "0.1.0"
+
+[[package]]
+name = "x15-1-copy-vs-clone"
+version = "0.1.0"
+
+[[package]]
+name = "x15-2-snapshot-before-edit"
+version = "0.1.0"
+
+[[package]]
+name = "x15-3-e0505-fix-move-while-borrowed"
+version = "0.1.0"
+
+[[package]]
+name = "x16-1-lifetime-annotations"
+version = "0.1.0"
+
+[[package]]
+name = "x16-2-independent-lifetimes"
+version = "0.1.0"
+
+[[package]]
+name = "x16-3-e0106-fix-missing-lifetime"
+version = "0.1.0"
+
+[[package]]
+name = "x17-1-scope-and-early-drop"
+version = "0.1.0"
+
+[[package]]
+name = "x17-2-drop-order-and-raii"
+version = "0.1.0"
+
+[[package]]
+name = "x17-3-e0507-fix-move-from-ref"
+version = "0.1.0"
+
+[[package]]
+name = "x18-1-word-slice-stats"
+version = "0.1.0"
+
+[[package]]
+name = "x18-2-letter-frequency"
+version = "0.1.0"
+
+[[package]]
+name = "x18-3-zero-clone-summary"
+version = "0.1.0"
+
+[[package]]
+name = "x19-1-book-record"
+version = "0.1.0"
+
+[[package]]
+name = "x19-2-tuple-structs-and-update"
+version = "0.1.0"
+
+[[package]]
+name = "x19-3-debug-formatting"
+version = "0.1.0"

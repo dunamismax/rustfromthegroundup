@@ -29,6 +29,8 @@
 
 # Part 3: Modeling Data
 
+- [Lesson 19: Structs](chapters/19-structs.md)
+
 # Part 4: Abstraction
 
 # Part 5: Building Programs

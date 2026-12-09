@@ -14,6 +14,9 @@ the lesson where it first appears.
 - **Array** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size
   sequence of elements that all share the same type, written `[T; N]` (such as
   `[i32; 5]`).
+- **Attribute** ([Lesson 19](chapters/19-structs.md)): Metadata written in
+  `#[...]` (or `#![...]`) attached to a Rust item or crate to instruct the
+  compiler, such as `#[derive(Debug)]` or `#[test]`.
 
 ## B
 
@@ -91,6 +94,9 @@ the lesson where it first appears.
 - **Dereference** ([Lesson 13](chapters/13-mutable-references.md)): Following a
   reference with `*` (such as `*score += bonus`) to read or overwrite the
   underlying value it points to.
+- **Derive** ([Lesson 19](chapters/19-structs.md)): Asking the compiler via
+  `#[derive(...)]` to automatically generate a standard implementation (such as
+  `Debug`) for a struct or enum.
 - **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
   the pieces of a compound value (such as a tuple) into separate variables in a
   single `let` binding, e.g. `let (x, y) = point;`.
@@ -116,6 +122,11 @@ the lesson where it first appears.
 - **Fat pointer** ([Lesson 14](chapters/14-slices.md)): A two-word reference
   (such as `&str` or `&[T]`) that stores both a memory address (`ptr`) and a
   length (`len`).
+- **Field** ([Lesson 19](chapters/19-structs.md)): One named piece of data
+  inside a `struct`, accessed with dot notation (`book.title`).
+- **Field init shorthand** ([Lesson 19](chapters/19-structs.md)): Writing just
+  `title` instead of `title: title` when initializing a struct field from a
+  variable or parameter with the same name.
 - **Floating-point** ([Lesson 3](chapters/03-numbers-and-types.md)): A number
   with a fractional part, stored as `f32` or `f64` (default).
 - **Function** ([Lesson 1](chapters/01-hello-world.md)): A named, reusable
@@ -268,6 +279,11 @@ the lesson where it first appears.
   `"Hello, World!"`.
 - **String slice** ([Lesson 7](chapters/07-strings.md)): A borrowed, read-only
   view into UTF-8 text, written `&str`. String literals have type `&str`.
+- **Struct** ([Lesson 19](chapters/19-structs.md)): A custom compound type that
+  bundles related named fields under one type name.
+- **Struct update syntax** ([Lesson 19](chapters/19-structs.md)): Writing
+  `..other` inside a struct literal to fill in every remaining field by copying
+  or moving it from `other`.
 
 ## T
 
@@ -277,6 +293,9 @@ the lesson where it first appears.
 - **Tuple** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size group
   of values that may have different types, written in parentheses such as
   `("Ada", 95_u32, true)`.
+- **Tuple struct** ([Lesson 19](chapters/19-structs.md)): A named `struct`
+  whose fields have types but no names (such as `struct Kilometers(f64)`),
+  creating a distinct type accessed with `.0`, `.1`, and so on.
 - **Turbofish** ([Lesson 6](chapters/06-reading-input.md)): The `::<Type>`
   syntax (such as `.parse::<i32>()`) used to tell the compiler which concrete
   type a generic function should produce.

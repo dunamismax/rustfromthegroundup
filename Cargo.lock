@@ -75,5 +75,9 @@ name = "l18-text-statistics"
 version = "0.1.0"
 
 [[package]]
+name = "l19-structs"
+version = "0.1.0"
+
+[[package]]
 name = "xtask"
 version = "0.1.0"

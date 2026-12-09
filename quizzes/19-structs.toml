@@ -1,0 +1,80 @@
+lesson = "19-structs"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "Ada: 2\n"
+options = [
+  "Ada: 1",
+  "Ada: 2",
+  "User { name: \"Ada\", visits: 2 }",
+  "It fails to compile because `visits` is not marked `mut` inside the struct definition",
+]
+correct_option = 1
+explanation = """
+In Rust, mutability belongs to the variable binding (`let mut user`), not to
+individual fields in the struct definition. Updating `user.visits += 1` works
+because `user` is mutable, so it prints `Ada: 2`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0594"
+options = [
+  "Yes, it prints `5`",
+  "No -- fails with E0594 because `counter` is immutable, so none of its fields can be assigned to",
+  "No -- fails with E0382 because `counter` was moved",
+  "No -- fails with E0308 because `value` has the wrong type",
+]
+correct_option = 1
+explanation = """
+A struct declared with `let counter = Counter { value: 0 };` (without `mut`) is
+completely immutable. Attempting to assign `counter.value = 5;` fails with
+`E0594` (cannot assign to `counter.value`, as `counter` is not declared as
+mutable).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "Point(3, 7)\n"
+options = [
+  "(3, 7)",
+  "Point(3, 7)",
+  "Point { 0: 3, 1: 7 }",
+  "It fails to compile because tuple structs cannot derive `Debug`",
+]
+correct_option = 1
+explanation = """
+Tuple structs can derive `Debug` just like named-field structs. `{p:?}` prints
+the tuple struct's type name followed by its fields in parentheses:
+`Point(3, 7)`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes, it prints `Ada and Ada`",
+  "No -- fails with E0382 because `..first` moved `first.owner` (a `String`) into `second`",
+  "No -- fails with E0594 because `first` is immutable",
+  "No -- fails with E0308 because `..first` can only be used with `Copy` fields",
+]
+correct_option = 1
+explanation = """
+Struct update syntax (`..first`) moves any non-`Copy` field it pulls from
+`first`. Because `owner` is a `String`, `second` takes ownership of
+`first.owner`, leaving `first.owner` moved and unusable afterward (`E0382`).
+"""
