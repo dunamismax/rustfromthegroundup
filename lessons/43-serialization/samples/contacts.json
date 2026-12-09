@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "contacts": [
+    {
+      "name": "Ada Lovelace",
+      "phone": "555-0101",
+      "email": "ada@analytical.org",
+      "favorite": true,
+      "notes": "First programmer"
+    },
+    {
+      "name": "Grace Hopper",
+      "phone": "555-0102",
+      "email": "grace@compiler.org"
+    }
+  ]
+}

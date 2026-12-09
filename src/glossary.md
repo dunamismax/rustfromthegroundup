@@ -140,6 +140,9 @@ the lesson where it first appears.
 - **Derive** ([Lesson 19](chapters/19-structs.md)): Asking the compiler via
   `#[derive(...)]` to automatically generate a standard implementation (such as
   `Debug`) for a struct or enum.
+- **Deserialization** ([Lesson 43](chapters/43-serialization.md)): Parsing
+  serialized text or bytes (such as JSON via `serde_json`) back into strongly
+  typed Rust structs and enums.
 - **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
   the pieces of a compound value (such as a tuple) into separate variables in a
   single `let` binding, e.g. `let (x, y) = point;`.
@@ -428,6 +431,9 @@ the lesson where it first appears.
 - **Seed** ([Lesson 9](chapters/09-times-table-quiz.md)): The starting integer
   passed into a pseudorandom number generator; using the same seed always
   reproduces the exact same sequence of numbers.
+- **Serialization** ([Lesson 43](chapters/43-serialization.md)): Converting
+  in-memory Rust structs and enums into a structured text or binary format
+  (such as JSON with `serde` and `serde_json`) for storage or transmission.
 - **Shadowing** ([Lesson 2](chapters/02-variables-and-mutability.md)):
   Declaring a new variable with `let` using the same name as an earlier one,
   hiding the previous binding inside the current scope (even with a new type).

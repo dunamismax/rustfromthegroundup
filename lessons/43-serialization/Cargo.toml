@@ -1,0 +1,52 @@
+[package]
+name = "l43-serialization"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "self-contained-demo"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "=== 1. Serializing ContactBook to pretty JSON ===",
+    "\"name\": \"Ada Lovelace\"",
+    "=== 2. Saving and reloading from disk ===",
+    "round-trip matched: true (2 contacts)",
+    "=== 3. Backward-compatible defaults on older JSON ===",
+    "legacy contact: Alan Turing (favorite=false, notes=None)",
+]
+
+[[package.metadata.course.run]]
+name = "load-sample-contacts-json"
+kind = "valid"
+args = ["lessons/43-serialization/samples/contacts.json"]
+exit_code = 0
+stdout_contains = [
+    "Loaded 2 contact(s) (format v1):",
+    "- Ada Lovelace <ada@analytical.org> (555-0101)",
+    "- Grace Hopper <grace@compiler.org> (555-0102)",
+]
+
+[[package.metadata.course.run]]
+name = "missing-json-file"
+kind = "garbage"
+args = ["lessons/43-serialization/samples/missing.json"]
+exit_code = 1
+stderr_contains = [
+    "failed to open",
+    "missing.json",
+]

@@ -59,6 +59,7 @@
 - [Lesson 40: Error Types](chapters/40-error-types.md)
 - [Lesson 41: Command-Line Arguments](chapters/41-command-line-arguments.md)
 - [Lesson 42: Files and I/O](chapters/42-files-and-io.md)
+- [Lesson 43: Serialization](chapters/43-serialization.md)
 
 # Part 6: Fearless Concurrency
 

@@ -1,0 +1,78 @@
+lesson = "43-serialization"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "a,b,c\n"
+options = [
+  "c,a,b",
+  "a,b,c",
+  "The order is random on every run",
+  "It fails to compile because `BTreeMap` requires `Hash`",
+]
+correct_option = 1
+explanation = """
+Unlike `HashMap` (whose iteration order is randomized per run), `BTreeMap`
+keeps keys sorted by `Ord`, so serializing a `BTreeMap` or sorted `Vec` always
+produces deterministic, diff-friendly output (`a,b,c`).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "{\"name\":\"Ada\"}\n"
+options = [
+  "{\"name\":\"Ada\"}",
+  "r#\"{\"name\":\"Ada\"}\"#",
+  "It fails to compile because quotes inside `r#\"...\"#` must be escaped",
+  "{\\\"name\\\":\\\"Ada\\\"}",
+]
+correct_option = 0
+explanation = """
+Raw string literals (`r#\"...\"#`) treat double quotes and backslashes literally
+without needing `\\\"` escapes, which makes embedding test JSON snippets in
+Rust tests much cleaner.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "flag=false note=None count=0\n"
+options = [
+  "flag=true note=Some(\"\") count=0",
+  "flag=false note=None count=0",
+  "It panics because `Option` has no default",
+  "It fails to compile because `bool` does not implement `Default`",
+]
+correct_option = 1
+explanation = """
+When `#[serde(default)]` fills in a missing field during deserialization, it
+calls `Default::default()` for that field's type: `false` for `bool`, `None`
+for `Option<T>`, and `0` for integers.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0277"
+options = [
+  "Yes -- every struct in Rust implements `Default` automatically",
+  "No -- fails with E0277 because `Role` does not implement `Default`",
+  "No -- fails with E0382 because `Role` is moved",
+  "Yes -- it prints `Guest`",
+]
+correct_option = 1
+explanation = """
+Custom structs and enums do not implement `Default` unless you derive or
+implement it explicitly (`E0277`). The same rule applies when putting
+`#[serde(default)]` on a field of a custom type.
+"""

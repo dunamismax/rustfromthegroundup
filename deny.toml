@@ -62,6 +62,11 @@ allow = [
     { crate = "utf8parse", reason = "Transitive dependency of clap (Q-3)" },
     { crate = "windows-link", reason = "Transitive dependency of clap on Windows (Q-3)" },
     { crate = "windows-sys", reason = "Transitive dependency of clap on Windows (Q-3)" },
+    { crate = "itoa", reason = "Transitive dependency of serde_json (Q-3)" },
+    { crate = "memchr", reason = "Transitive dependency of serde_json (Q-3)" },
+    { crate = "serde_core", reason = "Transitive dependency of serde and serde_json (Q-3)" },
+    { crate = "serde_derive", reason = "Transitive dependency of serde derive feature (Q-3)" },
+    { crate = "zmij", reason = "Transitive dependency of serde_json (Q-3)" },
 ]
 
 [sources]
