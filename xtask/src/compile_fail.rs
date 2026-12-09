@@ -226,8 +226,9 @@ fn rustc_sysroot() -> Result<String, String> {
 }
 
 /// Strips machine-specific `rust-src` sysroot prefixes and normalizes Windows
-/// backslashes on diagnostic location lines (`--> ...`) so captured messages
-/// are identical on Linux, macOS, and Windows and never leak local usernames.
+/// backslashes on diagnostic location lines (`--> ...` and `::: ...`) so
+/// captured messages are identical on Linux, macOS, and Windows and never leak
+/// local usernames.
 fn normalize_captured_diagnostic(raw: &str, sysroot: &str) -> String {
     let sysroot_slash = sysroot.replace('\\', "/");
     let sysroot_trimmed = sysroot_slash.trim_end_matches('/');
@@ -235,7 +236,14 @@ fn normalize_captured_diagnostic(raw: &str, sysroot: &str) -> String {
 
     let mut out = String::with_capacity(raw.len());
     for line in raw.lines() {
-        if let Some((before, loc)) = line.split_once("--> ") {
+        let split = line
+            .split_once("--> ")
+            .map(|(before, loc)| (before, "--> ", loc))
+            .or_else(|| {
+                line.split_once("::: ")
+                    .map(|(before, loc)| (before, "::: ", loc))
+            });
+        if let Some((before, marker, loc)) = split {
             let loc_slash = loc.replace('\\', "/");
             let cleaned = if let Some(rest) = loc_slash.strip_prefix(&rust_src_prefix) {
                 rest.to_string()
@@ -249,7 +257,7 @@ fn normalize_captured_diagnostic(raw: &str, sysroot: &str) -> String {
                 loc_slash
             };
             out.push_str(before);
-            out.push_str("--> ");
+            out.push_str(marker);
             out.push_str(&cleaned);
         } else {
             out.push_str(line);
@@ -390,11 +398,11 @@ mod tests {
 
     #[test]
     fn normalizes_unix_and_windows_sysroot_paths_identically() {
-        let mac = "    --> /Users/alice/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/str/mod.rs:2782:21\n";
-        let win = "    --> C:\\Users\\runneradmin\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\src\\rust\\library\\core\\src\\str\\mod.rs:2782:21\n";
-        let no_src = "    --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/mod.rs:2782:21\n";
+        let mac = "    --> /Users/alice/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/str/mod.rs:2782:21\n   ::: /Users/alice/.rustup/toolchains/1.99.1-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:197:1\n";
+        let win = "    --> C:\\Users\\runneradmin\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\src\\rust\\library\\core\\src\\str\\mod.rs:2782:21\n   ::: C:\\Users\\runneradmin\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\src\\rust\\library\\core\\src\\bstr\\traits.rs:197:1\n";
+        let no_src = "    --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/str/mod.rs:2782:21\n   ::: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/bstr/traits.rs:197:1\n";
 
-        let expected = "    --> library/core/src/str/mod.rs:2782:21\n";
+        let expected = "    --> library/core/src/str/mod.rs:2782:21\n   ::: library/core/src/bstr/traits.rs:197:1\n";
         assert_eq!(
             normalize_captured_diagnostic(
                 mac,
