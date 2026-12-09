@@ -433,3 +433,15 @@ version = "0.1.0"
 [[package]]
 name = "x36-3-e0072-fix-recursive-enum"
 version = "0.1.0"
+
+[[package]]
+name = "x37-1-display-and-default"
+version = "0.1.0"
+
+[[package]]
+name = "x37-2-from-ord-and-add"
+version = "0.1.0"
+
+[[package]]
+name = "x37-3-e0369-fix-add-operator"
+version = "0.1.0"

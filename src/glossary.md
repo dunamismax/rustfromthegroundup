@@ -29,6 +29,10 @@ the lesson where it first appears.
 
 ## B
 
+- **Blanket implementation** ([Lesson 37](chapters/37-standard-traits.md)): A
+  generic trait implementation that applies to every type satisfying a bound
+  (for example, the standard library implements `ToString` for every
+  `T: Display`, and `Into<U>` for every `T` when `U: From<T>`).
 - **Block** ([Lesson 4](chapters/04-functions-and-expressions.md)): A sequence
   of code inside curly braces (`{ ... }`) that forms a scope and evaluates to
   its final expression when there is no trailing semicolon.
@@ -290,6 +294,9 @@ the lesson where it first appears.
 
 ## O
 
+- **Operator overloading** ([Lesson 37](chapters/37-standard-traits.md)):
+  Implementing traits from `std::ops` (such as `Add` for `+`) so standard
+  operators work on custom types (`E0369` if missing).
 - **Option** ([Lesson 22](chapters/22-option.md)): The standard library enum
   `Option<T>` (`Some(T)` or `None`) used instead of `null` to represent a value
   that may be absent.

@@ -1,0 +1,77 @@
+lesson = "37-standard-traits"
+
+[[question]]
+id = "q1"
+prompt = "Does this program compile?"
+snippet = "q1.rs"
+kind = "compile"
+compiles = false
+error_code = "E0369"
+options = [
+  "Yes, it prints `5`",
+  "No -- fails with E0369 because `Score` does not implement `std::ops::Add`",
+  "No -- fails with E0382 because `a` is moved",
+  "No -- fails with E0599 because `Score` has no `add` method",
+]
+correct_option = 1
+explanation = """
+Rust does not automatically overload `+` for tuple structs or custom types.
+Using `+` on `Score` without `impl std::ops::Add for Score` fails with `E0369`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "15m\n"
+options = [
+  "15m",
+  "It fails to compile because `Into<Meters>` was never implemented for `i32`",
+  "It fails to compile because `Meters` is not `Copy`",
+  "Meters(15)",
+]
+correct_option = 0
+explanation = """
+Implementing `From<i32> for Meters` automatically provides `Into<Meters> for
+i32` via a standard-library blanket implementation, so `15.into()` works with
+no extra code.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "retries=3 timeout=0\n"
+options = [
+  "retries=3 timeout=0",
+  "retries=0 timeout=0",
+  "It fails to compile because `timeout` was omitted",
+  "It panics because `timeout` is uninitialized",
+]
+correct_option = 0
+explanation = """
+`#[derive(Default)]` initializes numeric fields to `0`. Using struct update
+syntax (`..Options::default()`) sets `retries` to `3` and fills in `timeout`
+with `0`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "v2.1 (len 4)\n"
+options = [
+  "Version { major: 2, minor: 1 } (len 30)",
+  "v2.1 (len 4)",
+  "It fails to compile because `to_string()` was not implemented on `Version`",
+  "It fails to compile because `Version` does not derive `Debug`",
+]
+correct_option = 1
+explanation = """
+Implementing `std::fmt::Display` enables `{}` formatting AND automatically
+gives `Version` the `.to_string()` method via the standard library's `ToString`
+blanket implementation, yielding `\"v2.1\"` (4 bytes).
+"""

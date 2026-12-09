@@ -50,6 +50,7 @@
 - [Lesson 34: Iterator Adapters](chapters/34-iterator-adapters.md)
 - [Lesson 35: Lifetimes in Depth](chapters/35-lifetimes-in-depth.md)
 - [Lesson 36: Smart Pointers](chapters/36-smart-pointers.md)
+- [Lesson 37: Standard Traits](chapters/37-standard-traits.md)
 
 # Part 5: Building Programs
 
