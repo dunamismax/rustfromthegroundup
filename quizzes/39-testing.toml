@@ -1,0 +1,80 @@
+lesson = "39-testing"
+
+[[question]]
+id = "q1"
+prompt = "Does this program panic?"
+snippet = "q1.rs"
+kind = "panic"
+panics = true
+panic_contains = "expected 20"
+options = [
+  "No -- `assert_eq!` only runs under `cargo test`",
+  "Yes -- `assert_eq!` panics with the custom message `expected 20`",
+  "No -- it prints `12 != 20` to stderr and exits cleanly",
+  "It fails to compile because `assert_eq!` only takes two arguments",
+]
+correct_option = 1
+explanation = """
+`assert!`, `assert_eq!`, and `assert_ne!` are normal macros that run in every
+build, not just under `cargo test`. Any extra arguments after the compared
+values are formatted into the panic message, so `assert_eq!(12, 20, "expected 20")`
+panics with `"expected 20"`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "30\n"
+options = [
+  "30",
+  "10",
+  "It fails to compile because `&[u8]` does not implement `BufRead`",
+  "It panics on `\\r\\n` because `parse()` rejects carriage returns",
+]
+correct_option = 0
+explanation = """
+A byte slice `&[u8]` implements `std::io::BufRead` in the standard library, so
+you can pass `&b"10\\r\\n20\\n"[..]` directly into functions that take
+`impl BufRead`. Calling `.trim()` strips both `\\r` and `\\n`, so `10 + 20 = 30`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile in a normal `cargo run` build (without `--test`)?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = false
+error_code = "E0433"
+options = [
+  "Yes -- it prints `42`",
+  "No -- fails with E0433 because `#[cfg(test)] mod helpers` is excluded from normal builds",
+  "No -- fails with E0603 because `answer` is private",
+  "Yes -- `#[cfg(test)]` only hides `#[test]` functions, not helper functions",
+]
+correct_option = 1
+explanation = """
+The attribute `#[cfg(test)]` removes the entire `helpers` module from normal
+builds (`cargo build` / `cargo run`). Because the module does not exist outside
+`cargo test`, `helpers::answer()` fails to resolve with `E0433`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print in a normal build (without `--test`)?"
+snippet = "q4.rs"
+kind = "output"
+answer = "normal build\n"
+options = [
+  "test build",
+  "normal build",
+  "normal build followed by test build",
+  "Nothing -- `cfg!(test)` only works inside a `#[test]` function",
+]
+correct_option = 1
+explanation = """
+`cfg!(test)` evaluates to `true` only when the crate is compiled with the test
+harness (`cargo test`) and `false` in normal builds (`cargo run`), so this
+program prints `normal build`.
+"""

@@ -55,6 +55,8 @@
 
 # Part 5: Building Programs
 
+- [Lesson 39: Testing](chapters/39-testing.md)
+
 # Part 6: Fearless Concurrency
 
 # Part 7: Under the Hood

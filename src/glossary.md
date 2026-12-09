@@ -17,6 +17,9 @@ the lesson where it first appears.
 - **Array** ([Lesson 8](chapters/08-tuples-and-arrays.md)): A fixed-size
   sequence of elements that all share the same type, written `[T; N]` (such as
   `[i32; 5]`).
+- **Assertion** ([Lesson 39](chapters/39-testing.md)): A runtime check
+  (`assert!`, `assert_eq!`, `assert_ne!`) that panics with a diagnostic diff if
+  an expected condition does not hold.
 - **Associated function** ([Lesson 20](chapters/20-methods.md)): Any function
   defined inside an `impl` block for a type; those without `self` are called
   with `Type::name(...)`.
@@ -131,6 +134,9 @@ the lesson where it first appears.
 - **Destructuring** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Unpacking
   the pieces of a compound value (such as a tuple) into separate variables in a
   single `let` binding, e.g. `let (x, y) = point;`.
+- **Doc test** ([Lesson 39](chapters/39-testing.md)): A Rust code block inside
+  a `///` documentation comment that `cargo test` compiles and executes against
+  your library crate's public API so examples stay accurate.
 - **Double free** ([Lesson 11](chapters/11-ownership-and-moves.md)): A memory
   corruption bug where two owners attempt to free the same heap allocation
   twice; Rust prevents it at compile time through move semantics.
@@ -211,6 +217,9 @@ the lesson where it first appears.
 - **Integer** ([Lesson 3](chapters/03-numbers-and-types.md)): A whole number
   with no decimal point (`i8`..`i128`, `isize` signed; `u8`..`u128`, `usize`
   unsigned).
+- **Integration test** ([Lesson 39](chapters/39-testing.md)): A test file under
+  a package's `tests/` directory compiled by Cargo as a separate external crate
+  to exercise only the library's `pub` API.
 - **Interior mutability** ([Lesson 36](chapters/36-smart-pointers.md)): A
   design pattern (such as `RefCell<T>`) that allows mutating inner data through
   a shared reference by enforcing borrowing rules at runtime instead of compile
@@ -432,6 +441,9 @@ the lesson where it first appears.
 - **Test** ([Lesson 1](chapters/01-hello-world.md)): A function marked with
   `#[test]` that `cargo test` runs automatically to verify that your program
   behaves as expected.
+- **Test harness** ([Lesson 39](chapters/39-testing.md)): The test runner
+  compiled automatically by `cargo test` to discover, execute, filter, and
+  report unit, integration, and doc tests.
 - **Token** ([Lesson 38](chapters/38-expression-calculator.md)): One atomic
   unit produced by a lexer from raw text (such as a number, operator, or
   parenthesis) before parsing.
@@ -470,6 +482,9 @@ the lesson where it first appears.
 - **Unicode scalar value** ([Lesson 7](chapters/07-strings.md)): A single
   Unicode character represented by Rust's `char` type, encoded as 1 to 4 bytes
   in UTF-8.
+- **Unit test** ([Lesson 39](chapters/39-testing.md)): A test function inside a
+  `#[cfg(test)] mod tests` module beside the code it tests, able to check both
+  private helpers and `pub` items while excluded from normal builds.
 - **Unit type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type `()`, representing no meaningful value; returned by statements and
   functions that omit `->`.

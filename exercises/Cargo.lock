@@ -457,3 +457,15 @@ version = "0.1.0"
 [[package]]
 name = "x38-3-precedence-parser"
 version = "0.1.0"
+
+[[package]]
+name = "x39-1-parse-line-item"
+version = "0.1.0"
+
+[[package]]
+name = "x39-2-checked-ratio"
+version = "0.1.0"
+
+[[package]]
+name = "x39-3-bufread-tally"
+version = "0.1.0"
