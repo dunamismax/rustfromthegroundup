@@ -64,6 +64,26 @@ From this lesson onward, **no lesson panics on bad input or a missing file**:
 - **Panic** (or call `.expect("why this invariant holds")`) only when a bug in
   the program breaks an internal invariant that should never happen.
 
+## When the compiler says no
+
+Using `?` inside a function whose return type is `()` (such as a default
+`fn main()`) fails to compile because there is no `Result` or `Option` for `?`
+to return early into:
+
+```rust,noplayground
+{{#include ../../lessons/23-result-and-errors/compile_fail/E0277-question-mark-in-unit-main.rs}}
+```
+
+The compiler rejects this with error code
+[`E0277`](https://doc.rust-lang.org/error_codes/E0277.html):
+
+```text
+{{#include ../../lessons/23-result-and-errors/compile_fail/E0277-question-mark-in-unit-main.txt}}
+```
+
+Fix it by changing `fn main()` to `fn main() -> Result<(), String>` and ending
+with `Ok(())` (or handle the `Result` directly with `match`).
+
 ## Full Source
 
 ```rust,noplayground

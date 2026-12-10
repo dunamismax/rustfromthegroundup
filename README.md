@@ -15,16 +15,16 @@ The sister course to [C From The Ground Up](https://cfromthegroundup.com).
 
 </div>
 
-> **Status: in active development (Phase 0 tooling and all 64 lessons ready).**
+> **Status: in active development (all 64 lessons complete; website next).**
 > The foundation, verification tooling (`cargo xtask verify`), mdBook skeleton,
 > and all eight parts of the curriculum -- Part 1 (First Steps, Lessons 1-9),
 > Part 2 (Ownership, Lessons 10-18), Part 3 (Modeling Data, Lessons 19-28),
 > Part 4 (Abstraction, Lessons 29-38), Part 5 (Building Programs, Lessons
 > 39-46), Part 6 (Fearless Concurrency, Lessons 47-53), Part 7 (Under the Hood,
 > Lessons 54-58), and Part 8 (The Toolsmith Path, Lessons 59-64 including the
-> capstone key-value store) -- are built and verified. Whole-course review
-> (`P4.4`) and the website (`Phase W`) are next in the order [BUILD.md](BUILD.md)
-> sets out.
+> capstone key-value store) -- are built, reviewed, and verified (192
+> self-checking exercises, 256 quiz questions, 30 compiler-error examples).
+> The website (`Phase W`) is next in the order [BUILD.md](BUILD.md) sets out.
 
 ## Why another Rust course
 

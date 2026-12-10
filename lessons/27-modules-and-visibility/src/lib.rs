@@ -1,6 +1,6 @@
-//! # Lesson 27: Modules and Visibility (`src/lib.rs`)
+//! # Lesson 27: Modules and Visibility
 //!
-//! Part 3: Modeling Data. First published 2026-12-09.
+//! Part 3: Modeling Data (`src/lib.rs`). First published 2026-12-09.
 //!
 //! Organizing a Rust package into multiple files with `mod`, `pub`, `use`,
 //! a library crate plus a binary crate, and why accessing private items or

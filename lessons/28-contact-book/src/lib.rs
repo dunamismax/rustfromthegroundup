@@ -1,6 +1,6 @@
-//! # Lesson 28: Contact Book (Part 3 Project)
+//! # Lesson 28: Contact Book
 //!
-//! Part 3: Modeling Data. First published 2026-12-09.
+//! Part 3: Modeling Data (Project). First published 2026-12-09.
 //!
 //! An interactive command-line contact book (add, find, edit, delete, list)
 //! bringing together every concept from Part 3: structs, methods, enums,

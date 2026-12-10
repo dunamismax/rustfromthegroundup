@@ -8,8 +8,10 @@ This course is the sister project to
 [C From The Ground Up](https://cfromthegroundup.com), though you do not need any
 experience with C (or with programming at all) to start here.
 
-> **Status: in active development.** Lessons are being written and verified in
-> order. Follow progress in [BUILD.md](https://github.com/dunamismax/rustfromthegroundup/blob/main/BUILD.md).
+> **All 64 lessons across all eight parts are written and verified** (with
+> 192 self-checking exercises, 256 compiler-verified quiz questions, and 30
+> checked compiler-error examples). Follow website and release progress in
+> [BUILD.md](https://github.com/dunamismax/rustfromthegroundup/blob/main/BUILD.md).
 
 ## How This Course Works
 

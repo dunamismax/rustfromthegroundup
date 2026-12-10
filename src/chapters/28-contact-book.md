@@ -1,4 +1,4 @@
-# Lesson 28: Contact Book (Part 3 Project)
+# Lesson 28: Contact Book
 
 > **What you'll learn:** combining structs, methods, enums, `Option`, `Result` and `?`, `Vec`, `HashMap`, pattern matching, and multi-file modules to build a complete interactive contact book.
 >

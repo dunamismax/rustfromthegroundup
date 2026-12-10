@@ -1,4 +1,4 @@
-# Lesson 18: Text Statistics (Part 2 Project)
+# Lesson 18: Text Statistics
 
 > **What you'll learn:** combining ownership, shared borrows (`&str`), mutable array borrows (`&mut [usize; 26]`), slices, explicit lifetimes (`'a`), and deterministic `Drop` to build a zero-clone text statistics tool.
 >

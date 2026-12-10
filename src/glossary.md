@@ -41,15 +41,15 @@ the lesson where it first appears.
 - **Assertion** ([Lesson 39](chapters/39-testing.md)): A runtime check
   (`assert!`, `assert_eq!`, `assert_ne!`) that panics with a diagnostic diff if
   an expected condition does not hold.
-- **Async runtime** ([Lesson 51](chapters/51-async-basics.md)): An executor
-  and I/O driver (such as `tokio`) that polls `Future`s and multiplexes many
-  async tasks onto a small pool of OS threads.
 - **Associated function** ([Lesson 20](chapters/20-methods.md)): Any function
   defined inside an `impl` block for a type; those without `self` are called
   with `Type::name(...)`.
 - **Associated type** ([Lesson 33](chapters/33-iterators.md)): A placeholder
   type declared inside a trait (such as `type Item;` in `Iterator`) and fixed
   to one concrete type by each `impl Trait for Type` block.
+- **Async runtime** ([Lesson 51](chapters/51-async-basics.md)): An executor
+  and I/O driver (such as `tokio`) that polls `Future`s and multiplexes many
+  async tasks onto a small pool of OS threads.
 - **At-binding** ([Lesson 26](chapters/26-patterns-in-depth.md)): Writing
   `name @ pattern` in a pattern so the compiler checks that a value matches
   `pattern` while simultaneously binding that value to `name`.
@@ -85,13 +85,13 @@ the lesson where it first appears.
 - **Borrowing** ([Lesson 12](chapters/12-borrowing.md)): Creating a reference
   (`&T`) to a value so another binding or function can read it temporarily
   while the original variable keeps ownership.
+- **Bounded channel** ([Lesson 48](chapters/48-channels.md)): A fixed-capacity
+  channel (`std::sync::mpsc::sync_channel(bound)`) whose `send()` blocks once
+  the buffer is full, applying backpressure to fast producers.
 - **Bounds check** ([Lesson 8](chapters/08-tuples-and-arrays.md)): Rust's
   automatic runtime check that an array index is less than `array.len()`,
   panicking immediately on out-of-bounds access instead of reading invalid
   memory.
-- **Bounded channel** ([Lesson 48](chapters/48-channels.md)): A fixed-capacity
-  channel (`std::sync::mpsc::sync_channel(bound)`) whose `send()` blocks once
-  the buffer is full, applying backpressure to fast producers.
 - **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
   path in an `if` / `else if` / `else` expression.
 - **Breakpoint** ([Lesson 60](chapters/60-debugging.md)): A marker set inside
@@ -183,15 +183,15 @@ the lesson where it first appears.
   A smart-pointer enum (`std::borrow::Cow<'a, T>`) that holds either a
   zero-allocation borrowed view (`Cow::Borrowed`) or an owned value
   (`Cow::Owned`), allocating only when mutation is actually needed.
+- **Crash recovery** ([Lesson 64](chapters/64-capstone-key-value-store.md)):
+  Replaying a persistent log on startup and cleanly truncating any incomplete
+  torn write left at the tail when a prior process exited abruptly.
 - **Crate** ([Lesson 1](chapters/01-hello-world.md)): A single unit of Rust
   code that the compiler compiles at once — either a binary crate (an
   executable program) or a library crate (reusable code used by other crates).
 - **Crates.io** ([Lesson 40](chapters/40-error-types.md)): The official Rust
   community package registry (`https://crates.io`) where open-source library
   crates are published and downloaded by Cargo.
-- **Crash recovery** ([Lesson 64](chapters/64-capstone-key-value-store.md)):
-  Replaying a persistent log on startup and cleanly truncating any incomplete
-  torn write left at the tail when a prior process exited abruptly.
 - **CRC-32** ([Lesson 64](chapters/64-capstone-key-value-store.md)): A 32-bit
   Cyclic Redundancy Check checksum (IEEE 802.3 polynomial `0xEDB8_8320`) widely
   used in storage engines and archive formats to detect corrupted records.
@@ -261,12 +261,12 @@ the lesson where it first appears.
 
 ## E
 
-- **Enum** ([Lesson 21](chapters/21-enums-and-match.md)): A custom type that
-  holds exactly one of a fixed set of named variants, each of which may carry
-  its own data.
 - **Entry API** ([Lesson 25](chapters/25-hash-maps.md)): `HashMap::entry(key)`
   paired with methods like `.or_insert(default)` to inspect, initialize, or
   mutate a map entry in a single lookup.
+- **Enum** ([Lesson 21](chapters/21-enums-and-match.md)): A custom type that
+  holds exactly one of a fixed set of named variants, each of which may carry
+  its own data.
 - **EOF** ([Lesson 6](chapters/06-reading-input.md)): "End of File" -- the
   signal (`Ok(0)` bytes read from `read_line`) indicating that no more input
   will arrive.
@@ -697,6 +697,8 @@ the lesson where it first appears.
 - **Standard input** ([Lesson 6](chapters/06-reading-input.md)): The default
   input stream (`std::io::stdin()`) where a program reads lines typed at the
   terminal or piped from another command.
+- **Statement** ([Lesson 1](chapters/01-hello-world.md)): An instruction that
+  performs an action and usually ends with a semicolon (`;`).
 - **Static dispatch** ([Lesson 31](chapters/31-trait-objects.md)): Resolving
   trait method calls at compile time through monomorphization (`<T: Trait>` or
   `impl Trait`), with zero runtime indirection.
@@ -707,8 +709,6 @@ the lesson where it first appears.
 - **Static lifetime** ([Lesson 35](chapters/35-lifetimes-in-depth.md)): The
   special lifetime `'static`, meaning a reference remains valid for the entire
   duration of the running program (such as string literals `&'static str`).
-- **Statement** ([Lesson 1](chapters/01-hello-world.md)): An instruction that
-  performs an action and usually ends with a semicolon (`;`).
 - **String literal** ([Lesson 1](chapters/01-hello-world.md)): Fixed text
   written directly in source code inside double quotes, such as
   `"Hello, World!"`.

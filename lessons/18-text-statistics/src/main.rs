@@ -1,6 +1,6 @@
-//! # Lesson 18: Text Statistics (Part 2 Project)
+//! # Lesson 18: Text Statistics
 //!
-//! Part 2: Ownership. First published 2026-12-09.
+//! Part 2: Ownership (Project). First published 2026-12-09.
 //!
 //! A complete text statistics tool (lines, words, characters, longest word,
 //! and most common ASCII letter) built entirely from borrows, mutable slices,

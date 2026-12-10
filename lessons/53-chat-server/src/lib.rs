@@ -1,6 +1,6 @@
-//! # Lesson 53: Chat Server (Part 6 Project)
+//! # Lesson 53: Chat Server
 //!
-//! Part 6: Fearless Concurrency. First published 2026-12-09.
+//! Part 6: Fearless Concurrency (Project). First published 2026-12-09.
 //!
 //! Combine `tokio::net`, `tokio::sync::broadcast`, `tokio::sync::watch`,
 //! `Arc<Mutex<_>>`, and `tokio::select!` into a real multi-client async TCP

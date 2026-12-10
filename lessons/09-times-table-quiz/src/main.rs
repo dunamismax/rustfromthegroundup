@@ -1,6 +1,6 @@
-//! # Lesson 9: Times-Table Quiz (Part 1 Project)
+//! # Lesson 9: Times-Table Quiz
 //!
-//! Part 1: First Steps. First published 2026-12-09.
+//! Part 1: First Steps (Project). First published 2026-12-09.
 //!
 //! A complete interactive times-table quiz combining everything from Part 1:
 //! variables, constants, wrapping arithmetic, functions, control flow,

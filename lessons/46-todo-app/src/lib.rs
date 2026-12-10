@@ -1,4 +1,4 @@
-//! # Lesson 46: To-Do App (Part 5 Project)
+//! # Lesson 46: To-Do App
 //!
 //! Part 5: Building Programs (Project). First published 2026-12-09.
 //!

@@ -1,6 +1,6 @@
-//! # Lesson 56: Calling Rust from C (Library Exports)
+//! # Lesson 56: Calling Rust from C
 //!
-//! Part 7: Under the Hood. First published 2026-12-09.
+//! Part 7: Under the Hood (Library Exports). First published 2026-12-09.
 //!
 //! Exports C-callable functions from a Rust `staticlib` using
 //! `#[unsafe(no_mangle)] extern "C"`, guards every FFI entry point with a
