@@ -188,8 +188,7 @@ fn split_into_cmd_batches(items: &[String], max_bytes: usize) -> Vec<Vec<String>
     for item in items {
         let item_bytes = item.len() + 1;
         if !current.is_empty() && current_bytes + item_bytes > max_bytes {
-            batches.push(current);
-            current = Vec::new();
+            batches.push(std::mem::take(&mut current));
             current_bytes = 0;
         }
         current_bytes += item_bytes;
@@ -330,6 +329,7 @@ fn run_fuzz(root: &Path, args: &[String]) -> Result<(), String> {
     }
 
     let plus = format!("+{toolchain}");
+    let host_target = rustc_host_target(&plus, root)?;
     let fuzz_dir_str = fuzz_dir.to_string_lossy().into_owned();
     let corpus_str = temp_corpus.path().to_string_lossy().into_owned();
     let runs_arg = format!("-runs={runs}");
@@ -340,6 +340,8 @@ fn run_fuzz(root: &Path, args: &[String]) -> Result<(), String> {
             &plus,
             "fuzz",
             "run",
+            "--target",
+            &host_target,
             "--fuzz-dir",
             &fuzz_dir_str,
             target,
@@ -350,8 +352,30 @@ fn run_fuzz(root: &Path, args: &[String]) -> Result<(), String> {
         root,
     )?;
 
-    println!("fuzz: OK ({target}, {runs} runs with {toolchain})");
+    println!("fuzz: OK ({target}, {runs} runs with {toolchain} on {host_target})");
     Ok(())
+}
+
+fn rustc_host_target(plus_toolchain: &str, root: &Path) -> Result<String, String> {
+    let output = crate::process::run_capture("rustc", &[plus_toolchain, "-vV"], root)?;
+    if !output.status.success() {
+        return Err(format!(
+            "failed to query rustc {plus_toolchain} host target:\n{}",
+            String::from_utf8_lossy(&output.stderr)
+        ));
+    }
+    parse_rustc_host_target(&String::from_utf8_lossy(&output.stdout))
+}
+
+fn parse_rustc_host_target(version_output: &str) -> Result<String, String> {
+    version_output
+        .lines()
+        .find_map(|line| {
+            line.strip_prefix("host:")
+                .map(|rest| rest.trim().to_string())
+        })
+        .filter(|host| !host.is_empty())
+        .ok_or_else(|| format!("rustc -vV output missing 'host:' line:\n{version_output}"))
 }
 
 fn run_site_verify(root: &Path) -> Result<(), String> {
@@ -467,5 +491,20 @@ mod tests {
         collect_rs_files(tmp.path(), &mut collected).expect("collect rs files");
         assert_eq!(collected.len(), 1);
         assert!(collected[0].ends_with("01-hello/src/lib.rs"));
+    }
+
+    #[test]
+    fn parse_rustc_host_target_extracts_triple() {
+        let sample = "\
+rustc 1.99.0-nightly (012345678 2026-12-06)
+binary: rustc
+host: x86_64-unknown-linux-gnu
+release: 1.99.0-nightly
+";
+        assert_eq!(
+            parse_rustc_host_target(sample).expect("host triple"),
+            "x86_64-unknown-linux-gnu"
+        );
+        assert!(parse_rustc_host_target("rustc 1.99.0\n").is_err());
     }
 }

@@ -530,6 +530,12 @@ will hit:
   exercise packages. Check `exercises/` and `solutions/` in bounded `rustfmt`
   batches using relative paths from the repo root (skipping any `target/`
   directory).
+- **Prebuilt Linux `cargo-fuzz` binaries default to `x86_64-unknown-linux-musl`.**
+  `taiki-e/install-action` installs a statically linked musl `cargo-fuzz`, which
+  bakes `x86_64-unknown-linux-musl` in as its default `--target` — breaking
+  AddressSanitizer and failing to find `std` on `ubuntu-latest`. Always pass
+  `--target <host>` queried from `rustc +<toolchain> -vV` when invoking
+  `cargo fuzz run`.
 
 ## 18. Toolchain
 
