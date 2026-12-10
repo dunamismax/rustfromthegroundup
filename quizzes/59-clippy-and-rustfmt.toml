@@ -1,0 +1,81 @@
+lesson = "59-clippy-and-rustfmt"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "v = 6, a = 15\n"
+options = [
+  "v = 6, a = 15",
+  "It fails to compile because `total` cannot accept a `&Vec<i32>`",
+  "It fails to compile because `total` cannot accept an array `[i32; 3]`",
+  "v = 3, a = 3",
+]
+correct_option = 0
+explanation = """
+Accepting `&[i32]` (as `clippy::ptr_arg` recommends instead of `&Vec<i32>`)
+lets callers pass a `&Vec<i32>`, a `&[i32; N]` array reference, or any
+sub-slice through deref coercion. Both calls compile cleanly and sum their
+elements (`1 + 2 + 3 = 6` and `4 + 5 + 6 = 15`).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "sum = 20\n"
+options = [
+  "sum = 20",
+  "sum = 10",
+  "It fails to compile because `.copied()` requires `Clone` only",
+  "It panics on empty slices",
+]
+correct_option = 0
+explanation = """
+`.copied()` turns an iterator of `&i32` into `i32` values (faster to read and
+preferred by `clippy::cloned_instead_of_copied`), `.filter()` keeps values >= 5
+(`6`, `14`), and `.sum()` returns `20`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "Does this program compile?"
+snippet = "q3.rs"
+kind = "compile"
+compiles = true
+answer = "done\n"
+options = [
+  "Yes -- `#[expect(unused_variables)]` is satisfied because `unused_id` is unused, so it compiles and prints `done`",
+  "No -- `#[expect(...)]` always turns the lint into a compile error",
+  "No -- `#[expect]` only works on Clippy lints, never `rustc` lints",
+  "No -- `reason = \"...\"` is invalid syntax in Rust 2024",
+]
+correct_option = 0
+explanation = """
+`#[expect(lint_name, reason = "...")]` suppresses the named lint (from either
+`rustc` or Clippy) as long as that lint actually triggers on the item. Because
+`unused_id` is unused, the expectation is fulfilled and the program compiles
+cleanly and prints `done`. If someone later reads `unused_id`, the compiler
+warns (`unfulfilled_lint_expectations`) so you know to delete the stale attribute.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "port = Some(8080), none = None\n"
+options = [
+  "port = Some(8080), none = None",
+  "port = Some(8080), none = Some(0)",
+  "port = None, none = None",
+  "It panics when parsing `\"0\"`",
+]
+correct_option = 0
+explanation = """
+`and_then` trims and parses `" 8080 "` into `Some(8080)`, which passes
+`.filter(|&p| p > 0)`. For `"0"`, parsing succeeds as `Some(0)`, and `.filter`
+turns it into `None` without panicking.
+"""

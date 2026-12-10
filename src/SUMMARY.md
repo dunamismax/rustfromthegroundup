@@ -84,6 +84,8 @@
 
 # Part 8: The Toolsmith Path
 
+- [Lesson 59: Clippy and rustfmt](chapters/59-clippy-and-rustfmt.md)
+
 ---
 
 [Glossary](glossary.md)
