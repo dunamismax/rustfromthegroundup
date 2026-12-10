@@ -524,6 +524,12 @@ will hit:
   (and in the `watch` CI job) so every machine renders the same standard-library
   note snippets, and let `cargo xtask capture-errors` strip the sysroot prefix
   and normalize `\` to `/` so captured `.txt` files never leak local paths.
+- **Windows has a 32,767-character command-line limit (`os error 206`).**
+  Passing all 300+ files in `exercises/` to a single `cargo fmt --all` or
+  `rustfmt` invocation fails on Windows once the workspace grows past ~160
+  exercise packages. Check `exercises/` and `solutions/` in bounded `rustfmt`
+  batches using relative paths from the repo root (skipping any `target/`
+  directory).
 
 ## 18. Toolchain
 

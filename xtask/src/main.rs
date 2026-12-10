@@ -133,40 +133,70 @@ fn run_verify(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
-fn check_exercises_and_solutions_format(root: &Path) -> Result<(), String> {
-    let ex_manifest = root.join("exercises/Cargo.toml");
-    if ex_manifest.is_file() {
-        run_status(
-            "cargo",
-            &[
-                "fmt",
-                "--manifest-path",
-                "exercises/Cargo.toml",
-                "--all",
-                "--check",
-            ],
-            root,
-        )?;
-    }
+const RUSTFMT_MAX_BATCH_BYTES: usize = 8_192;
 
-    let mut solution_files = Vec::new();
+fn check_exercises_and_solutions_format(root: &Path) -> Result<(), String> {
+    // Check exercises/ and solutions/ in bounded `rustfmt` batches rather than
+    // `cargo fmt --manifest-path exercises/Cargo.toml --all --check`: once the
+    // exercises workspace grew past ~160 packages (~320 `.rs` files), passing
+    // every absolute file path in a single invocation exceeded Windows's
+    // 32,767-character CreateProcess command-line limit (os error 206).
+    let mut files = Vec::new();
+    let ex_dir = root.join("exercises");
+    if ex_dir.is_dir() {
+        collect_rs_files(&ex_dir, &mut files)?;
+    }
     let sol_dir = root.join("solutions");
     if sol_dir.is_dir() {
-        collect_rs_files(&sol_dir, &mut solution_files)?;
+        collect_rs_files(&sol_dir, &mut files)?;
     }
-    if !solution_files.is_empty() {
+    check_rustfmt_batches(root, &files)
+}
+
+fn check_rustfmt_batches(root: &Path, files: &[PathBuf]) -> Result<(), String> {
+    let rel_paths: Vec<String> = files
+        .iter()
+        .map(|path| {
+            path.strip_prefix(root)
+                .unwrap_or(path)
+                .to_string_lossy()
+                .into_owned()
+        })
+        .collect();
+
+    for batch in split_into_cmd_batches(&rel_paths, RUSTFMT_MAX_BATCH_BYTES) {
         let mut args = vec![
-            "--edition".to_string(),
-            "2024".to_string(),
-            "--check".to_string(),
+            "--config-path",
+            "rustfmt.toml",
+            "--edition",
+            "2024",
+            "--check",
         ];
-        for f in &solution_files {
-            args.push(f.to_string_lossy().into_owned());
-        }
-        let arg_refs: Vec<&str> = args.iter().map(String::as_str).collect();
-        run_status("rustfmt", &arg_refs, root)?;
+        args.extend(batch.iter().map(String::as_str));
+        run_status("rustfmt", &args, root)?;
     }
     Ok(())
+}
+
+fn split_into_cmd_batches(items: &[String], max_bytes: usize) -> Vec<Vec<String>> {
+    let mut batches = Vec::new();
+    let mut current = Vec::new();
+    let mut current_bytes = 0usize;
+
+    for item in items {
+        let item_bytes = item.len() + 1;
+        if !current.is_empty() && current_bytes + item_bytes > max_bytes {
+            batches.push(current);
+            current = Vec::new();
+            current_bytes = 0;
+        }
+        current_bytes += item_bytes;
+        current.push(item.clone());
+    }
+    if !current.is_empty() {
+        batches.push(current);
+    }
+    batches
 }
 
 fn collect_rs_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
@@ -178,6 +208,9 @@ fn collect_rs_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
     entries.sort();
     for path in entries {
         if path.is_dir() {
+            if path.file_name().and_then(|n| n.to_str()) == Some("target") {
+                continue;
+            }
             collect_rs_files(&path, out)?;
         } else if path.extension().and_then(|e| e.to_str()) == Some("rs") {
             out.push(path);
@@ -286,5 +319,46 @@ mod tests {
             code_lines_with_clone.is_empty(),
             "Lesson 18 should not contain `.clone()` calls in code: {code_lines_with_clone:?}"
         );
+    }
+
+    #[test]
+    fn rustfmt_batches_stay_under_windows_command_limit_and_skip_target() {
+        let fake_paths: Vec<String> = (0..400)
+            .map(|i| {
+                format!(
+                    "exercises/58-memory-layout-and-performance/{i}-compact-layout/tests/check.rs"
+                )
+            })
+            .collect();
+        let batches = split_into_cmd_batches(&fake_paths, RUSTFMT_MAX_BATCH_BYTES);
+        assert!(
+            batches.len() >= 3,
+            "expected multiple batches for 400 exercise paths, got {}",
+            batches.len()
+        );
+        let flattened: Vec<String> = batches.iter().flatten().cloned().collect();
+        assert_eq!(flattened, fake_paths);
+        for batch in &batches {
+            let total_bytes: usize = batch.iter().map(|p| p.len() + 1).sum();
+            assert!(
+                total_bytes <= RUSTFMT_MAX_BATCH_BYTES,
+                "batch exceeded limit: {total_bytes} > {RUSTFMT_MAX_BATCH_BYTES}"
+            );
+        }
+
+        let tmp = TempDir::new("collect-rs").expect("temp dir");
+        fs::create_dir_all(tmp.path().join("01-hello/src")).expect("create src");
+        fs::create_dir_all(tmp.path().join("target/debug")).expect("create target");
+        fs::write(tmp.path().join("01-hello/src/lib.rs"), "pub fn ok() {}\n").expect("write lib");
+        fs::write(
+            tmp.path().join("target/debug/generated.rs"),
+            "fn bad() {}\n",
+        )
+        .expect("write target file");
+
+        let mut collected = Vec::new();
+        collect_rs_files(tmp.path(), &mut collected).expect("collect rs files");
+        assert_eq!(collected.len(), 1);
+        assert!(collected[0].ends_with("01-hello/src/lib.rs"));
     }
 }
