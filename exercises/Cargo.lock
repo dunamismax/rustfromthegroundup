@@ -1098,6 +1098,18 @@ name = "x56-3-export-alloc-free"
 version = "0.1.0"
 
 [[package]]
+name = "x57-1-string-set-macro"
+version = "0.1.0"
+
+[[package]]
+name = "x57-2-count-items-macro"
+version = "0.1.0"
+
+[[package]]
+name = "x57-3-newtype-macro"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -171,6 +171,9 @@ the lesson where it first appears.
   which two or more threads wait forever for locks held by one another; avoided
   by keeping lock scopes short and acquiring multiple locks in a consistent
   order.
+- **Declarative macro** ([Lesson 57](chapters/57-declarative-macros.md)): A
+  pattern-matching macro defined with `macro_rules!` that matches Rust syntax
+  fragments and expands into Rust code at compile time.
 - **Deep copy** ([Lesson 15](chapters/15-copy-and-clone.md)): Duplicating both
   a value's stack header and the heap memory it points to (as `String::clone()`
   does), creating two completely independent owners.
@@ -268,6 +271,9 @@ the lesson where it first appears.
 - **Flush** ([Lesson 42](chapters/42-files-and-io.md)): Forcing any bytes
   sitting in a `BufWriter`'s memory buffer out to the underlying file or stream
   via `.flush()?` so write errors are caught immediately.
+- **Fragment specifier** ([Lesson 57](chapters/57-declarative-macros.md)): The
+  syntax kind attached to a `macro_rules!` metavariable (such as `$e:expr`,
+  `$name:ident`, `$t:ty`, `$lit:literal`, or `$tt:tt`).
 - **Framing** ([Lesson 52](chapters/52-async-networking.md)): Defining message
   boundaries (such as newline-terminated lines or length prefixes) on top of a
   continuous byte stream like TCP.
@@ -367,6 +373,10 @@ the lesson where it first appears.
 - **Macro** ([Lesson 1](chapters/01-hello-world.md)): A code-generating
   construct in Rust, recognized by the `!` at the end of its name (such as
   `println!`). Macros expand into ordinary Rust code during compilation.
+- **Macro hygiene** ([Lesson 57](chapters/57-declarative-macros.md)): Rust's
+  guarantee that local variable bindings introduced inside a `macro_rules!`
+  expansion do not collide with or shadow identically named variables in the
+  caller's scope.
 - **Marker trait** ([Lesson 50](chapters/50-send-and-sync.md)): A trait with no
   methods (such as `Send`, `Sync`, or `Copy`) that encodes a compile-time
   guarantee about a type.
@@ -627,6 +637,9 @@ the lesson where it first appears.
 - **Token** ([Lesson 38](chapters/38-expression-calculator.md)): One atomic
   unit produced by a lexer from raw text (such as a number, operator, or
   parenthesis) before parsing.
+- **Token tree** ([Lesson 57](chapters/57-declarative-macros.md)): Either a
+  single Rust syntax token or a balanced delimited group (`(...)`, `[...]`, or
+  `{...}`) matched by `$x:tt` in `macro_rules!`.
 - **Trait** ([Lesson 30](chapters/30-traits.md)): A named contract of methods
   (required or default) that different types can implement with
   `impl Trait for Type` to share behavior.

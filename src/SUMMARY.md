@@ -79,6 +79,7 @@
 - [Lesson 54: Unsafe Rust](chapters/54-unsafe-rust.md)
 - [Lesson 55: Calling C from Rust](chapters/55-calling-c-from-rust.md)
 - [Lesson 56: Calling Rust from C](chapters/56-calling-rust-from-c.md)
+- [Lesson 57: Declarative Macros](chapters/57-declarative-macros.md)
 
 # Part 8: The Toolsmith Path
 

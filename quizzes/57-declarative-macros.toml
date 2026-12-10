@@ -1,0 +1,79 @@
+lesson = "57-declarative-macros"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "caller = 10, macro = 7\n"
+options = [
+  "caller = 7, macro = 7",
+  "caller = 10, macro = 7",
+  "caller = 10, macro = 10",
+  "It fails to compile because `x` is already defined in `main`",
+]
+correct_option = 1
+explanation = """
+Rust declarative macros are hygienic for local bindings: the `let x = 7;`
+inside `make_seven!` lives in the macro's own syntax context and never shadows
+or overwrites `main`'s `let x = 10;`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "25\n"
+options = [
+  "11",
+  "25",
+  "13",
+  "It fails to compile because `$x` lacks parentheses",
+]
+correct_option = 1
+explanation = """
+Unlike a C `#define` macro (which pastes text and would compute
+`2 + 3 * 2 + 3 = 11`), Rust's `$x:expr` captures an entire expression node, so
+`$x * $x` automatically preserves grouping and computes `(2 + 3) * (2 + 3) = 25`.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "sum = 5, calls = 2\n"
+options = [
+  "sum = 2, calls = 1",
+  "sum = 3, calls = 2",
+  "sum = 5, calls = 2",
+  "It fails to compile because `n` cannot be mutated inside a macro argument",
+]
+correct_option = 2
+explanation = """
+Because `twice_naive!` writes `$e + $e` without first storing `$e` in a local
+variable, the argument expression runs TWICE: the first evaluation increments
+`n` to `1` and returns `2`, the second increments `n` to `2` and returns `3`,
+giving `2 + 3 = 5` and `calls = 2`. Bind `$e` to a `let` (or use a function) to
+avoid accidental double evaluation.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "vec = [10, 20, 30]\n"
+options = [
+  "vec = [10, 20, 30]",
+  "It fails to compile because of the trailing comma after `30`",
+  "vec = [10, 20, 30, 0]",
+  "It fails to compile because `+` requires at least two elements",
+]
+correct_option = 0
+explanation = """
+In `$( $item:expr ),+ $(,)?`, the `+` matcher accepts one or more items and
+`$(,)?` accepts zero or one trailing comma, so `my_vec![10, 20, 30,]` compiles
+cleanly and produces `[10, 20, 30]`.
+"""
