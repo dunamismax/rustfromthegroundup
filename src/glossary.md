@@ -181,6 +181,9 @@ the lesson where it first appears.
 - **Dangling reference** ([Lesson 16](chapters/16-lifetimes-first-look.md)): A
   reference pointing at memory whose owner has already been freed; Rust's
   borrow checker prevents dangling references at compile time (`E0597`).
+- **Dead-code elimination** ([Lesson 61](chapters/61-benchmarking-and-profiling.md)):
+  An LLVM optimization that removes computations whose results are never
+  observed; prevented in benchmarks with `std::hint::black_box`.
 - **Deadlock** ([Lesson 49](chapters/49-shared-state.md)): A runtime stall in
   which two or more threads wait forever for locks held by one another; avoided
   by keeping lock scopes short and acquiring multiple locks in a consistent
@@ -286,6 +289,10 @@ the lesson where it first appears.
 - **Field init shorthand** ([Lesson 19](chapters/19-structs.md)): Writing just
   `title` instead of `title: title` when initializing a struct field from a
   variable or parameter with the same name.
+- **Flamegraph** ([Lesson 61](chapters/61-benchmarking-and-profiling.md)): A
+  stacked visual chart generated from profiler samples (`cargo flamegraph`)
+  where bar width shows the fraction of total CPU time spent in each function
+  and its callees.
 - **Floating-point** ([Lesson 3](chapters/03-numbers-and-types.md)): A number
   with a fractional part, stored as `f32` or `f64` (default).
 - **Flush** ([Lesson 42](chapters/42-files-and-io.md)): Forcing any bytes
@@ -324,6 +331,9 @@ the lesson where it first appears.
 - **Heap** ([Lesson 10](chapters/10-stack-and-heap.md)): A flexible region of
   memory used for values whose size can grow or is unknown at compile time
   (such as a `String`'s text bytes).
+- **Hot spot** ([Lesson 61](chapters/61-benchmarking-and-profiling.md)): A
+  small function or loop where a profiler shows the program spends a large
+  share of its total CPU time.
 
 ## I
 
@@ -416,6 +426,9 @@ the lesson where it first appears.
 - **Method** ([Lesson 20](chapters/20-methods.md)): An associated function in
   an `impl` block whose first parameter is a `self` receiver (`&self`,
   `&mut self`, or `self`), called with dot syntax (`value.method()`).
+- **Microbenchmark** ([Lesson 61](chapters/61-benchmarking-and-profiling.md)):
+  A focused timing harness measuring one function in isolation (with warm-up,
+  multiple samples, `--release`, and `black_box`).
 - **Miri** ([Lesson 54](chapters/54-unsafe-rust.md)): An interpreter for Rust's
   mid-level intermediate representation (`cargo +nightly miri test`) that
   executes tests dynamically to detect undefined behavior such as dangling
@@ -521,6 +534,10 @@ the lesson where it first appears.
 - **Positional argument** ([Lesson 41](chapters/41-command-line-arguments.md)):
   A command-line argument identified by its position rather than a `--flag`
   name (such as the message in `echo-banner "hello"`).
+- **Profiler** ([Lesson 61](chapters/61-benchmarking-and-profiling.md)): A
+  measurement tool (such as Linux `perf`, macOS Instruments, or
+  `cargo flamegraph`) that samples call stacks while a program runs to pinpoint
+  CPU or allocation hot spots.
 - **Pseudorandom number generator** ([Lesson 9](chapters/09-times-table-quiz.md)):
   An algorithm (such as a Linear Congruential Generator) that computes a
   repeatable sequence of seemingly random numbers from a starting seed.
@@ -754,6 +771,9 @@ the lesson where it first appears.
 
 ## W
 
+- **Warm-up** ([Lesson 61](chapters/61-benchmarking-and-profiling.md)): Untimed
+  iterations executed before benchmark recording begins so CPU caches,
+  frequency scaling, and branch predictors settle into steady state.
 - **Weak reference** ([Lesson 36](chapters/36-smart-pointers.md)): A non-owning
   handle (`Weak<T>` created by `Rc::downgrade`) that does not keep a value
   alive and must be upgraded via `.upgrade() -> Option<Rc<T>>`, breaking

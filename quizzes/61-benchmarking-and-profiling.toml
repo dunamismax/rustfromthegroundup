@@ -1,0 +1,77 @@
+lesson = "61-benchmarking-and-profiling"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "sum = 4950\n"
+options = [
+  "sum = 4950",
+  "sum = 5050",
+  "sum = 0 because `black_box` zeroes its input",
+  "It fails to compile because `black_box` requires `unsafe`",
+]
+correct_option = 0
+explanation = """
+`std::hint::black_box` is completely safe and returns its argument unchanged;
+its only effect is preventing the optimizer from constant-folding or deleting
+the benchmarked work. Summing `0..100` yields `(99 * 100) / 2 = 4950`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "median = 15\n"
+options = [
+  "median = 15",
+  "median = 110",
+  "median = 500",
+  "median = 10",
+]
+correct_option = 0
+explanation = """
+Sorting `[500, 10, 20, 15, 12]` produces `[10, 12, 15, 20, 500]`. The median at
+index `5 / 2 = 2` is `15`, completely unaffected by the `500` outlier spike
+(whereas the arithmetic mean would jump to `111`).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "cap_preserved = true, len = 0\n"
+options = [
+  "cap_preserved = false, len = 0",
+  "cap_preserved = true, len = 0",
+  "cap_preserved = true, len = 5",
+  "It panics because `clear()` frees the buffer",
+]
+correct_option = 1
+explanation = """
+`String::clear()` resets `len()` to `0` while keeping the heap buffer and its
+`capacity()` allocated, which lets hot loops reuse one scratch `String` across
+thousands of iterations with zero inner-loop heap allocations.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "elapsed_non_negative = true\n"
+options = [
+  "elapsed_non_negative = true",
+  "elapsed_non_negative = false",
+  "It fails to compile because `Instant` cannot be compared with `Duration`",
+  "It panics if the system wall clock jumps backward",
+]
+correct_option = 0
+explanation = """
+`std::time::Instant` uses a monotonic clock that never jumps backward on NTP
+or daylight-saving adjustments, so `start.elapsed()` always returns a valid
+non-negative `Duration` (`>= Duration::ZERO`).
+"""
