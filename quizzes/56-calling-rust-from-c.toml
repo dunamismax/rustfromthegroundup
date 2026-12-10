@@ -1,0 +1,80 @@
+lesson = "56-calling-rust-from-c"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "double = 14\n"
+options = [
+  "double = 14",
+  "It fails to compile with E0133 because `extern \"C\"` functions are always `unsafe` to call",
+  "It fails to compile because `#[unsafe(no_mangle)]` only works in library crates",
+  "double = 7",
+]
+correct_option = 0
+explanation = """
+Foreign functions *imported* inside `unsafe extern "C" { ... }` are `unsafe` by
+default, but a Rust function *defined* as `pub extern "C" fn` (without the
+`unsafe` qualifier on `fn`) is safe to call from Rust because `rustc` verified
+its body! It prints `double = 14`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "status = -3\n"
+options = [
+  "status = 0",
+  "status = -3",
+  "The program aborts with a panic message",
+  "It fails to compile because `catch_unwind` only works with `Result`",
+]
+correct_option = 1
+explanation = """
+`std::panic::catch_unwind` catches the panic inside the closure and returns
+`Err(_)`, which `.unwrap_or(-3)` turns into the clean C error code `-3`
+instead of letting the panic unwind across an `extern "C"` boundary.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "reclaimed = rust\n"
+options = [
+  "reclaimed = rust",
+  "reclaimed = ",
+  "It fails to compile because `CString::into_raw` requires `unsafe`",
+  "It panics with a double-free error",
+]
+correct_option = 0
+explanation = """
+`CString::into_raw()` is safe (leaking memory is safe in Rust) and hands out a
+raw `*mut c_char`. Reclaiming that exact pointer once with `CString::from_raw`
+inside `unsafe` reconstructs the owned `CString` and frees it cleanly on drop,
+printing `reclaimed = rust`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program compile?"
+snippet = "q4.rs"
+kind = "compile"
+compiles = false
+error_code = "E0133"
+options = [
+  "Yes -- it prints `written = 9`",
+  "No -- fails with E0133 because `write_value` is declared `unsafe extern \"C\" fn`",
+  "No -- fails with E0308 because `&raw mut x` has the wrong pointer type",
+  "No -- fails with E0596 because `x` is not mutable",
+]
+correct_option = 1
+explanation = """
+Because `write_value` takes a raw pointer `*mut i32`, it is marked
+`unsafe extern "C" fn` with a `# Safety` contract. Calling it from Rust
+without an `unsafe` block fails with `E0133`.
+"""

@@ -1,0 +1,55 @@
+[package]
+name = "l56-calling-rust-from-c"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "l56_calling_rust_from_c"
+# Build both `rlib` (for Rust binaries and tests) and `staticlib` (a C-linkable
+# archive: `libl56_calling_rust_from_c.a` on Linux/macOS or
+# `l56_calling_rust_from_c.lib` on Windows MSVC).
+crate-type = ["rlib", "staticlib"]
+
+[dev-dependencies]
+cc.workspace = true
+
+# Lesson 56 exports `#[unsafe(no_mangle)] extern "C"` functions and handles raw
+# pointers across the C ABI boundary, so it overrides the workspace's
+# `unsafe_code = "forbid"` lint while keeping every Clippy lint identical.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+checked_conversions = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+doc_markdown = "warn"
+explicit_deref_methods = "warn"
+flat_map_option = "warn"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+match_bool = "warn"
+match_same_arms = "warn"
+needless_continue = "warn"
+redundant_else = "warn"
+semicolon_if_nothing_returned = "warn"
+trivially_copy_pass_by_ref = "warn"
+uninlined_format_args = "warn"
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "rust_add_checked(19, 23): status = 0, sum = 42",
+    "rust_add_checked(i64::MAX, 1): status = -2 (overflow caught)",
+    "rust_text_metrics: status = 0, bytes = 26, words = 5, lines = 2",
+    "rust_format_badge: \"[L7] Ada\" (freed by rust_free_string)",
+]

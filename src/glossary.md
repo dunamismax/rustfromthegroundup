@@ -412,6 +412,9 @@ the lesson where it first appears.
 
 ## N
 
+- **Name mangling** ([Lesson 56](chapters/56-calling-rust-from-c.md)): Encoding
+  module paths and crate hashes into compiled symbol names to prevent linker
+  collisions; disabled for C FFI exports with `#[unsafe(no_mangle)]`.
 - **Nested pattern** ([Lesson 26](chapters/26-patterns-in-depth.md)): A pattern
   that destructures compound values (structs, tuples, enums) multiple layers
   deep inside a single `match` arm or `let` binding.
@@ -450,6 +453,10 @@ the lesson where it first appears.
   controlled program abort triggered when an unrecoverable runtime check fails
   (such as integer overflow in debug builds, out-of-bounds array indexing, or
   slicing inside a multi-byte UTF-8 character).
+- **Panic boundary** ([Lesson 56](chapters/56-calling-rust-from-c.md)): A
+  `std::panic::catch_unwind` wrapper at an `extern "C"` FFI entry point that
+  converts unexpected panics into a C error code so unwinding never crosses
+  into foreign code.
 - **Parameter** ([Lesson 4](chapters/04-functions-and-expressions.md)): A named
   input variable declared with an explicit type in a function's signature.
 - **Parsing** ([Lesson 6](chapters/06-reading-input.md)): Converting text (such
@@ -573,6 +580,10 @@ the lesson where it first appears.
 - **Static dispatch** ([Lesson 31](chapters/31-trait-objects.md)): Resolving
   trait method calls at compile time through monomorphization (`<T: Trait>` or
   `impl Trait`), with zero runtime indirection.
+- **Static library** ([Lesson 56](chapters/56-calling-rust-from-c.md)): A
+  C-linkable archive (`crate-type = ["staticlib"]`, producing `.a` on
+  Linux/macOS or `.lib` on Windows MSVC) containing compiled Rust code and its
+  dependencies for a foreign linker.
 - **Static lifetime** ([Lesson 35](chapters/35-lifetimes-in-depth.md)): The
   special lifetime `'static`, meaning a reference remains valid for the entire
   duration of the running program (such as string literals `&'static str`).
