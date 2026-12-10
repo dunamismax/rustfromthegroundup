@@ -1315,6 +1315,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "x64-1-crc-framed-record"
+version = "0.1.0"
+
+[[package]]
+name = "x64-2-crash-recovery-replay"
+version = "0.1.0"
+
+[[package]]
+name = "x64-3-kv-protocol-parser"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

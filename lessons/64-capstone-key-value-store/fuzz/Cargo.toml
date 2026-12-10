@@ -1,0 +1,22 @@
+[package]
+name = "l64-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "=0.4.13"
+l64-capstone-key-value-store = { path = ".." }
+
+[[bin]]
+name = "kv_log"
+path = "fuzz_targets/kv_log.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

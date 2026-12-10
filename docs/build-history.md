@@ -9,6 +9,23 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-10 (Part 8 Toolsmith lessons verified on 3-OS CI + Miri + Linux fuzz)
+
+### Phase 4 step completed (`P4.2`)
+
+- [x] **P4.2 · Part 8 lessons 59-63** · Depends on: P4.1
+  - [x] Lessons 59-63 as in [the curriculum](#part-8--the-toolsmith-path-lessons-59-64).
+  - [x] Lesson 62 shows Miri catching the deliberately broken variant
+        (built only with a feature flag, so the normal build stays sound).
+  - [x] Lesson 63's fuzz target runs in CI for a fixed number of inputs on
+        Linux; any crash it ever found is a regression test.
+  - Evidence: Lessons 59-63 committed individually (`e4a4d5f` Lesson 59 `59-clippy-and-rustfmt`, `902601a` Lesson 60 `60-debugging`, `b25735a` Lesson 61 `61-benchmarking-and-profiling`, `0a8ce2c` Lesson 62 `62-miri-and-undefined-behavior` with sound `MaybeUninit`/raw-pointer wrappers + opt-in `--features ub-demo` UB detection in `xtask check-miri`, `3e91b87` + `7665905` Lesson 63 `63-fuzzing-and-property-tests` pinning `proptest =1.12.0` and adding `cargo xtask fuzz parse_ini` + Linux `fuzz` CI job). Fixed prebuilt Linux musl `cargo-fuzz` default target in `xtask/src/main.rs` (`74f9972`) by querying `rustc +<toolchain> -vV` and passing `--target <host>` to `cargo fuzz run` (with unit test and `AGENTS.md` pitfall note).
+  - CI: green (`verify` `48448349736` on `74f9972`: `ubuntu-latest`, `macos-latest`, `windows-latest`, `miri` including Lesson 62 sound + `ub-demo` UB catch, and Linux `fuzz` running `parse_ini` for 20,000 runs all passed).
+
+### Archived handoff entry (2026-12-09)
+
+**2026-12-09 · Archived `P3.1` after 3-OS CI and built Part 6 Fearless Concurrency (`P3.2`, Lessons 47-53).** Confirmed 3-OS + Miri CI green on `48b7349` (`verify` `48421800112`: `ubuntu-latest`, `macos-latest`, `windows-latest`, and `miri` passed) and archived `P3.1` to `docs/build-history.md` (`34d3189`). Built and committed all 7 lessons of Part 6 one commit per lesson (`db5f93f` `47-threads` with `thread::spawn`, `JoinHandle::join`, `move`, `thread::scope`, `E0373`, and C Lesson 30 bridge; `67c9acb` `48-channels` with `mpsc`, multi-producer fan-in, bounded `sync_channel`, and per-worker channel pool avoiding `Arc`/`Mutex` forward refs; `ccb5fdc` `49-shared-state` with `Arc`, `Mutex`, `RwLock`, `AtomicUsize`, deadlock-free ordered transfers, and `E0277` `Rc`-not-`Send`; `3b15bd4` `50-send-and-sync` with compile-time `Send + Sync` assertions, work-stealing parallel file analyzer, and C Lesson 30 bridge; `4831a72` `51-async-basics` pinning `tokio =1.54.1` with minimal features (`rt`, `rt-multi-thread`, `macros`, `net`, `io-util`, `sync`, `time`) and auditing its 7 transitive crates in `deny.toml`; `031cde6` `52-async-networking` with framed TCP echo server/client, ephemeral port binding, silent-peer timeout test, `watch` graceful shutdown, and C Lesson 26 bridge; `b743ae8` multi-file `53-chat-server` Part 6 project with `tokio::sync::broadcast`, nicknames, `/who`, `/quit`, deterministic 3-client integration test `tests/chat_integration.rs`, and `.github/workflows/nightly.yml` running all Part 6 tests 100 times in a loop). Local macOS passed 100/100 Part 6 stress runs and `cargo xtask verify` 9/9 (215 lesson unit/integration/doc tests, 19 `xtask` tests, 28 compile-fail examples, 159 exercises, 212 quiz questions, 96 run cases, 57 book pages / 2496 internal links, `cargo deny`). **Next:** confirm 3-OS `verify.yml` and `nightly.yml` 100x stress run green on `main`, tick/archive `P3.2` and close Phase 3, then start `P4.1` (Part 7: Under the Hood, Lessons 54-58 starting with `54-unsafe-rust` + `E0133` + Miri) or `W1` (website).
+
 ## 2026-12-10 (Part 7 verified on 3-OS CI including Windows MSVC + Miri)
 
 ### Phase 4 step completed (`P4.1`)

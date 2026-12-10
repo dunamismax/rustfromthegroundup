@@ -292,7 +292,10 @@ fn run_miri(root: &Path, args: &[String]) -> Result<(), String> {
 /// Runs a registered `cargo-fuzz` target for a fixed number of inputs against
 /// a temporary copy of its committed seed corpus so the checkout stays clean.
 fn run_fuzz(root: &Path, args: &[String]) -> Result<(), String> {
-    const TARGETS: &[(&str, &str)] = &[("parse_ini", "lessons/63-fuzzing-and-property-tests/fuzz")];
+    const TARGETS: &[(&str, &str)] = &[
+        ("parse_ini", "lessons/63-fuzzing-and-property-tests/fuzz"),
+        ("kv_log", "lessons/64-capstone-key-value-store/fuzz"),
+    ];
 
     let Some(target) = args.first().map(String::as_str) else {
         let names: Vec<&str> = TARGETS.iter().map(|(name, _)| *name).collect();

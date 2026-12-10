@@ -2,7 +2,11 @@
 members = ["lessons/*", "xtask"]
 # Exercises and fuzz crates live in their own Cargo workspaces so failing
 # starters and nightly-only libfuzzer-sys never break the root stable build.
-exclude = ["exercises", "lessons/63-fuzzing-and-property-tests/fuzz"]
+exclude = [
+    "exercises",
+    "lessons/63-fuzzing-and-property-tests/fuzz",
+    "lessons/64-capstone-key-value-store/fuzz",
+]
 resolver = "3"
 
 [workspace.package]

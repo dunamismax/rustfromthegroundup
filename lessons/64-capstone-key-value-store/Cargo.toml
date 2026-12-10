@@ -1,0 +1,71 @@
+[package]
+name = "l64-capstone-key-value-store"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+clap.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "demo-end-to-end"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Crash recovery: truncated 7 torn tail byte(s), recovered 2 live key(s)",
+    "Compacted log:",
+    "Concurrent TCP clients:",
+    "Reopened store from disk: 5 live key(s) persisted",
+    "Benchmark (200 ops):",
+]
+
+[[package.metadata.course.run]]
+name = "help-shows-subcommands"
+kind = "valid"
+args = ["--help"]
+exit_code = 0
+stdout_contains = [
+    "demo",
+    "serve",
+    "set",
+    "get",
+    "del",
+    "compact",
+    "stats",
+    "ping",
+    "bench",
+]
+
+[[package.metadata.course.run]]
+name = "bench-subcommand"
+kind = "valid"
+args = ["bench", "--ops", "150"]
+exit_code = 0
+stdout_contains = [
+    "Benchmark (150 ops):",
+    "SET throughput:",
+    "GET throughput:",
+    "Compaction:",
+]
+
+[[package.metadata.course.run]]
+name = "invalid-addr-returns-clean-error"
+kind = "garbage"
+args = ["ping", "--addr", "not-a-valid-socket-address"]
+exit_code = 1
+stderr_contains = [
+    "failed to connect",
+]

@@ -1,0 +1,78 @@
+lesson = "64-capstone-key-value-store"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "frame_len = None\n"
+options = [
+  "frame_len = Some(12)",
+  "frame_len = None",
+  "It panics with arithmetic overflow",
+  "It fails to compile",
+]
+correct_option = 1
+explanation = """
+A malicious or corrupted log header can declare `key_len = usize::MAX`. Using
+`HEADER_LEN.checked_add(key_len)` returns `None` instead of wrapping or
+panicking, letting the decoder reject the corrupt header safely without ever
+allocating or indexing out of bounds.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "live = 1, lang = Some(\"rust 2024\")\n"
+options = [
+  "live = 2, lang = Some(\"rust\")",
+  "live = 1, lang = Some(\"rust 2024\")",
+  "live = 2, lang = Some(\"rust 2024\")",
+  "live = 0, lang = None",
+]
+correct_option = 1
+explanation = """
+Replaying an append-only log applies every record in order: the second `SET`
+overwrites `lang` in the in-memory index, and the `DEL` tombstone removes `tmp`.
+Compaction then writes only the single surviving entry (`lang`) into a fresh log.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "had_handle = true, after_take = false\n"
+options = [
+  "had_handle = true, after_take = true",
+  "had_handle = true, after_take = false",
+  "had_handle = false, after_take = false",
+  "It fails to compile",
+]
+correct_option = 1
+explanation = """
+`Option::take()` moves the value out of an `Option<T>` and replaces it with
+`None`. Storing the open log `File` inside `Option<File>` lets `compact()` drop
+and close the OS handle before calling `fs::rename`, which is required on Windows.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "key = \"msg\", value = \"hello from rust\"\n"
+options = [
+  "key = \"msg\", value = \"hello\"",
+  "key = \"msg\", value = \"hello from rust\"",
+  "key = \"msg hello\", value = \"from rust\"",
+  "It panics because the value contains spaces",
+]
+correct_option = 1
+explanation = """
+Splitting the arguments of `SET` with `split_once(' ')` isolates the first token
+as the key and leaves the entire remainder of the line untouched as the value,
+allowing spaces inside values without needing quoting syntax.
+"""

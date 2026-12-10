@@ -106,3 +106,6 @@ jobs:
 
       - name: Run Lesson 63 INI parser fuzz target
         run: cargo xtask fuzz parse_ini 20000 nightly-2026-12-06
+
+      - name: Run Lesson 64 capstone log reader fuzz target
+        run: cargo xtask fuzz kv_log 20000 nightly-2026-12-06

@@ -501,6 +501,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "l64-capstone-key-value-store"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "proptest",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"

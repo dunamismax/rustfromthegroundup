@@ -25,6 +25,10 @@ the lesson where it first appears.
 - **ANSI escape code** ([Lesson 44](chapters/44-build-your-own-grep.md)): A
   special character sequence starting with `\x1b[` (such as `\x1b[1;31m` for
   bold red and `\x1b[0m` to reset) that terminals interpret to style text.
+- **Append-only log** ([Lesson 64](chapters/64-capstone-key-value-store.md)): A
+  storage file where every write (`SET` or `DEL`) is appended sequentially to
+  the end instead of mutating older records in place, simplifying durability
+  and crash recovery.
 - **Arc** ([Lesson 49](chapters/49-shared-state.md)): "Atomically Reference
   Counted" (`std::sync::Arc<T>`), the thread-safe smart pointer for sharing
   ownership of a heap value across threads (`E0277` if you use `Rc<T>` instead).
@@ -132,6 +136,9 @@ the lesson where it first appears.
 - **Character** ([Lesson 3](chapters/03-numbers-and-types.md)): A `char`
   written in single quotes (such as `'A'`), storing one 4-byte Unicode scalar
   value.
+- **Checksum** ([Lesson 64](chapters/64-capstone-key-value-store.md)): A small
+  deterministic digest (such as CRC-32) stored alongside a record so readers
+  can detect accidental corruption or bit flips.
 - **Clone** ([Lesson 15](chapters/15-copy-and-clone.md)): An explicit
   `.clone()` call that duplicates a value, including allocating a fresh heap
   buffer for heap-owning types like `String`.
@@ -144,6 +151,9 @@ the lesson where it first appears.
 - **Comment** ([Lesson 1](chapters/01-hello-world.md)): Notes written inside
   source code for human readers that the compiler ignores (`//` for a line
   comment, `//!` at the top of a file for module documentation).
+- **Compaction** ([Lesson 64](chapters/64-capstone-key-value-store.md)):
+  Rewriting an append-only log into a fresh file containing only currently live
+  keys so overwritten values and delete tombstones stop consuming disk space.
 - **Compiler** ([Lesson 1](chapters/01-hello-world.md)): The program (`rustc`
   in Rust) that reads your human-readable source code, checks it for errors,
   and translates it into machine code your computer can execute.
@@ -179,6 +189,12 @@ the lesson where it first appears.
 - **Crates.io** ([Lesson 40](chapters/40-error-types.md)): The official Rust
   community package registry (`https://crates.io`) where open-source library
   crates are published and downloaded by Cargo.
+- **Crash recovery** ([Lesson 64](chapters/64-capstone-key-value-store.md)):
+  Replaying a persistent log on startup and cleanly truncating any incomplete
+  torn write left at the tail when a prior process exited abruptly.
+- **CRC-32** ([Lesson 64](chapters/64-capstone-key-value-store.md)): A 32-bit
+  Cyclic Redundancy Check checksum (IEEE 802.3 polynomial `0xEDB8_8320`) widely
+  used in storage engines and archive formats to detect corrupted records.
 
 ## D
 
@@ -734,6 +750,12 @@ the lesson where it first appears.
 - **Token tree** ([Lesson 57](chapters/57-declarative-macros.md)): Either a
   single Rust syntax token or a balanced delimited group (`(...)`, `[...]`, or
   `{...}`) matched by `$x:tt` in `macro_rules!`.
+- **Tombstone** ([Lesson 64](chapters/64-capstone-key-value-store.md)): A
+  special deletion record (`OP_DEL`) appended to an append-only log so replay
+  knows a key was deleted without rewriting earlier bytes of the file.
+- **Torn write** ([Lesson 64](chapters/64-capstone-key-value-store.md)): A
+  partially written record at the end of a log file left behind when a process
+  or machine crashes before all bytes of the frame reach disk.
 - **Trait** ([Lesson 30](chapters/30-traits.md)): A named contract of methods
   (required or default) that different types can implement with
   `impl Trait for Type` to share behavior.
