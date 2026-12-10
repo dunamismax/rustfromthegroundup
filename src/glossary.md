@@ -58,6 +58,10 @@ the lesson where it first appears.
 
 ## B
 
+- **Backtrace** ([Lesson 60](chapters/60-debugging.md)): A snapshot of the
+  active function call stack (enabled on panics with `RUST_BACKTRACE=1` or
+  captured on demand with `std::backtrace::Backtrace`) showing how execution
+  reached a failure.
 - **Blanket implementation** ([Lesson 37](chapters/37-standard-traits.md)): A
   generic trait implementation that applies to every type satisfying a bound
   (for example, the standard library implements `ToString` for every
@@ -82,6 +86,9 @@ the lesson where it first appears.
   the buffer is full, applying backpressure to fast producers.
 - **Branch** ([Lesson 5](chapters/05-control-flow.md)): One mutually exclusive
   path in an `if` / `else if` / `else` expression.
+- **Breakpoint** ([Lesson 60](chapters/60-debugging.md)): A marker set inside
+  a debugger (`b function_name` or `b file:line`) that pauses execution so you
+  can inspect local variables and step line by line.
 - **Broadcast channel** ([Lesson 53](chapters/53-chat-server.md)): A
   multi-producer, multi-consumer channel (`tokio::sync::broadcast`) where every
   subscribed receiver receives a clone of every message sent after subscribing.
@@ -178,6 +185,9 @@ the lesson where it first appears.
   which two or more threads wait forever for locks held by one another; avoided
   by keeping lock scopes short and acquiring multiple locks in a consistent
   order.
+- **Debugger** ([Lesson 60](chapters/60-debugging.md)): An interactive tool
+  (such as `rust-lldb` or `rust-gdb`) that runs a compiled binary with debug
+  symbols so you can set breakpoints, step through code, and inspect memory.
 - **Declarative macro** ([Lesson 57](chapters/57-declarative-macros.md)): A
   pattern-matching macro defined with `macro_rules!` that matches Rust syntax
   fragments and expands into Rust code at compile time.
@@ -549,6 +559,9 @@ the lesson where it first appears.
 - **Reference counting** ([Lesson 36](chapters/36-smart-pointers.md)): Sharing
   ownership of a heap value (`Rc<T>`) by tracking how many handles point to it
   and freeing the value when the strong count reaches zero.
+- **Regression test** ([Lesson 60](chapters/60-debugging.md)): A permanent
+  automated test added after fixing a bug that reproduces the exact failing
+  input so the same bug cannot silently reappear later.
 - **Result** ([Lesson 23](chapters/23-result-and-errors.md)): The standard
   library enum `Result<T, E>` (`Ok(T)` or `Err(E)`) representing an operation
   that can either succeed with a value or fail with an error.
@@ -611,6 +624,9 @@ the lesson where it first appears.
 - **Stack frame** ([Lesson 10](chapters/10-stack-and-heap.md)): The region on
   the stack reserved for one active function call's parameters and local
   variables.
+- **Standard error** ([Lesson 60](chapters/60-debugging.md)): The diagnostic
+  output stream (`std::io::stderr()`, written to by `eprintln!` and `dbg!`)
+  kept separate from `stdout` so logs and errors do not pollute piped data.
 - **Standard input** ([Lesson 6](chapters/06-reading-input.md)): The default
   input stream (`std::io::stdin()`) where a program reads lines typed at the
   terminal or piped from another command.

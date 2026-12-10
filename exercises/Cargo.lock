@@ -1134,6 +1134,18 @@ name = "x59-3-lint-free-summary"
 version = "0.1.0"
 
 [[package]]
+name = "x60-1-stderr-logger"
+version = "0.1.0"
+
+[[package]]
+name = "x60-2-fix-off-by-one"
+version = "0.1.0"
+
+[[package]]
+name = "x60-3-parse-panic-location"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

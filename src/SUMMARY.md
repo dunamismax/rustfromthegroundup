@@ -85,6 +85,7 @@
 # Part 8: The Toolsmith Path
 
 - [Lesson 59: Clippy and rustfmt](chapters/59-clippy-and-rustfmt.md)
+- [Lesson 60: Debugging](chapters/60-debugging.md)
 
 ---
 

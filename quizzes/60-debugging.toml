@@ -1,0 +1,79 @@
+lesson = "60-debugging"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print to stdout?"
+snippet = "q1.rs"
+kind = "output"
+answer = "result = 14\n"
+options = [
+  "result = 14",
+  "[q1.rs:3:13] x + 3 = 7\\nresult = 14",
+  "It fails to compile because `dbg!` returns `()`",
+  "result = 7",
+]
+correct_option = 0
+explanation = """
+`dbg!(x + 3)` writes its diagnostic line to `stderr` (standard error), NOT
+`stdout`, and returns the evaluated value (`7`). Multiplying by `2` gives `14`,
+so `stdout` contains only `result = 14`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "Does this program compile?"
+snippet = "q2.rs"
+kind = "compile"
+compiles = false
+error_code = "E0382"
+options = [
+  "Yes -- `dbg!(name)` only borrows `name`",
+  "No -- fails with E0382 because `dbg!(name)` takes ownership of `String`; pass `dbg!(&name)` instead",
+  "Yes -- `String` implements `Copy` inside macros",
+  "No -- fails with E0277 because `String` does not implement `Debug`",
+]
+correct_option = 1
+explanation = """
+`dbg!(expr)` takes ownership of `expr` and returns it. Because the return value
+of `dbg!(name);` is discarded, `name` is moved and dropped at the semicolon, so
+printing `name` on the next line fails with `E0382`. Pass `dbg!(&name);` to
+inspect a non-`Copy` value without moving it.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print to stdout?"
+snippet = "q3.rs"
+kind = "output"
+answer = "data = 42\n"
+options = [
+  "log: starting\\ndata = 42",
+  "data = 42",
+  "log: starting",
+  "Nothing -- `eprintln!` buffers until panic",
+]
+correct_option = 1
+explanation = """
+`eprintln!` writes to standard error (`stderr`), while `println!` writes to
+standard output (`stdout`). Keeping diagnostics on `stderr` leaves `stdout`
+clean for piping into other tools.
+"""
+
+[[question]]
+id = "q4"
+prompt = "Does this program panic?"
+snippet = "q4.rs"
+kind = "panic"
+panics = true
+options = [
+  "No -- `nums[3]` wraps around to `nums[0]`",
+  "No -- it returns `None`",
+  "Yes -- indexing out of bounds panics with the file, line, and index length",
+  "It fails to compile with E0308",
+]
+correct_option = 2
+explanation = """
+Slice indexing with `nums[3]` performs a bounds check at runtime. Because the
+slice has length 3 (valid indices `0..=2`), indexing at `3` panics with the
+exact source location and suggests running with `RUST_BACKTRACE=1`.
+"""
