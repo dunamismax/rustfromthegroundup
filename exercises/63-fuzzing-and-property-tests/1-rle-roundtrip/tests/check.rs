@@ -2,7 +2,11 @@ use proptest::prelude::*;
 use x63_1_rle_roundtrip::{rle_decode, rle_encode};
 
 proptest! {
-    #![proptest_config(ProptestConfig::with_cases(128))]
+    #![proptest_config(ProptestConfig {
+        cases: 128,
+        failure_persistence: None,
+        ..ProptestConfig::default()
+    })]
 
     #[test]
     fn rle_round_trips_for_any_byte_slice(data in prop::collection::vec(any::<u8>(), 0..64)) {

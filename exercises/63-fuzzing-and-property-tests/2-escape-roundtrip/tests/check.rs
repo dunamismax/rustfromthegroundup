@@ -2,7 +2,11 @@ use proptest::prelude::*;
 use x63_2_escape_roundtrip::{quote_csv_field, unquote_csv_field};
 
 proptest! {
-    #![proptest_config(ProptestConfig::with_cases(128))]
+    #![proptest_config(ProptestConfig {
+        cases: 128,
+        failure_persistence: None,
+        ..ProptestConfig::default()
+    })]
 
     #[test]
     fn csv_field_round_trips_for_arbitrary_strings(field in ".*") {

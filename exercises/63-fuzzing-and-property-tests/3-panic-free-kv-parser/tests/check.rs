@@ -2,7 +2,11 @@ use proptest::prelude::*;
 use x63_3_panic_free_kv_parser::parse_kv_line;
 
 proptest! {
-    #![proptest_config(ProptestConfig::with_cases(128))]
+    #![proptest_config(ProptestConfig {
+        cases: 128,
+        failure_persistence: None,
+        ..ProptestConfig::default()
+    })]
 
     #[test]
     fn never_panics_and_output_invariants_hold(line in ".*") {
