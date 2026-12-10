@@ -1,0 +1,78 @@
+lesson = "63-fuzzing-and-property-tests"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "escaped = a\\\"b\\\\c\\nd\n"
+options = [
+  "escaped = a\"b\\c\nd",
+  "escaped = a\\\"b\\\\c\\nd",
+  "escaped = a\"b\\\\c\\nd",
+  "It panics on backslash",
+]
+correct_option = 1
+explanation = """
+Escaping `\"`, `\\`, and `\n` turns each special character into a two-character
+escape sequence (`\\\"`, `\\\\`, `\\n`) so the quoted INI value can be parsed
+back unambiguously in a round-trip test.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "valid_utf8 = false\n"
+options = [
+  "valid_utf8 = true",
+  "valid_utf8 = false",
+  "It panics on invalid UTF-8 bytes",
+  "It fails to compile",
+]
+correct_option = 1
+explanation = """
+A fuzz target receives arbitrary raw bytes `&[u8]`. Calling
+`std::str::from_utf8(data)` never panics; it returns `Err` for invalid UTF-8
+sequences like `[0xff, 0xfe]`, letting text-parser targets skip non-UTF-8
+inputs cleanly.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "roundtrip_ok = true\n"
+options = [
+  "roundtrip_ok = true",
+  "roundtrip_ok = false",
+  "It panics because `reverse` is not invertible",
+  "It fails to compile",
+]
+correct_option = 0
+explanation = """
+Reversing a vector twice returns the original vector for every possible input.
+That is an algebraic round-trip property -- the same idea behind testing
+`parse_ini(&format_ini(&doc)) == Ok(doc)` in `proptest`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "first = Some((\"url\", \"a=b=c\"))\n"
+options = [
+  "first = Some((\"url\", \"a=b=c\"))",
+  "first = Some((\"url=a=b\", \"c\"))",
+  "first = None",
+  "It panics because there are multiple `=` characters",
+]
+correct_option = 0
+explanation = """
+`str::split_once('=')` splits at the first `'='` on a valid UTF-8 boundary and
+leaves any remaining `'='` characters untouched inside the value slice, without
+ever panicking on arbitrary input.
+"""

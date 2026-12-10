@@ -88,6 +88,7 @@
 - [Lesson 60: Debugging](chapters/60-debugging.md)
 - [Lesson 61: Benchmarking and Profiling](chapters/61-benchmarking-and-profiling.md)
 - [Lesson 62: Miri and Undefined Behavior](chapters/62-miri-and-undefined-behavior.md)
+- [Lesson 63: Fuzzing and Property Tests](chapters/63-fuzzing-and-property-tests.md)
 
 ---
 

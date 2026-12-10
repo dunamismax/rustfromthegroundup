@@ -17,8 +17,12 @@
 .env.*
 !.env.example
 
-# Fuzzing artifacts produced locally
+# Fuzzing build output, artifacts, and working corpus produced locally
+# (committed seed inputs live under `lessons/*/fuzz/seeds/`)
 /fuzz/artifacts/
+/lessons/*/fuzz/target/
+/lessons/*/fuzz/artifacts/
+/lessons/*/fuzz/corpus/
 
 # OS and editor noise
 .DS_Store

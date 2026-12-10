@@ -1,0 +1,30 @@
+[package]
+name = "l63-fuzzing-and-property-tests"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+l45-parsing-text-formats = { version = "=0.1.0", path = "../45-parsing-text-formats" }
+
+[dev-dependencies]
+proptest.workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Formatted INI round-trip OK: 2 section(s)",
+    "Replayed 8 regression input(s) with 0 panics",
+    "Run property tests: cargo test -p l63-fuzzing-and-property-tests",
+    "Run libFuzzer:      cargo xtask fuzz parse_ini",
+]

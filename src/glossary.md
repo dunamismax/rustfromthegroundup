@@ -320,6 +320,13 @@ the lesson where it first appears.
 - **Future** ([Lesson 51](chapters/51-async-basics.md)): A lazy state machine
   implementing `std::future::Future` (produced by `async fn` or `async {}`)
   that performs no work until polled via `.await` or an async runtime.
+- **Fuzz target** ([Lesson 63](chapters/63-fuzzing-and-property-tests.md)): A
+  small harness function (defined with `fuzz_target!(|data: &[u8]| { ... })`)
+  that feeds arbitrary byte slices from a fuzzer into a parser or decoder.
+- **Fuzzing** ([Lesson 63](chapters/63-fuzzing-and-property-tests.md)):
+  Automated, coverage-guided testing (`cargo-fuzz` + `libFuzzer`) that mutates
+  raw byte inputs to reach new code paths and uncover panics or invariant
+  violations.
 
 ## G
 
@@ -549,6 +556,9 @@ the lesson where it first appears.
   measurement tool (such as Linux `perf`, macOS Instruments, or
   `cargo flamegraph`) that samples call stacks while a program runs to pinpoint
   CPU or allocation hot spots.
+- **Property-based testing** ([Lesson 63](chapters/63-fuzzing-and-property-tests.md)):
+  Testing invariants (using `proptest`) across hundreds of randomly generated
+  inputs rather than only a few hand-picked examples.
 - **Pseudorandom number generator** ([Lesson 9](chapters/09-times-table-quiz.md)):
   An algorithm (such as a Linear Congruential Generator) that computes a
   repeatable sequence of seemingly random numbers from a starting seed.
@@ -596,6 +606,9 @@ the lesson where it first appears.
 - **Return type** ([Lesson 4](chapters/04-functions-and-expressions.md)): The
   type written after `->` in a function signature declaring what kind of value
   the function hands back.
+- **Round-trip property** ([Lesson 63](chapters/63-fuzzing-and-property-tests.md)):
+  A property-test invariant stating that encoding a value and immediately
+  decoding it (`parse(&format(&x)) == Ok(x)`) recovers the exact original value.
 - **rustup** ([Lesson 1](chapters/01-hello-world.md)): The official Rust
   toolchain installer and version manager. It installs `rustc`, `cargo`,
   `rustfmt`, and `clippy`, and switches versions automatically when a project
@@ -618,6 +631,9 @@ the lesson where it first appears.
 - **Seed** ([Lesson 9](chapters/09-times-table-quiz.md)): The starting integer
   passed into a pseudorandom number generator; using the same seed always
   reproduces the exact same sequence of numbers.
+- **Seed corpus** ([Lesson 63](chapters/63-fuzzing-and-property-tests.md)): A
+  small directory of initial sample inputs given to a fuzzer so it starts from
+  valid structure and mutates deeper into a parser quickly.
 - **Send** ([Lesson 50](chapters/50-send-and-sync.md)): Marker auto trait
   indicating that ownership of a value can be safely transferred to another
   thread (`Rc<T>` is not `Send`).
@@ -630,6 +646,9 @@ the lesson where it first appears.
 - **Shared reference** ([Lesson 12](chapters/12-borrowing.md)): An immutable
   reference (`&T`); any number of shared references to the same value may
   coexist because none of them can mutate the data (`E0596`).
+- **Shrinking** ([Lesson 63](chapters/63-fuzzing-and-property-tests.md)): The
+  automatic process in `proptest` that simplifies a randomly generated failing
+  input step by step until it finds the minimal counterexample.
 - **Slice** ([Lesson 14](chapters/14-slices.md)): A borrowed, non-owning view
   (`&str`, `&[T]`, or `&mut [T]`) into a contiguous range of elements inside a
   `String` or array, stored as a pointer and a length with zero copying.

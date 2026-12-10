@@ -76,6 +76,20 @@ allow = [
     { crate = "wasi", reason = "Transitive dependency of tokio/mio on WASI targets (Q-3)" },
     { crate = "find-msvc-tools", reason = "Transitive dependency of cc on Windows MSVC (Q-3)" },
     { crate = "shlex", reason = "Transitive dependency of cc (Q-3)" },
+    { crate = "autocfg", reason = "Transitive build dependency of proptest via num-traits (Q-3)" },
+    { crate = "bitflags", reason = "Transitive dependency of proptest (Q-3)" },
+    { crate = "cfg-if", reason = "Transitive dependency of proptest via chacha20/getrandom (Q-3)" },
+    { crate = "chacha20", reason = "Transitive dependency of proptest (Q-3)" },
+    { crate = "core_detect", reason = "Transitive dependency of proptest (Q-3)" },
+    { crate = "cpufeatures", reason = "Transitive dependency of proptest via chacha20 (Q-3)" },
+    { crate = "getrandom", reason = "Transitive dependency of proptest via rand (Q-3)" },
+    { crate = "num-traits", reason = "Transitive dependency of proptest (Q-3)" },
+    { crate = "r-efi", reason = "Transitive dependency of proptest via getrandom on UEFI (Q-3)" },
+    { crate = "rand", reason = "Transitive dependency of proptest (Q-3)" },
+    { crate = "rand_core", reason = "Transitive dependency of proptest via rand (Q-3)" },
+    { crate = "rand_xorshift", reason = "Transitive dependency of proptest (Q-3)" },
+    { crate = "regex-syntax", reason = "Transitive dependency of proptest regex strategies (Q-3)" },
+    { crate = "unarray", reason = "Transitive dependency of proptest (Q-3)" },
 ]
 
 [sources]

@@ -45,6 +45,7 @@ fn try_main() -> Result<(), String> {
         "check-book" => book::check_all(&root),
         "mdbook-preprocess" => book::run_preprocessor(&args[1..], &root),
         "check-miri" => run_miri(&root, &args[1..]),
+        "fuzz" => run_fuzz(&root, &args[1..]),
         "site-verify" => run_site_verify(&root),
         "-h" | "--help" | "help" => {
             print_usage();
@@ -79,6 +80,7 @@ Commands:
   check-book          Check slugs, includes, captures, mdbook build, and internal HTML links
   mdbook-preprocess   mdBook 0.5 preprocessor (invoked automatically by mdbook build)
   check-miri          Run Miri on every lesson that overrides unsafe_code (needs nightly)
+  fuzz <target>       Run a lesson cargo-fuzz target for fixed runs (needs nightly + cargo-fuzz)
   site-verify         Run site/ install, check, lint, test, and build (Phase W)"
     );
 }
@@ -285,6 +287,70 @@ fn run_miri(root: &Path, args: &[String]) -> Result<(), String> {
     }
 
     println!("check-miri: OK ({checked} unsafe lesson(s) checked with {toolchain})");
+    Ok(())
+}
+
+/// Runs a registered `cargo-fuzz` target for a fixed number of inputs against
+/// a temporary copy of its committed seed corpus so the checkout stays clean.
+fn run_fuzz(root: &Path, args: &[String]) -> Result<(), String> {
+    const TARGETS: &[(&str, &str)] = &[("parse_ini", "lessons/63-fuzzing-and-property-tests/fuzz")];
+
+    let Some(target) = args.first().map(String::as_str) else {
+        let names: Vec<&str> = TARGETS.iter().map(|(name, _)| *name).collect();
+        return Err(format!(
+            "missing fuzz target name (available: {})",
+            names.join(", ")
+        ));
+    };
+
+    let Some((_, rel_fuzz_dir)) = TARGETS.iter().find(|(name, _)| *name == target) else {
+        let names: Vec<&str> = TARGETS.iter().map(|(name, _)| *name).collect();
+        return Err(format!(
+            "unknown fuzz target '{target}' (available: {})",
+            names.join(", ")
+        ));
+    };
+
+    let runs: u64 = match args.get(1) {
+        Some(raw) => raw
+            .parse::<u64>()
+            .map_err(|e| format!("invalid run count '{raw}': {e}"))?,
+        None => 20_000,
+    };
+    let toolchain = args
+        .get(2)
+        .map(String::as_str)
+        .unwrap_or("nightly-2026-12-06");
+
+    let fuzz_dir = root.join(rel_fuzz_dir);
+    let seeds_dir = fuzz_dir.join("seeds").join(target);
+    let temp_corpus = crate::process::TempDir::new(&format!("fuzz-{target}"))?;
+    if seeds_dir.is_dir() {
+        crate::process::copy_dir_recursive(&seeds_dir, temp_corpus.path())?;
+    }
+
+    let plus = format!("+{toolchain}");
+    let fuzz_dir_str = fuzz_dir.to_string_lossy().into_owned();
+    let corpus_str = temp_corpus.path().to_string_lossy().into_owned();
+    let runs_arg = format!("-runs={runs}");
+
+    run_status(
+        "cargo",
+        &[
+            &plus,
+            "fuzz",
+            "run",
+            "--fuzz-dir",
+            &fuzz_dir_str,
+            target,
+            &corpus_str,
+            "--",
+            &runs_arg,
+        ],
+        root,
+    )?;
+
+    println!("fuzz: OK ({target}, {runs} runs with {toolchain})");
     Ok(())
 }
 

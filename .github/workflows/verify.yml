@@ -82,3 +82,27 @@ jobs:
 
       - name: Run Miri on lessons with unsafe code
         run: cargo xtask check-miri nightly-2026-12-06
+
+  fuzz:
+    name: fuzz (parser targets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pinned Rust and nightly toolchain (Q-11)
+        run: |
+          rustup show active-toolchain
+          rustup toolchain install nightly-2026-12-06
+
+      - name: Install cargo-fuzz
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-fuzz@0.13.2
+
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: Run Lesson 63 INI parser fuzz target
+        run: cargo xtask fuzz parse_ini 20000 nightly-2026-12-06
