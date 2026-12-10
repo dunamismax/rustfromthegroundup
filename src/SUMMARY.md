@@ -80,6 +80,7 @@
 - [Lesson 55: Calling C from Rust](chapters/55-calling-c-from-rust.md)
 - [Lesson 56: Calling Rust from C](chapters/56-calling-rust-from-c.md)
 - [Lesson 57: Declarative Macros](chapters/57-declarative-macros.md)
+- [Lesson 58: Memory Layout and Performance](chapters/58-memory-layout-and-performance.md)
 
 # Part 8: The Toolsmith Path
 

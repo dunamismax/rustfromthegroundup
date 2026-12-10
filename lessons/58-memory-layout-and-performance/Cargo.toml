@@ -1,0 +1,26 @@
+[package]
+name = "l58-memory-layout-and-performance"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.course]
+
+[[package.metadata.course.run]]
+name = "default-output"
+kind = "valid"
+exit_code = 0
+stdout_contains = [
+    "Layout sizes: UnpackedC = 24 B (align 8), PackedC = 16 B (align 8), RustReordered = 16 B",
+    "Niche sizes: Option<bool> = 1 B, Option<NonZeroU32> = 4 B, Option<&u64> == &u64 (true)",
+    "Vec growth for 1000 items: naive transitions = ",
+    "Cow clean borrowed = true, dirty owned = true (\"hello world\")",
+    "Buffer reuse rendered 3 lines with final capacity >= ",
+    "Measured batch (black_box checksum = ",
+]

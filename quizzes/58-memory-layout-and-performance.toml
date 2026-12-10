@@ -1,0 +1,79 @@
+lesson = "58-memory-layout-and-performance"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "a = 24, b = 16\n"
+options = [
+  "a = 10, b = 10",
+  "a = 24, b = 16",
+  "a = 16, b = 16",
+  "a = 24, b = 24",
+]
+correct_option = 1
+explanation = """
+`#[repr(C)]` preserves field declaration order. `A` needs 7 bytes of padding
+after the first `u8` to align `u64` to 8 bytes, plus 7 bytes of trailing
+padding after the second `u8` (total 24 bytes). `B` puts `u64` first, then
+packs both `u8`s side by side with 6 bytes of trailing padding (total 16 bytes).
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "bool = 1, nz = 4\n"
+options = [
+  "bool = 2, nz = 8",
+  "bool = 1, nz = 4",
+  "bool = 1, nz = 8",
+  "bool = 2, nz = 4",
+]
+correct_option = 1
+explanation = """
+Niche optimization reuses invalid bit patterns for `Option::None`: `bool`
+only uses 0 and 1 (so `Option<bool>` fits in 1 byte), and `NonZeroU32` forbids
+0 (so `Option<NonZeroU32>` fits in 4 bytes with zero extra overhead).
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "clean = true, fixed = false\n"
+options = [
+  "clean = true, fixed = true",
+  "clean = false, fixed = false",
+  "clean = true, fixed = false",
+  "It fails to compile because `Cow` cannot match `Borrowed`",
+]
+correct_option = 2
+explanation = """
+When `"rust"` contains no spaces, `fix` returns `Cow::Borrowed` (zero heap
+allocation), so `matches!(clean, Cow::Borrowed(_))` is `true`. When `"hi you"`
+contains a space, it allocates a `Cow::Owned(String)`, so the second check is
+`false`.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "empty = 0, pre = true\n"
+options = [
+  "empty = 4, pre = true",
+  "empty = 0, pre = true",
+  "empty = 0, pre = false",
+  "empty = 1, pre = true",
+]
+correct_option = 1
+explanation = """
+`Vec::new()` is lazy and performs zero heap allocations until you push the
+first element, so its initial capacity is `0`. `Vec::with_capacity(16)`
+allocates space for at least 16 elements up front (`capacity() >= 16` is `true`).
+"""

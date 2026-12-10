@@ -1110,6 +1110,18 @@ name = "x57-3-newtype-macro"
 version = "0.1.0"
 
 [[package]]
+name = "x58-1-pack-repr-c-struct"
+version = "0.1.0"
+
+[[package]]
+name = "x58-2-cow-sanitize"
+version = "0.1.0"
+
+[[package]]
+name = "x58-3-preallocated-vec"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"

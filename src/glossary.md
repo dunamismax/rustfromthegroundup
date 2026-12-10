@@ -12,6 +12,9 @@ the lesson where it first appears.
 - **Abstract syntax tree** ([Lesson 38](chapters/38-expression-calculator.md)):
   A tree representation (often built with recursive enums and `Box<Expr>`) of
   the nested grammatical structure of an expression or program.
+- **Alignment** ([Lesson 58](chapters/58-memory-layout-and-performance.md)):
+  The byte boundary (`std::mem::align_of::<T>()`, always a power of two) at
+  which values of type `T` must be stored in memory for fast, valid CPU access.
 - **Allocation** ([Lesson 10](chapters/10-stack-and-heap.md)): Requesting a
   block of memory on the heap at runtime (such as when a `String` stores its
   first bytes or grows beyond its current capacity).
@@ -155,6 +158,10 @@ the lesson where it first appears.
   bitwise duplication on the stack for types with no heap ownership (numbers,
   `bool`, `char`, `&T`, and tuples/arrays containing only `Copy` types), leaving
   the original variable valid.
+- **Copy-on-write** ([Lesson 58](chapters/58-memory-layout-and-performance.md)):
+  A smart-pointer enum (`std::borrow::Cow<'a, T>`) that holds either a
+  zero-allocation borrowed view (`Cow::Borrowed`) or an owned value
+  (`Cow::Owned`), allocating only when mutation is actually needed.
 - **Crate** ([Lesson 1](chapters/01-hello-world.md)): A single unit of Rust
   code that the compiler compiles at once — either a binary crate (an
   executable program) or a library crate (reusable code used by other crates).
@@ -431,6 +438,10 @@ the lesson where it first appears.
 - **Newline** ([Lesson 1](chapters/01-hello-world.md)): The line-break
   character, written as `\n` inside a string literal, that moves subsequent text
   onto the next line.
+- **Niche optimization** ([Lesson 58](chapters/58-memory-layout-and-performance.md)):
+  The compiler storing an enum discriminant (such as `Option::None`) inside an
+  invalid bit pattern of its payload (such as null for `&T` or `0` for
+  `NonZeroU32`) so `Option<T>` takes zero extra bytes.
 - **NUL terminator** ([Lesson 55](chapters/55-calling-c-from-rust.md)): The
   zero byte (`\0`) that marks the end of a C string; `CString::new` appends one
   automatically and rejects Rust strings containing interior `\0` bytes.
@@ -459,6 +470,9 @@ the lesson where it first appears.
 - **Package** ([Lesson 1](chapters/01-hello-world.md)): A directory containing
   a `Cargo.toml` manifest and one or more crates that Cargo knows how to build
   and test.
+- **Padding** ([Lesson 58](chapters/58-memory-layout-and-performance.md)):
+  Unused bytes inserted by the compiler between fields or at the end of a
+  struct to satisfy each field's alignment requirement.
 - **Panic** ([Lesson 3](chapters/03-numbers-and-types.md)): An immediate,
   controlled program abort triggered when an unrecoverable runtime check fails
   (such as integer overflow in debug builds, out-of-bounds array indexing, or
