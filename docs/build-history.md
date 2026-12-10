@@ -187,7 +187,7 @@ Agents do not read this file during normal work; durable conventions belong in
 
 **2026-12-05 · Plan written.** Cloned the empty repository and wrote
 `README.md`, `AGENTS.md` and `BUILD.md`, modelled on C From The Ground Up's
-documents and the maintainer's newer trackers (FileFerry, FeltPrep).
+documents and the maintainer's newer trackers (FeltPrep).
 Reproduced every planned compiler error code with `rustc 1.99.1` (edition
 2024); `parse()` without a type gives `E0284`, not `E0282`, and the
 curriculum uses the verified codes. Confirmed with the rustdoc documentation

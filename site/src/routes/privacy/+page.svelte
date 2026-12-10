@@ -1,9 +1,6 @@
 <script lang="ts">
 	import PageMeta from '#lib/components/PageMeta.svelte';
-	import { UMAMI_WEBSITE_ID } from '#lib/analytics.js';
 	import { GITHUB_URL } from '#lib/site.js';
-
-	const analytics = UMAMI_WEBSITE_ID !== '';
 </script>
 
 <PageMeta
@@ -14,18 +11,10 @@
 <div class="mx-auto max-w-prose px-4 py-12 sm:px-6">
 	<h1 class="text-title font-bold">Privacy</h1>
 	<div class="prose mt-8">
-		{#if analytics}
-			<p>
-				Rust From The Ground Up has no accounts, no ads, and no third-party trackers, and it never
-				sells or shares your data. It counts page views with its own self-hosted copy of Umami,
-				described below.
-			</p>
-		{:else}
-			<p>
-				Rust From The Ground Up has no accounts, no ads, no analytics, and no trackers, and it never
-				sells or shares your data.
-			</p>
-		{/if}
+		<p>
+			Rust From The Ground Up has no accounts, no ads, no analytics, and no trackers, and it never
+			sells or shares your data.
+		</p>
 
 		<h2 id="in-your-browser">Stored in your browser only</h2>
 		<p>
@@ -54,17 +43,6 @@
 			<a href="https://play.rust-lang.org">Rust Playground</a> (<code>play.rust-lang.org</code>) to
 			open it in a new tab. Nothing is sent unless you click that button.
 		</p>
-
-		{#if analytics}
-			<h2 id="page-statistics">Page statistics</h2>
-			<p>
-				To see which lessons help and where learners stop, the site counts page views with
-				<a href="https://umami.is">Umami</a>, running on our own server through this site's own
-				origin. For each page view it records the page, referrer, browser, operating system, device
-				type, screen size, language, and country. It sets no cookies, does not store your IP
-				address, and respects your browser's Do Not Track signal.
-			</p>
-		{/if}
 
 		<h2 id="server-logs">Server logs</h2>
 		<p>

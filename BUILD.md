@@ -145,7 +145,7 @@ answered, record the answer here and, if it is a product decision, add a
 | Q-6 | **The name and the Rust trademark.** | Keep "Rust From The Ground Up"; never use the Rust logo; say on every page footer and in README that the course is independent and not endorsed by the Rust Foundation or the Rust Project. The maintainer reads the Rust Foundation's trademark policy before launch and confirms. **Owner gate** for `W5`. | W2, W5 |
 | Q-7 | **Codeberg mirror.** | Yes, like the C course: the maintainer creates `dunamismax/rustfromthegroundup` on Codeberg, then `origin` gets a second push URL. **Owner gate** (account action). | P0.1 |
 | Q-8 | **When the site launches publicly.** | When **Parts 1-4** (lessons 1-38, the core language) meet the definition of done, with Parts 5-8 shown as "in progress". The book mirror publishes from `P0.6` on. | W5 |
-| Q-9 | **Analytics.** | The host's existing self-hosted Umami (as the C course), cookieless, switched off until the maintainer adds the site in Umami and commits its website ID. | W6 |
+| Q-9 | **Analytics.** | None. No analytics or trackers. | W6 |
 | Q-10 | **Running code in the browser.** | Link out to the Rust Playground (`play.rust-lang.org`) with the lesson's source for standard-library lessons; no compile service of our own (the C course's D8, applied to Rust). Confirm the Playground's current way to preload code before building it. | W3 |
 | Q-11 | **Which nightly for Miri and cargo-fuzz.** | One dated nightly, pinned in CI and in lessons 62-63, bumped together with the stable toolchain. | P0.2, P4.3 |
 

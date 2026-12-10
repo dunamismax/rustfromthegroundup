@@ -1,9 +1,6 @@
 <script lang="ts">
 	import PageMeta from '#lib/components/PageMeta.svelte';
-	import { UMAMI_WEBSITE_ID } from '#lib/analytics.js';
 	import { BOOK_URL, C_COURSE_URL, GITHUB_URL, LICENSE_URL, TRADEMARK_NOTICE } from '#lib/site.js';
-
-	const analytics = UMAMI_WEBSITE_ID !== '';
 </script>
 
 <PageMeta
@@ -47,15 +44,9 @@
 
 		<h2 id="privacy">Privacy</h2>
 		<p>
-			{#if analytics}
-				There are no ads and no third-party trackers. The site counts page views with its own copy
-				of Umami, which sets no cookies and stores no IP addresses.
-			{:else}
-				There are no ads, no analytics, and no trackers.
-			{/if}
-			There are no accounts: your progress, theme, and OS tab live in this browser only, and you can copy
-			a transfer code to move progress to another device. Read the
-			<a href="/privacy">privacy policy</a> for full details.
+			There are no ads, no analytics, and no trackers. There are no accounts: your progress, theme,
+			and OS tab live in this browser only, and you can copy a transfer code to move progress to
+			another device. Read the <a href="/privacy">privacy policy</a> for full details.
 		</p>
 
 		<h2 id="help">Help and contributing</h2>
