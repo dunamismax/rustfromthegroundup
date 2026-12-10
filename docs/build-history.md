@@ -9,6 +9,32 @@ Agents do not read this file during normal work; durable conventions belong in
 
 <!-- NEWEST ENTRIES BELOW THIS LINE -->
 
+## 2026-12-10 (Phase 4 closed: all 64 lessons verified on 3-OS CI + Miri + Linux fuzz)
+
+### Phase 4 steps completed (`P4.3`, `P4.4`)
+
+- [x] **P4.3 · Capstone, lesson 64** · Depends on: P4.2
+  - [x] The key-value store: append-only log with checksums, crash recovery
+        (a test truncates the log mid-record and the store reopens cleanly),
+        compaction, a line-based TCP protocol, a CLI client, concurrent
+        clients, a fuzz target for the log reader, and a benchmark.
+  - [x] The chapter walks through the design decisions in order, so a
+        learner can build it themselves from the chapter before reading the
+        full source.
+  - Evidence: Lesson 64 `64-capstone-key-value-store` (`31561ca`) built across 6 clean modules (`src/log.rs` IEEE CRC-32 checksummed binary codec + exhaustive byte-boundary truncation tests + `proptest` invariants + `fuzz_log_bytes`; `src/store.rs` `KvStore` with `Durability::Fsync`/`Buffered`, torn-tail crash recovery on `open`, and Windows-safe atomic `compact`; `src/protocol.rs` line-based wire protocol; `src/server.rs` concurrent `tokio` `KvServer` with `JoinSet` graceful shutdown, `spawn_blocking` storage isolation, bounded line reads, and `KvClient`; `src/lib.rs` `run_demo` + `Instant`/`black_box` `run_benchmark`; `src/main.rs` thin `clap` CLI), 7 integration tests in `tests/capstone_integration.rs` (mid-record crash recovery, mid-log CRC corruption, compaction, 8 concurrent TCP clients + restart persistence, malformed protocol resilience, client error handling, benchmark), standalone `fuzz/` target `kv_log` + 4 committed binary seeds wired into `xtask fuzz kv_log` and `.github/workflows/verify.yml`, 3 self-checking exercises + solutions, 4 quiz questions, glossary entries, and a 5-step design-first chapter.
+  - CI: green (`verify` `48451359633` on `8c20873`: `ubuntu-latest`, `macos-latest`, `windows-latest`, `miri`, and Linux `fuzz` running both `parse_ini` and `kv_log` for 20,000 runs all passed).
+
+- [x] **P4.4 · Whole-course review** · Depends on: P4.3
+  - [x] Read lessons 1-64 in order; fix forward references, terminology
+        drift and difficulty jumps. Check every bridge link to the C course
+        (`D-12`) still points at a real lesson there.
+  - Evidence: Audited all 64 lessons, 64 chapters, 192 exercises/solutions, 64 quizzes (256 questions), 249 glossary terms, and all 27 C-course bridge links against `../c-from-the-ground-up/src/chapters/` (`8c20873`: 0 broken bridge links, 7/7 planned `D-12` bridges verified, 0 bare `.unwrap()` calls outside Lesson 22 across all 64 lessons and 192 solutions, 0 forward-reference feature violations, 0 missing banners or non-ASCII comment slips). Normalized 7 lesson/chapter/SUMMARY titles (Lessons 9, 18, 27, 28, 46, 53, 56), fixed 5 alphabetical-order slips in `src/glossary.md`, updated `src/index.md` for all 64 lessons, and added the 30th checked compile-fail example (`lessons/23-result-and-errors/compile_fail/E0277-question-mark-in-unit-main.rs` + captured diagnostic embedded in `src/chapters/23-result-and-errors.md`).
+  - CI: green (`verify` `48451359633` on `8c20873`: `ubuntu-latest`, `macos-latest`, `windows-latest`, `miri`, and Linux `fuzz` all passed; 64 lessons, 274 lesson tests, 21 `xtask` tests, 30 compile-fail examples, 192 exercises, 256 quiz questions, 112 run cases, 68 book pages / 3029 internal links, `cargo deny --locked check`).
+
+### Archived handoff entry (2026-12-10)
+
+**2026-12-10 · Closed Phase 3 after 3-OS + 100x nightly CI and built Part 7 Under the Hood (`P4.1`, Lessons 54-58).** Confirmed 3-OS + Miri CI (`verify` `48431472905`) and 100/100 Part 6 concurrency stress (`nightly` `48431471536`) green on `93766da`, archived `P3.2` to `docs/build-history.md`, and marked Phase 3 closed (`fa1ea0d`). Built and committed all 5 lessons of Part 7 one commit per lesson (`a01a8cd` `54-unsafe-rust` overriding `unsafe_code = "forbid"` with documented `// SAFETY:` invariants, raw pointers, sound `split_at_mut_custom`/`swap_indices`/`checked_read` wrappers, `E0133` compile-fail + capture, and Miri; `1a43afc` `55-calling-c-from-rust` pinning `cc =1.13.0` and auditing `find-msvc-tools`/`shlex` in `deny.toml`, compiling `c_src/stats.c` via `build.rs` with a macOS `/usr/bin/ar` guard when Homebrew GNU binutils `ar` is earlier in `PATH`, `unsafe extern "C"`, `#[repr(C)]`, `CString`/`CStr`, `COwnedString` `Drop` guard, and `src/setup.md` C-compiler notes; `5deabe6` `56-calling-rust-from-c` exporting `#[unsafe(no_mangle)] pub unsafe extern "C"` functions from a `staticlib` with `include/rust_metrics.h`, `c_host/main.c`, `catch_unwind` panic boundaries, symmetric `CString::into_raw`/`from_raw`, real C-host compile/link/run integration test `tests/c_host_link.rs`, and C course Lessons 31-32 bridge; `e490eb3` `57-declarative-macros` covering `macro_rules!`, fragment specifiers, repetitions with optional trailing commas, hygiene, single evaluation, and when functions beat macros; `dd9ba30` `58-memory-layout-and-performance` covering `size_of`/`align_of`, padding and `repr(Rust)` vs `repr(C)` ordering, niche optimization, `Vec` growth/preallocation, buffer reuse + `Cow<'_, str>`, and `Instant` + `black_box`). Tooling notes: gated only C-object/subprocess tests in Lessons 55-56 with `#[cfg(not(miri))]` so `cargo xtask check-miri` verifies all pure-Rust `unsafe` helpers and all Lesson 56 `extern "C"` exports under Miri; used `/MD` for MSVC `cl.exe` in `tests/c_host_link.rs` to match Rust's dynamic CRT. Local macOS passed `cargo xtask check-miri nightly-2026-12-06` (3/3 unsafe lessons) and `cargo xtask verify` 9/9 (236 lesson unit/integration/doc tests, 19 `xtask` tests, 29 compile-fail examples, 174 exercises, 232 quiz questions, 101 run cases, 62 book pages / 2735 internal links, `cargo deny`). **Next:** confirm 3-OS `verify.yml` (especially Linux/macOS/Windows MSVC for Lessons 55-56 and `miri` for Lessons 54-56) green on `main`, tick/archive `P4.1`, then start `P4.2` (Part 8: The Toolsmith Path, Lessons 59-63 starting with `59-clippy-and-rustfmt`) or `W1` (website).
+
 ## 2026-12-10 (Part 8 Toolsmith lessons verified on 3-OS CI + Miri + Linux fuzz)
 
 ### Phase 4 step completed (`P4.2`)

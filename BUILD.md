@@ -26,13 +26,13 @@ handoff entries. Agents do not read that file during normal work.
 
 | | |
 | --- | --- |
-| **Current phase** | [Phase 4](#phase-4--parts-7-and-8-under-the-hood-and-the-toolsmith-path): `P4.2` (Lessons 59-63) verified green on 3-OS + Miri + Linux `fuzz` CI (`verify` `48448349736` on `74f9972`) and archived to `docs/build-history.md`; `P4.3` (Capstone, Lesson 64: `64-capstone-key-value-store`) and `P4.4` (whole-course review across all 64 lessons, 27 C-course bridge links, 30th compile-fail example, glossary & title normalization) are complete and verified locally 9/9 + `cargo xtask fuzz kv_log 20000`, awaiting final 3-OS + Miri + Linux `fuzz` (`parse_ini` + `kv_log`) CI to archive `P4.3`/`P4.4`, close Phase 4, and start **`W1`** (website pipeline). `P0.5` waits only on the GitHub Pages repo setting. |
-| **Next step** | Confirm 3-OS `verify.yml` + `miri` + Linux `fuzz` (`parse_ini` and `kv_log`) green on `main`, tick/archive `P4.3` and `P4.4`, close Phase 4, and begin **`W1`** (`site/` copied and adapted from `../c-from-the-ground-up/site/`). |
+| **Current phase** | [Phase W](#phase-w--rustfromthegroundupcom): Phase 4 is **closed** (`P4.3` Capstone Lesson 64 and `P4.4` whole-course review verified green on 3-OS + Miri + Linux `fuzz` CI `48451359633` on `8c20873` and archived to `docs/build-history.md`). **`W1`**, **`W2`**, and **`W3`** (the complete `site/` website adapted from `../c-from-the-ground-up/site/` at `c035edf`) are built and verified locally (10/10 `cargo xtask verify` + 42/42 Playwright E2E / axe WCAG 2.2 AA both themes / CSP tests), awaiting `verify.yml` CI (3-OS Rust + `site` job) to archive `W1`-`W3`. `W4` (production on `ubuntu-vm`) and `W5` (launch) wait on owner gates (`Q-2` domain/DNS + deploy go-ahead, `Q-6` trademark review). `P0.5` waits only on the GitHub Pages repo setting. |
+| **Next step** | Confirm 3-OS `verify.yml` + `site` (verify + Playwright E2E + axe + CSP) CI green on `main`, tick/archive `W1`-`W3`; prepare `book-theme/` site-link + `site/deploy/` templates (non-owner-gated pieces of `W4`/`W5`) or wait for maintainer go-ahead on `W4` (`Q-2` domain/DNS + `ubuntu-vm` deploy) and `W5` (`Q-6`). |
 | **In progress** | None. |
 | **Waiting on the maintainer** | None of these blocks closing Phase 4 or building `W1`-`W3`. (1) Enable GitHub Pages on `dunamismax/rustfromthegroundup` (**Settings -> Pages -> Build and deployment -> Source: GitHub Actions**) and re-run `.github/workflows/deploy.yml` so the book mirror publishes (`P0.5` owner gate; `deploy` run `48423626112` built cleanly and stopped at `Configure Pages` 404). (2) Create the Codeberg mirror `dunamismax/rustfromthegroundup` (`Q-7`; then add its second push URL to `origin`). (3) Buy `rustfromthegroundup.com` and point DNS at `ubuntu-vm` (`Q-2`; needed by `W4`). (4) Read the Rust Foundation trademark policy against the course name and plan (`Q-6`; before `W5`). (5) Answer or accept the defaults of `Q-1`-`Q-11` (`Q-1` MIT, `Q-4` `rust-version = "1.99"`, `Q-3` allowlist, and `Q-11` `nightly-2026-12-06` are in use as defaults). |
 | **Live** | Nothing yet (book mirror publishes to GitHub Pages as soon as the Pages repo setting is enabled). |
-| **`main`** | All 64 lessons (Parts 1-8 including Lesson 64 Capstone) and `P4.4` whole-course review complete locally: 274 lesson unit/integration/doc tests, 21 `xtask` tests, 30 compile-fail examples, 192 exercises, 256 quiz questions, 112 run cases, 68 book pages / 3029 internal links, 249 glossary terms, 27 verified C-course bridge links, all 8 pinned `Q-3` crates audited in `deny.toml`; local macOS passed `cargo xtask verify` 9/9 and `cargo xtask fuzz kv_log 20000` (0 crashes). |
-| **Last updated** | 2026-12-10 (fixed Linux `cargo-fuzz` host-target selection in `xtask` (`74f9972`), archived `P4.2` after 3-OS + Miri + Linux `fuzz` CI `48448349736`, built `P4.3` Capstone Lesson 64 `64-capstone-key-value-store` (`31561ca`), and completed `P4.4` whole-course review with 30th compile-fail example). |
+| **`main`** | All 64 lessons (Parts 1-8 including Lesson 64 Capstone) verified green on 3-OS + Miri + Linux `fuzz` CI (`48451359633` on `8c20873`), plus the complete SvelteKit 3 website (`site/`, `W1`-`W3`) prerendering all 64 lessons, 30 compiler-error cards, 256 interactive quiz questions, 192 exercise cards, 65 OG PNGs, 65 `.zip` downloads, and MiniSearch index; local macOS passed `cargo xtask verify` 10/10 (48 Vitest unit/content tests + full build) and 42/42 Playwright E2E + axe-core WCAG 2.2 AA (both themes) + CSP tests. |
+| **Last updated** | 2026-12-10 (closed Phase 4 after 3-OS + Miri + Linux `fuzz` CI `48451359633` on `8c20873`, built and verified `site/` for `W1`-`W3`, and wired `site` job + `pnpm audit` in CI). |
 
 ## The 1.0 product
 
@@ -155,7 +155,7 @@ answered, record the answer here and, if it is a product decision, add a
 - [x] **Phase 1 · Parts 1 and 2: First Steps and Ownership** (lessons 2-18).
 - [x] **Phase 2 · Parts 3 and 4: Modeling Data and Abstraction** (lessons 19-38). **Public launch of the site follows this phase** (`Q-8`).
 - [x] **Phase 3 · Parts 5 and 6: Building Programs and Fearless Concurrency** (lessons 39-53).
-- [ ] **Phase 4 · Parts 7 and 8: Under the Hood and The Toolsmith Path** (lessons 54-64, capstone included).
+- [x] **Phase 4 · Parts 7 and 8: Under the Hood and The Toolsmith Path** (lessons 54-64, capstone included).
 - [ ] **Phase W · rustfromthegroundup.com.** Starts once `P0.6` is done and runs alongside Phases 1-2: the site from the C course's `site/`, adapted for Cargo lessons, exercises, quizzes and compiler-error cards; production on `ubuntu-vm`; launch after Phase 2.
 - [ ] **Release · `v1.0.0`.** Every lesson, the site, the book and the [release checklist](#10-release-checklist).
 
@@ -375,31 +375,11 @@ language, and the site can launch (`Q-8`).
 **Goal:** lessons 54-64, ending with the capstone.
 
 **Exit criteria**
-- [ ] All 64 lessons meet the definition of done; CI green on three OSes.
-- [ ] Every lesson with `unsafe` passes Miri in CI; the fuzz targets run in CI
-      for a fixed number of inputs.
+- [x] All 64 lessons meet the definition of done; CI green on three OSes (`verify` `48451359633` on `8c20873`).
+- [x] Every lesson with `unsafe` passes Miri in CI; the fuzz targets run in CI
+      for a fixed number of inputs (`miri` and `fuzz` jobs green in `48451359633`).
 
-*(Steps `P4.1` and `P4.2` archived to `docs/build-history.md` after 3-OS + Windows MSVC + Miri + Linux `fuzz` CI passed.)*
-
-- [ ] **P4.3 · Capstone, lesson 64** · Depends on: P4.2
-  - [x] The key-value store: append-only log with checksums, crash recovery
-        (a test truncates the log mid-record and the store reopens cleanly),
-        compaction, a line-based TCP protocol, a CLI client, concurrent
-        clients, a fuzz target for the log reader, and a benchmark.
-  - [x] The chapter walks through the design decisions in order, so a
-        learner can build it themselves from the chapter before reading the
-        full source.
-  - Evidence: Lesson 64 `64-capstone-key-value-store` built across 6 clean modules (`src/log.rs` IEEE CRC-32 checksummed binary codec + exhaustive byte-boundary truncation tests + `proptest` invariants + `fuzz_log_bytes`; `src/store.rs` `KvStore` with `Durability::Fsync`/`Buffered`, torn-tail crash recovery on `open`, and Windows-safe atomic `compact`; `src/protocol.rs` line-based wire protocol; `src/server.rs` concurrent `tokio` `KvServer` with `JoinSet` graceful shutdown, `spawn_blocking` storage isolation, bounded line reads, and `KvClient`; `src/lib.rs` `run_demo` + `Instant`/`black_box` `run_benchmark`; `src/main.rs` thin `clap` CLI), 7 integration tests in `tests/capstone_integration.rs` (mid-record crash recovery, mid-log CRC corruption, compaction, 8 concurrent TCP clients + restart persistence, malformed protocol resilience, client error handling, benchmark), standalone `fuzz/` target `kv_log` + 4 committed binary seeds wired into `xtask fuzz kv_log` and `.github/workflows/verify.yml`, 3 self-checking exercises + solutions, 4 quiz questions, glossary entries, and a 5-step design-first chapter. Local macOS passed `cargo xtask verify` 9/9 (274 lesson unit/integration/doc tests, 21 `xtask` tests, 29 compile-fail examples, 192 exercises, 256 quiz questions, 112 run cases, 68 book pages / 3028 internal links, `cargo deny --locked check`), `cargo xtask fuzz kv_log 20000` (0 crashes), and `cargo run --release -p l64-capstone-key-value-store -- bench --ops 5000` (~430k SET/s, ~23M GET/s, 4x compaction).
-  - CI: pending 3-OS `verify.yml` + `miri` + Linux `fuzz` (`parse_ini` + `kv_log`).
-  - Remaining: confirm 3-OS `verify.yml` + `miri` + Linux `fuzz` pass in GitHub Actions, then tick/archive `P4.3` and complete `P4.4` (whole-course review).
-
-- [ ] **P4.4 · Whole-course review** · Depends on: P4.3
-  - [x] Read lessons 1-64 in order; fix forward references, terminology
-        drift and difficulty jumps. Check every bridge link to the C course
-        (`D-12`) still points at a real lesson there.
-  - Evidence: Audited all 64 lessons, 64 chapters, 192 exercises/solutions, 64 quizzes (256 questions), 249 glossary terms, and all 27 C-course bridge links against `../c-from-the-ground-up/src/chapters/` (0 broken bridge links, 7/7 planned `D-12` bridges verified, 0 bare `.unwrap()` calls outside Lesson 22 across all 64 lessons and 192 solutions, 0 forward-reference feature violations, 0 missing banners or non-ASCII comment slips). Fixed 7 minor lesson/chapter/SUMMARY title mismatches (Lessons 9, 18, 27, 28, 46, 53, 56 so all 64 match 1:1), fixed 5 alphabetical-order slips in `src/glossary.md`, updated `src/index.md` to reflect all 64 completed lessons, and added the 30th checked compile-fail example (`lessons/23-result-and-errors/compile_fail/E0277-question-mark-in-unit-main.rs` + captured `rustc 1.99.1` diagnostic embedded in `src/chapters/23-result-and-errors.md`) so the course meets the 1.0 goal of 30+ verified compiler-error examples. Local macOS passed `cargo xtask verify` 9/9 (64 lessons, 274 lesson tests, 21 `xtask` tests, 30 compile-fail examples, 192 exercises, 256 quiz questions, 112 run cases, 68 book pages / 3029 internal links, `cargo deny --locked check`).
-  - CI: pending 3-OS `verify.yml` + `miri` + Linux `fuzz` (`parse_ini` + `kv_log`).
-  - Remaining: confirm 3-OS `verify.yml` + `miri` + Linux `fuzz` green on `main`, then tick/archive `P4.3` + `P4.4`, close Phase 4, and start `W1` (the website).
+*(All steps `P4.1`-`P4.4` archived to `docs/build-history.md`.)*
 
 ---
 
@@ -417,48 +397,57 @@ Rust-specific views.
       green against production; Lighthouse 95+ on mobile for lesson pages.
 
 - [ ] **W1 · Start from the C course's site and adapt the content pipeline** · Depends on: P0.6
-  - [ ] Copy `../c-from-the-ground-up/site/` at a recorded commit into
+  - [x] Copy `../c-from-the-ground-up/site/` at a recorded commit (`c035edfc16be2039759f592066a533f3e73ffbcc`) into
         `site/`; record the commit here. Remove what `Q-5` excludes
         (accounts, Better Auth, the database, `/account`, `/api/*`), and
         every C-specific piece (Compiler Explorer, compile flags metadata).
-  - [ ] Content loader: `src/SUMMARY.md` -> parts and lessons; chapters with
+  - [x] Content loader: `src/SUMMARY.md` -> parts and lessons; chapters with
         `{{#include}}` resolved from `lessons/`; for each lesson its source
         files, compiler-error examples with captured messages, exercises
         with starters and solutions, and quiz. Typed in
         `site/src/lib/content/types.ts`.
-  - [ ] Content tests: every chapter yields a lesson; slugs unique and equal
+  - [x] Content tests: every chapter yields a lesson; slugs unique and equal
         to directory, package and chapter names; every included source equals
         the file on disk; no empty prose; every exercise and quiz attached to
         the right lesson.
-  - [ ] `cargo xtask site-verify` runs the site's install, check, lint, test
+  - [x] `cargo xtask site-verify` runs the site's install, check, lint, test
         and build, and CI runs it.
+  - Evidence: Copied from `../c-from-the-ground-up/site/` at `c035edfc16be2039759f592066a533f3e73ffbcc` (`c035edf`), stripped Better Auth / Drizzle / PostgreSQL / `/account` / `/api/*` / Compiler Explorer, added `smol-toml =1.9.1` (BSD-3-Clause) for `Cargo.toml` and `quizzes/*.toml`, and built typed Rust content pipeline (`site/src/lib/content/types.ts`, `site/src/lib/server/content/{summary,chapter,metadata,quizzes,exercises,comments,highlight,page,index}.ts`). Verified 16/16 Vitest files (48 tests covering all 64 lessons, 8 parts, 30 compile-fail examples, 192 exercises, 256 quiz questions, 249 glossary terms), wired `cargo xtask verify` 10/10 + `--skip-site` for the 3-OS Rust CI matrix, and added the blocking `site` job in `.github/workflows/verify.yml` plus `pnpm audit` in `.github/workflows/audit.yml`.
+  - CI: pending `verify.yml` (`site` job + 3-OS Rust matrix).
+  - Remaining: confirm `verify.yml` green on `main`, then tick and archive `W1`.
 
 - [ ] **W2 · Identity and design** · Depends on: W1
-  - [ ] Its own mark and palette, clearly a sibling of the C course's (same
+  - [x] Its own mark and palette, clearly a sibling of the C course's (same
         type system, same layout and components) but its own colours. No Rust
         logo (`Q-6`); the footer carries the independence notice.
-  - [ ] Light and dark themes, code dark in both, all colours as tokens;
+  - [x] Light and dark themes, code dark in both, all colours as tokens;
         WCAG 2.2 AA contrast checked in tests.
-  - [ ] Pages: landing, course overview, part pages, lesson pages, setup
+  - [x] Pages: landing, course overview, part pages, lesson pages, setup
         guide with Linux/macOS/Windows tabs, glossary, about, privacy, 404.
+  - Evidence: Original geometric `R`-on-two-ground-bars mark (`Logo.svelte`, `favicon.svg`, `og.ts`), forge terracotta (`#a63a12` / `#f08b5c`) + deep verdigris teal (`#165e63` / `#6fd3d8`) sibling palette in `site/src/app.css` with dark code blocks in both themes (`--c-code-danger: #ff9b8f` for high-contrast `rustc` error headers), independence trademark notice in `SiteFooter.svelte` and `/about`, native Linux/macOS/Windows tabs on `/setup`, and all routes prerendered cleanly. Passed 42/42 Playwright E2E tests including axe-core WCAG 2.2 AA across all page types and interactive states in both light and dark themes, plus visual check against `node build` in light, dark, and 390px mobile viewports.
+  - CI: pending `verify.yml` (`site` job).
+  - Remaining: confirm `verify.yml` green on `main`, then tick and archive `W2`.
 
 - [ ] **W3 · Learner features** · Depends on: W2
-  - [ ] Lesson page: code with line numbers, copy, download and "View on
+  - [x] Lesson page: code with line numbers, copy, download and "View on
         GitHub"; "Run in the Playground" for standard-library lessons
         (`Q-10`); the "Run It" command; "When the compiler says no" cards
         with the captured message, the error code linked to the official
         error index, and the fix.
-  - [ ] "Check Yourself": the quiz with instant feedback and the
+  - [x] "Check Yourself": the quiz with instant feedback and the
         explanation for each answer (answers ship in the page; this is
         practice, not an exam).
-  - [ ] "Try It Yourself": each exercise's statement, the `cargo test`
+  - [x] "Try It Yourself": each exercise's statement, the `cargo test`
         command, and the solution behind a disclosure.
-  - [ ] Progress in the browser (mark complete, per-part bars, "continue
+  - [x] Progress in the browser (mark complete, per-part bars, "continue
         where you left off"), with an export/import code (`Q-5`).
-  - [ ] Search over titles, headings, prose and code comments; `/` and
+  - [x] Search over titles, headings, prose and code comments; `/` and
         Ctrl/Cmd+K to open it; `j`/`k` between lessons.
-  - [ ] Downloads: each lesson, its exercises, and the whole course as zip
+  - [x] Downloads: each lesson, its exercises, and the whole course as zip
         files built at build time.
+  - Evidence: Confirmed live that `play.rust-lang.org` returns HTTP 414 for >8 KB `?code=` URLs while `POST https://play.rust-lang.org/meta/gist` returns HTTP 200 with `access-control-allow-origin: *`, so `RunInPlayground.svelte` + `rust-playground.ts` posts lesson source to `/meta/gist` and opens `version=stable&mode=debug&edition=2024&gist=<id>` (CSP `connect-src` updated and tested in `csp.e2e.ts`). Built `CompileErrorSection.svelte` (30 cards with error-index links & captured `rustc` output), `QuizSection.svelte` (256 instant-feedback questions with score & explanations), `ExerciseCard.svelte` (192 copyable `cargo test`/`cargo check` commands + starter & worked solution disclosures), `ProgressTransfer.svelte` (`RFTGU1:<base64url>` export/import merge verified in unit + E2E tests), MiniSearch over prose/glossary/setup/Rust comments, and prerendered per-lesson + full-course `.zip` archives. Passed `cargo xtask verify` 10/10 and 42/42 Playwright E2E tests.
+  - CI: pending `verify.yml` (`site` job).
+  - Remaining: confirm `verify.yml` green on `main`, then tick and archive `W3`.
 
 - [ ] **W4 · Production on `ubuntu-vm`** · Depends on: W3 · **Owner gate:** the domain and DNS (`Q-2`), and the maintainer's go-ahead to deploy
   - [ ] `site/deploy/` from the C course's (Caddy site file, hardened
@@ -490,10 +479,10 @@ Rust-specific views.
 
 ## 1.0 release checklist
 
-- [ ] All 64 lessons meet the [definition of done](#definition-of-done-for-a-lesson) and CI is green on Linux, macOS and Windows.
-- [ ] Every compiler-error example, exercise, solution and quiz answer is checked by `cargo xtask verify`.
-- [ ] Parts 1-4 use only the standard library; every crate in Parts 5-8 is on the allowlist and passes `cargo deny`.
-- [ ] Miri passes on every lesson with `unsafe`; fuzz targets run in CI.
+- [x] All 64 lessons meet the [definition of done](#definition-of-done-for-a-lesson) and CI is green on Linux, macOS and Windows (`verify` `48451359633`).
+- [x] Every compiler-error example, exercise, solution and quiz answer is checked by `cargo xtask verify`.
+- [x] Parts 1-4 use only the standard library; every crate in Parts 5-8 is on the allowlist and passes `cargo deny`.
+- [x] Miri passes on every lesson with `unsafe`; fuzz targets run in CI (`miri` and `fuzz` green in `48451359633`).
 - [ ] `https://rustfromthegroundup.com` is live with every lesson, quiz and exercise, axe-clean in both themes, Lighthouse 95+ on mobile, and the book mirror links to it.
 - [ ] README, CONTRIBUTING, SECURITY and CHANGELOG are current; the trademark notice is on the site and in README.
 - [ ] `v1.0.0` tagged and release notes published, with the maintainer's explicit approval.
@@ -514,11 +503,11 @@ One line each: what, where, why. Not planned until moved into a phase.
 
 ## Handoff log
 
-Newest first. Keep three entries here and move older ones to
+Newer entries first. Keep three entries here and move older ones to
 `docs/build-history.md`.
+
+**2026-12-10 · Closed Phase 4 after 3-OS + Miri + Linux `fuzz` CI and built the Rust course website (`W1`-`W3`).** Confirmed 3-OS + Miri + Linux `fuzz` (`parse_ini` + `kv_log`) CI green (`verify` `48451359633` on `8c20873`), archived `P4.3` and `P4.4` to `docs/build-history.md`, and closed Phase 4. Copied `../c-from-the-ground-up/site/` at `c035edf` into `site/`, removed Better Auth / Drizzle / PostgreSQL / `/account` / `/api/*` (`Q-5`) and Compiler Explorer, added `smol-toml =1.9.1`, and implemented the typed Rust content pipeline (`site/src/lib/content/types.ts` + `site/src/lib/server/content/*`) resolving `src/SUMMARY.md`, `src/index.md`, `{{#include}}` lesson sources, all 30 `compile_fail/` pairs + captured diagnostics, all 192 exercises + worked solutions, and all 256 quiz questions directly from the repository (`W1`). Built the sibling Rust identity (original geometric `R`-on-two-ground-bars mark with zero Rust logo, forge terracotta + deep verdigris teal light/dark palette tokens, footer independence notice per `Q-6`, native Linux/macOS/Windows setup tabs, and all prerendered routes including 65 OG PNGs and `/healthz`, `W2`) and full learner features (`RunInPlayground.svelte` posting to `play.rust-lang.org/meta/gist` with `edition=2024` after confirming `?code=` hits HTTP 414 on >8 KB lessons, `CompileErrorSection.svelte`, interactive `QuizSection.svelte`, `ExerciseCard.svelte`, `RFTGU1:` browser progress export/import transfer codes, MiniSearch over prose + Rust comments + glossary + setup, and per-lesson + full-course `.zip` downloads, `W3`). Wired `cargo xtask verify` (10/10, with `--skip-site` for the 3-OS Rust CI matrix) and added the blocking `site` job (running `cargo xtask site-verify` + Playwright E2E/axe/CSP) to `.github/workflows/verify.yml` plus `pnpm audit` to `.github/workflows/audit.yml`. Local macOS passed `cargo xtask verify` 10/10 (48 Vitest tests + full prerendered build), 42/42 Playwright E2E tests (including axe-core WCAG 2.2 AA in light and dark themes and zero CSP violations), and visual inspection against `node build` in light, dark, and 390px phone viewports. **Next:** confirm `verify.yml` (3-OS Rust + `site` job) green on `main`, tick/archive `W1`-`W3`, and await maintainer go-ahead on `W4` (`Q-2` domain/DNS + `ubuntu-vm` deploy) and `W5` (`Q-6` trademark review).
 
 **2026-12-10 · Fixed Linux `cargo-fuzz` CI target, archived `P4.2`, built Capstone Lesson 64 (`P4.3`), and completed whole-course review (`P4.4`).** Diagnosed `fuzz (parser targets)` failing on `ubuntu-latest` (prebuilt musl `cargo-fuzz` defaulted to `--target x86_64-unknown-linux-musl`), fixed `xtask/src/main.rs` (`74f9972`) to pass `--target <host>` queried from `rustc +<toolchain> -vV` (plus `std::mem::take` for beta Clippy, unit test, and `AGENTS.md` pitfall note), confirmed 3-OS + Miri + Linux `fuzz` CI green (`verify` `48448349736`), and archived `P4.2` to `docs/build-history.md`. Built complete Capstone Lesson 64 `64-capstone-key-value-store` (`31561ca`: `src/log.rs` CRC-32 binary codec + `proptest` + `fuzz_log_bytes`, `src/store.rs` crash-recoverable `KvStore` with Windows-safe atomic compaction, `src/protocol.rs` line protocol, `src/server.rs` concurrent `tokio` server + `KvClient`, `src/lib.rs` demo + `Instant`/`black_box` benchmark, `src/main.rs` `clap` CLI, 7 integration tests in `tests/capstone_integration.rs`, standalone `fuzz/` target `kv_log` + 4 committed seeds wired into `xtask fuzz` and CI, 3 exercises + solutions, 4 quiz questions, glossary entries, and a 5-step design-first chapter). Completed `P4.4` whole-course review across all 64 lessons: verified all 27 C-course bridge links against `../c-from-the-ground-up/src/chapters/` (0 broken, 7/7 planned `D-12` bridges present), verified 0 bare `.unwrap()` calls outside Lesson 22 across all 64 lessons and 192 solutions and 0 forward-reference violations, normalized 7 lesson/chapter/SUMMARY titles (Lessons 9, 18, 27, 28, 46, 53, 56), fixed 5 alphabetical-order slips across 249 glossary terms, updated `src/index.md`, and added the 30th checked compile-fail example (`lessons/23-result-and-errors/compile_fail/E0277-question-mark-in-unit-main.rs` + captured diagnostic embedded in Lesson 23's chapter). Local macOS passed `cargo xtask verify` 9/9 (64 lessons, 274 lesson tests, 21 `xtask` tests, 30 compile-fail examples, 192 exercises, 256 quiz questions, 112 run cases, 68 book pages / 3029 internal links, `cargo deny`), `cargo xtask fuzz kv_log 20000` (0 crashes), and release benchmark (~430k SET/s, ~23M GET/s). **Next:** confirm 3-OS `verify.yml` + `miri` + Linux `fuzz` (`parse_ini` + `kv_log`) green on `main`, tick/archive `P4.3` and `P4.4`, close Phase 4, and start `W1` (copy and adapt `../c-from-the-ground-up/site/` into `site/`).
 
 **2026-12-10 · Fixed Windows `rustfmt` CI limit, archived `P4.1` after 3-OS + MSVC CI, and built Part 8 Toolsmith lessons (`P4.2`, Lessons 59-63).** Diagnosed `verify (windows-latest)` `os error 206` on `f15630d` (174 exercise packages exceeded Windows's 32,767-char `CreateProcess` command-line limit under `cargo fmt --manifest-path exercises/Cargo.toml --all --check`), fixed `xtask/src/main.rs` to check `exercises/` and `solutions/` in bounded relative-path `rustfmt` batches skipping `target/` with a unit test and `AGENTS.md` pitfall note (`dc97a3a`), confirmed 3-OS + Windows MSVC + Miri CI green (`verify` `48442825471`), and archived `P4.1` to `docs/build-history.md`. Built and committed all 5 lessons of `P4.2` (`e4a4d5f` `59-clippy-and-rustfmt` with Clippy lint groups, config files, 4 concrete refactors, and `#[expect]` vs `#[allow]`; `902601a` `60-debugging` with `dbg!()` on `stderr` using scoped `#[expect(clippy::dbg_macro)]`, `Logger<W>`, `RUST_BACKTRACE`/`Backtrace::force_capture()`, `rust-lldb`/`rust-gdb`, and sliding-window off-by-one regression tests; `b25735a` `61-benchmarking-and-profiling` with `Instant` + `black_box`, warm-up + min/median/p95 stats, flamegraphs, and an O(N*M) allocation hot-spot fix (~28x speedup in release mode); `0a8ce2c` `62-miri-and-undefined-behavior` with sound `MaybeUninit`/raw-pointer wrappers verified by Miri, opt-in `--features ub-demo` aliasing UB caught by Miri, and `xtask check-miri` verifying both directions; `3e91b87` + `7665905` `63-fuzzing-and-property-tests` pinning `proptest =1.12.0` (`default-features = false, features = ["std"]`) and auditing its 14 transitive crates in `deny.toml`, property-testing and fuzzing Lesson 45's `parse_ini`, setting `failure_persistence: None` in exercise starters so failing starters never create `.proptest-regressions` files, adding `cargo xtask fuzz <target>` copying committed `fuzz/seeds/` to a temp corpus, and wiring the Linux `fuzz` job in `.github/workflows/verify.yml`). Local macOS passed `cargo xtask verify` 9/9 (257 lesson unit/integration/doc tests, 20 `xtask` tests, 29 compile-fail examples, 189 exercises, 252 quiz questions, 108 run cases, 67 book pages / 2968 internal links, `cargo deny`), `cargo xtask check-miri nightly-2026-12-06` (4/4 unsafe lessons + L62 `ub-demo` catch), and `cargo xtask fuzz parse_ini 20000` (0 crashes). **Next:** confirm 3-OS `verify.yml` + `miri` + Linux `fuzz` job green on `main`, tick/archive `P4.2`, then build **`P4.3`** (Capstone, Lesson 64: `64-capstone-key-value-store`) and **`P4.4`** (whole-course review), or start **`W1`** (website).
-
-**2026-12-10 · Closed Phase 3 after 3-OS + 100x nightly CI and built Part 7 Under the Hood (`P4.1`, Lessons 54-58).** Confirmed 3-OS + Miri CI (`verify` `48431472905`) and 100/100 Part 6 concurrency stress (`nightly` `48431471536`) green on `93766da`, archived `P3.2` to `docs/build-history.md`, and marked Phase 3 closed (`fa1ea0d`). Built and committed all 5 lessons of Part 7 one commit per lesson (`a01a8cd` `54-unsafe-rust` overriding `unsafe_code = "forbid"` with documented `// SAFETY:` invariants, raw pointers, sound `split_at_mut_custom`/`swap_indices`/`checked_read` wrappers, `E0133` compile-fail + capture, and Miri; `1a43afc` `55-calling-c-from-rust` pinning `cc =1.13.0` and auditing `find-msvc-tools`/`shlex` in `deny.toml`, compiling `c_src/stats.c` via `build.rs` with a macOS `/usr/bin/ar` guard when Homebrew GNU binutils `ar` is earlier in `PATH`, `unsafe extern "C"`, `#[repr(C)]`, `CString`/`CStr`, `COwnedString` `Drop` guard, and `src/setup.md` C-compiler notes; `5deabe6` `56-calling-rust-from-c` exporting `#[unsafe(no_mangle)] pub unsafe extern "C"` functions from a `staticlib` with `include/rust_metrics.h`, `c_host/main.c`, `catch_unwind` panic boundaries, symmetric `CString::into_raw`/`from_raw`, real C-host compile/link/run integration test `tests/c_host_link.rs`, and C course Lessons 31-32 bridge; `e490eb3` `57-declarative-macros` covering `macro_rules!`, fragment specifiers, repetitions with optional trailing commas, hygiene, single evaluation, and when functions beat macros; `dd9ba30` `58-memory-layout-and-performance` covering `size_of`/`align_of`, padding and `repr(Rust)` vs `repr(C)` ordering, niche optimization, `Vec` growth/preallocation, buffer reuse + `Cow<'_, str>`, and `Instant` + `black_box`). Tooling notes: gated only C-object/subprocess tests in Lessons 55-56 with `#[cfg(not(miri))]` so `cargo xtask check-miri` verifies all pure-Rust `unsafe` helpers and all Lesson 56 `extern "C"` exports under Miri; used `/MD` for MSVC `cl.exe` in `tests/c_host_link.rs` to match Rust's dynamic CRT. Local macOS passed `cargo xtask check-miri nightly-2026-12-06` (3/3 unsafe lessons) and `cargo xtask verify` 9/9 (236 lesson unit/integration/doc tests, 19 `xtask` tests, 29 compile-fail examples, 174 exercises, 232 quiz questions, 101 run cases, 62 book pages / 2735 internal links, `cargo deny`). **Next:** confirm 3-OS `verify.yml` (especially Linux/macOS/Windows MSVC for Lessons 55-56 and `miri` for Lessons 54-56) green on `main`, tick/archive `P4.1`, then start `P4.2` (Part 8: The Toolsmith Path, Lessons 59-63 starting with `59-clippy-and-rustfmt`) or `W1` (website).

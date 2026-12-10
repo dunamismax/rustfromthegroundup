@@ -442,12 +442,26 @@ done" in BUILD.md. A lesson missing any part of it is not done.
 
 ## 15. The website
 
-`site/` will hold the SvelteKit app for `https://rustfromthegroundup.com`,
-started from the C course's `site/` (`D-3`) and adapted. Until Phase W begins
-there is nothing here. When it lands, this section gets the same detail as
-the C course's "The website" section: layout, commands, and the conventions
-below, which carry over unchanged from the sister project because they were
-learned the hard way there.
+`site/` holds the SvelteKit 3 app for `https://rustfromthegroundup.com`, adapted
+from the C course's `site/` at `c035edf` (`D-3`). Commands run from `site/` with
+Node `26.13.1` (`site/.node-version`) and pnpm `12.18.0` (`packageManager`):
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run dev        # dev server (reloads chapter/lesson edits on refresh)
+pnpm run check      # svelte-kit sync && svelte-check
+pnpm run lint       # prettier --check . && eslint .
+pnpm test           # Vitest unit + real-course content pipeline tests
+pnpm run build      # adapter-node production build (prerenders all 64 lessons, OG PNGs, zips, search)
+pnpm run test:e2e   # Playwright E2E + axe-core WCAG 2.2 AA (both themes) + CSP against `node build`
+```
+
+From the repository root, `cargo xtask site-verify` runs `install`, `check`,
+`lint`, `test` and `build`, and `cargo xtask verify` runs it as step 10/10
+(the 3-OS Rust CI jobs pass `--skip-site` while the dedicated blocking `site`
+CI job runs `cargo xtask site-verify` and `pnpm run test:e2e`).
+
+Conventions:
 
 - **SvelteKit 3, not 2.** No `svelte.config.js`; options go in
   `sveltekit({...})` in `vite.config.ts`. Import `#lib/...` with the `.js`
@@ -455,13 +469,26 @@ learned the hard way there.
 - **Svelte 5 runes only**: `$props`, `$state`, `$derived`, `$effect`,
   snippets. No `export let`, no `$:`, no legacy stores.
 - **Tailwind CSS 4 is configured in CSS** (`src/app.css`, `@theme` tokens);
-  there is no `tailwind.config.js`. Use token utilities, not raw colors.
-- **Course content stays in git.** The site reads `src/SUMMARY.md`, the
-  chapters, the lessons, exercises, solutions and quizzes at build time and
-  never copies them. Lesson pages are prerendered.
-- **Accessibility is tested** (axe-core, WCAG 2.2 AA, both themes) and the
-  **CSP** is strict and tested; a new browser-side origin (the Rust
-  Playground) needs a directive and a test.
+  there is no `tailwind.config.js`. Use token utilities, not raw colors. Any
+  text drawn inside the dark code chrome (`bg-code` / `bg-code-bar`) must use
+  code tokens (`text-code-ink`, `text-code-muted`, `text-code-danger`), never
+  light-mode surface tokens like `text-danger`.
+- **Course content stays in git.** `site/src/lib/server/content/` reads
+  `src/SUMMARY.md`, `src/index.md`, `src/glossary.md`, `src/chapters/*.md`,
+  `lessons/`, `exercises/`, `solutions/` and `quizzes/` at build time and never
+  copies them. Lesson pages, 65 OG PNGs, 65 `.zip` archives and
+  `/search-index.json` are prerendered.
+- **Rust Playground (`Q-10`).** Full commented lessons exceed `play.rust-lang.org`'s
+  URL length limit (HTTP 414 on `?code=`), so `RunInPlayground.svelte` POSTs
+  the lesson source to `https://play.rust-lang.org/meta/gist` (CORS-enabled)
+  and opens `version=stable&mode=debug&edition=2024&gist=<id>`.
+- **Accessibility and CSP are tested.** `a11y.e2e.ts` runs axe-core WCAG 2.2 AA
+  in both themes across all route kinds and interactive states; `csp.e2e.ts`
+  asserts zero CSP violations and allows `https://play.rust-lang.org` in
+  `connect-src`.
+- **No accounts at 1.0 (`Q-5`).** Progress is stored in `localStorage`
+  (`rftgu-progress`) with `RFTGU1:` export/import transfer codes; `/healthz` is
+  a database-free liveness probe.
 - **Production** is the maintainer's shared host `ubuntu-vm`. Follow the host
   contract (`docs/web-platform.md` in the maintainer's `ubuntu-vm-backup`
   repository), check `ss -ltn` and `/etc/caddy/sites` on the host before

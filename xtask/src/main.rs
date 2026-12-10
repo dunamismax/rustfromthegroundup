@@ -36,7 +36,7 @@ fn try_main() -> Result<(), String> {
     };
 
     match cmd {
-        "verify" => run_verify(&root),
+        "verify" => run_verify(&root, &args[1..]),
         "check-compile-fail" => compile_fail::check_all(&root),
         "capture-errors" => compile_fail::capture_all(&root),
         "check-exercises" => exercises::check_all(&root),
@@ -85,12 +85,24 @@ Commands:
     );
 }
 
-fn run_verify(root: &Path) -> Result<(), String> {
-    println!("==> [1/9] cargo fmt --all --check");
+fn run_verify(root: &Path, extra_args: &[String]) -> Result<(), String> {
+    let skip_site = match extra_args {
+        [] => false,
+        [flag] if flag == "--skip-site" => true,
+        other => {
+            return Err(format!(
+                "unexpected arguments to verify: {other:?} (supported: --skip-site)"
+            ));
+        }
+    };
+    let run_site = !skip_site && root.join("site/package.json").is_file();
+    let total = if run_site { 10 } else { 9 };
+
+    println!("==> [1/{total}] cargo fmt --all --check");
     run_status("cargo", &["fmt", "--all", "--check"], root)?;
     check_exercises_and_solutions_format(root)?;
 
-    println!("==> [2/9] cargo clippy --workspace --all-targets --locked -- -D warnings");
+    println!("==> [2/{total}] cargo clippy --workspace --all-targets --locked -- -D warnings");
     run_status(
         "cargo",
         &[
@@ -105,28 +117,28 @@ fn run_verify(root: &Path) -> Result<(), String> {
         root,
     )?;
 
-    println!("==> [3/9] cargo test --workspace --locked");
+    println!("==> [3/{total}] cargo test --workspace --locked");
     run_status("cargo", &["test", "--workspace", "--locked"], root)?;
 
-    println!("==> [4/9] check-compile-fail");
+    println!("==> [4/{total}] check-compile-fail");
     compile_fail::check_all(root)?;
 
-    println!("==> [5/9] check-exercises");
+    println!("==> [5/{total}] check-exercises");
     exercises::check_all(root)?;
 
-    println!("==> [6/9] check-quizzes");
+    println!("==> [6/{total}] check-quizzes");
     quizzes::check_all(root)?;
 
-    println!("==> [7/9] check-run");
+    println!("==> [7/{total}] check-run");
     run::check_all(root)?;
 
-    println!("==> [8/9] check-book");
+    println!("==> [8/{total}] check-book");
     book::check_all(root)?;
 
-    println!("==> [9/9] cargo deny --locked check");
+    println!("==> [9/{total}] cargo deny --locked check");
     run_status("cargo", &["deny", "--locked", "check"], root)?;
 
-    if root.join("site/package.json").is_file() {
+    if run_site {
         println!("==> [10/10] site-verify");
         run_site_verify(root)?;
     }
@@ -386,11 +398,12 @@ fn run_site_verify(root: &Path) -> Result<(), String> {
     if !site_dir.join("package.json").is_file() {
         return Err("site/ does not exist yet (Phase W)".to_string());
     }
-    run_status("pnpm", &["install", "--frozen-lockfile"], &site_dir)?;
-    run_status("pnpm", &["run", "check"], &site_dir)?;
-    run_status("pnpm", &["run", "lint"], &site_dir)?;
-    run_status("pnpm", &["test"], &site_dir)?;
-    run_status("pnpm", &["run", "build"], &site_dir)?;
+    let pnpm = if cfg!(windows) { "pnpm.cmd" } else { "pnpm" };
+    run_status(pnpm, &["install", "--frozen-lockfile"], &site_dir)?;
+    run_status(pnpm, &["run", "check"], &site_dir)?;
+    run_status(pnpm, &["run", "lint"], &site_dir)?;
+    run_status(pnpm, &["test"], &site_dir)?;
+    run_status(pnpm, &["run", "build"], &site_dir)?;
     Ok(())
 }
 

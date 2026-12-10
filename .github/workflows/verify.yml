@@ -36,7 +36,7 @@ jobs:
           tool: mdbook@0.5.4,cargo-deny@0.20.2
 
       - name: Run full verification gate
-        run: cargo xtask verify
+        run: cargo xtask verify --skip-site
 
   toolchain-watch:
     name: watch (${{ matrix.channel }})
@@ -62,7 +62,7 @@ jobs:
       - name: Run verification on ${{ matrix.channel }}
         env:
           RUSTUP_TOOLCHAIN: ${{ matrix.channel }}
-        run: cargo xtask verify
+        run: cargo xtask verify --skip-site
 
   miri:
     name: miri (unsafe lessons)
@@ -109,3 +109,46 @@ jobs:
 
       - name: Run Lesson 64 capstone log reader fuzz target
         run: cargo xtask fuzz kv_log 20000 nightly-2026-12-06
+
+  site:
+    name: site (verify + e2e + a11y + csp)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain
+
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      # No version input: reads packageManager (pnpm@12.18.0) from site/package.json.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: site/package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: site/.node-version
+          cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
+
+      - name: Confirm pinned Node and pnpm versions
+        run: test "$(node --version)" = v26.13.1 && test "$(pnpm --version)" = 12.18.0
+
+      - name: Install site dependencies and Playwright Chromium
+        working-directory: site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Run cargo xtask site-verify
+        run: cargo xtask site-verify
+
+      - name: Run Playwright E2E, WCAG 2.2 AA (axe), and CSP suite
+        working-directory: site
+        run: pnpm run test:e2e
