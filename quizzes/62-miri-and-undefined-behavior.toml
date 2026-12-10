@@ -1,0 +1,77 @@
+lesson = "62-miri-and-undefined-behavior"
+
+[[question]]
+id = "q1"
+prompt = "What does this program print?"
+snippet = "q1.rs"
+kind = "output"
+answer = "ready = 42\n"
+options = [
+  "ready = 42",
+  "ready = 0",
+  "It fails to compile because `MaybeUninit::write` requires `unsafe`",
+  "It triggers undefined behavior under Miri",
+]
+correct_option = 0
+explanation = """
+Writing to a `MaybeUninit<i32>` via `.write(42)` is completely safe. Because
+`slot` has now been initialized, calling `unsafe { slot.assume_init() }` is
+sound and passes Miri, printing `ready = 42`.
+"""
+
+[[question]]
+id = "q2"
+prompt = "What does this program print?"
+snippet = "q2.rs"
+kind = "output"
+answer = "nums = [3, 2, 1]\n"
+options = [
+  "nums = [1, 2, 3]",
+  "nums = [3, 2, 1]",
+  "It fails to compile with E0499",
+  "It triggers aliasing UB under Miri",
+]
+correct_option = 1
+explanation = """
+Both raw pointers are derived from the single `nums.as_mut_ptr()` base pointer
+before swapping, and indices `0` and `2` are in bounds. `ptr::swap` swaps the
+first and last elements soundly with no Stacked Borrows violation.
+"""
+
+[[question]]
+id = "q3"
+prompt = "What does this program print?"
+snippet = "q3.rs"
+kind = "output"
+answer = "safe_sub = None\n"
+options = [
+  "safe_sub = Some([])",
+  "safe_sub = None",
+  "It panics with arithmetic overflow",
+  "It reads out of bounds",
+]
+correct_option = 1
+explanation = """
+Using `usize::MAX.checked_add(1)` returns `None` instead of wrapping around to
+`0` in release mode or panicking in debug mode. Checking arithmetic overflow
+before indexing or pointer math prevents subtle safety bugs.
+"""
+
+[[question]]
+id = "q4"
+prompt = "What does this program print?"
+snippet = "q4.rs"
+kind = "output"
+answer = "ub_enabled = false\n"
+options = [
+  "ub_enabled = true",
+  "ub_enabled = false",
+  "It fails to compile when the feature is not declared",
+  "It panics at runtime",
+]
+correct_option = 1
+explanation = """
+`cfg!(feature = "ub-demo")` evaluates to `false` unless `--features ub-demo` is
+passed to Cargo. Gating intentionally broken Miri demos behind an opt-in
+feature keeps the default build and test suite 100% sound.
+"""

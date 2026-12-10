@@ -433,6 +433,10 @@ name = "l61-benchmarking-and-profiling"
 version = "0.1.0"
 
 [[package]]
+name = "l62-miri-and-undefined-behavior"
+version = "0.1.0"
+
+[[package]]
 name = "libc"
 version = "0.2.191"
 source = "registry+https://github.com/rust-lang/crates.io-index"

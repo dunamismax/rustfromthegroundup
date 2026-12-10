@@ -1,0 +1,30 @@
+[package]
+name = "x62-2-sound-pair-mut"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# Lesson 62 exercise teaching aliasing-free mutable disjoint element borrows.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+checked_conversions = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+doc_markdown = "warn"
+explicit_deref_methods = "warn"
+flat_map_option = "warn"
+implicit_clone = "warn"
+inefficient_to_string = "warn"
+match_bool = "warn"
+match_same_arms = "warn"
+needless_continue = "warn"
+redundant_else = "warn"
+semicolon_if_nothing_returned = "warn"
+trivially_copy_pass_by_ref = "warn"
+uninlined_format_args = "warn"

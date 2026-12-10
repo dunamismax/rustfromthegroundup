@@ -12,6 +12,10 @@ the lesson where it first appears.
 - **Abstract syntax tree** ([Lesson 38](chapters/38-expression-calculator.md)):
   A tree representation (often built with recursive enums and `Box<Expr>`) of
   the nested grammatical structure of an expression or program.
+- **Aliasing** ([Lesson 62](chapters/62-miri-and-undefined-behavior.md)): Two
+  pointers or references pointing to overlapping memory at the same time;
+  having two active `&mut T` references (or writing through a raw pointer
+  invalidated by a newer `&mut`) is undefined behavior.
 - **Alignment** ([Lesson 58](chapters/58-memory-layout-and-performance.md)):
   The byte boundary (`std::mem::align_of::<T>()`, always a power of two) at
   which values of type `T` must be stored in memory for fast, valid CPU access.
@@ -178,6 +182,9 @@ the lesson where it first appears.
 
 ## D
 
+- **Dangling pointer** ([Lesson 62](chapters/62-miri-and-undefined-behavior.md)):
+  A raw pointer whose target stack variable or heap allocation has already been
+  dropped or freed; dereferencing it is undefined behavior.
 - **Dangling reference** ([Lesson 16](chapters/16-lifetimes-first-look.md)): A
   reference pointing at memory whose owner has already been freed; Rust's
   borrow checker prevents dangling references at compile time (`E0597`).
@@ -423,6 +430,10 @@ the lesson where it first appears.
 - **Match guard** ([Lesson 26](chapters/26-patterns-in-depth.md)): An extra
   `if condition` attached to a `match` arm that must evaluate to `true` for
   that arm to be selected.
+- **MaybeUninit** ([Lesson 62](chapters/62-miri-and-undefined-behavior.md)):
+  The standard wrapper `std::mem::MaybeUninit<T>` for memory that may not be
+  initialized yet, letting `unsafe` code write elements incrementally before
+  calling `assume_init()`.
 - **Method** ([Lesson 20](chapters/20-methods.md)): An associated function in
   an `impl` block whose first parameter is a `self` receiver (`&self`,
   `&mut self`, or `self`), called with dot syntax (`value.method()`).
@@ -641,6 +652,10 @@ the lesson where it first appears.
 - **Stack frame** ([Lesson 10](chapters/10-stack-and-heap.md)): The region on
   the stack reserved for one active function call's parameters and local
   variables.
+- **Stacked Borrows** ([Lesson 62](chapters/62-miri-and-undefined-behavior.md)):
+  The dynamic aliasing model used by Miri that tracks a stack of active borrow
+  tags per memory location to catch invalidated raw pointers and overlapping
+  mutable references.
 - **Standard error** ([Lesson 60](chapters/60-debugging.md)): The diagnostic
   output stream (`std::io::stderr()`, written to by `eprintln!` and `dbg!`)
   kept separate from `stdout` so logs and errors do not pollute piped data.

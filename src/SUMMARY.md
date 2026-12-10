@@ -87,6 +87,7 @@
 - [Lesson 59: Clippy and rustfmt](chapters/59-clippy-and-rustfmt.md)
 - [Lesson 60: Debugging](chapters/60-debugging.md)
 - [Lesson 61: Benchmarking and Profiling](chapters/61-benchmarking-and-profiling.md)
+- [Lesson 62: Miri and Undefined Behavior](chapters/62-miri-and-undefined-behavior.md)
 
 ---
 

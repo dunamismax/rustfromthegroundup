@@ -240,6 +240,47 @@ fn run_miri(root: &Path, args: &[String]) -> Result<(), String> {
                 root,
             )?;
             checked += 1;
+
+            // Lesson 62 ships an opt-in `ub-demo` feature whose broken aliasing
+            // variant MUST be caught by Miri as Undefined Behavior (BUILD.md, P4.2).
+            if manifest.contains("ub-demo = []") {
+                let output = crate::process::run_capture(
+                    "cargo",
+                    &[
+                        &plus,
+                        "miri",
+                        "test",
+                        "--locked",
+                        "-p",
+                        &lesson.name,
+                        "--features",
+                        "ub-demo",
+                        "miri_catches_aliasing_ub_demo",
+                    ],
+                    root,
+                )?;
+                let combined = format!(
+                    "{}\n{}",
+                    String::from_utf8_lossy(&output.stdout),
+                    String::from_utf8_lossy(&output.stderr)
+                );
+                if output.status.success() {
+                    return Err(format!(
+                        "{} --features ub-demo unexpectedly passed under Miri (expected Undefined Behavior)",
+                        lesson.name
+                    ));
+                }
+                if !combined.contains("Undefined Behavior") {
+                    return Err(format!(
+                        "{} --features ub-demo failed under Miri without reporting 'Undefined Behavior':\n{combined}",
+                        lesson.name
+                    ));
+                }
+                println!(
+                    "check-miri: confirmed {} --features ub-demo is caught as Undefined Behavior",
+                    lesson.name
+                );
+            }
         }
     }
 

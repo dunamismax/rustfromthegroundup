@@ -1158,6 +1158,18 @@ name = "x61-3-reuse-buffer"
 version = "0.1.0"
 
 [[package]]
+name = "x62-1-maybe-uninit-fill"
+version = "0.1.0"
+
+[[package]]
+name = "x62-2-sound-pair-mut"
+version = "0.1.0"
+
+[[package]]
+name = "x62-3-safe-slice-bounds"
+version = "0.1.0"
+
+[[package]]
 name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
