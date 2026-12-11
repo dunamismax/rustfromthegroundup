@@ -18,3 +18,6 @@ default-theme = "ayu"
 git-repository-url = "https://github.com/dunamismax/rustfromthegroundup"
 edit-url-template = "https://github.com/dunamismax/rustfromthegroundup/edit/main/{path}"
 site-url = "/rustfromthegroundup/"
+# A link on every page to the same lesson on rustfromthegroundup.com (BUILD.md, D-6 and W5).
+additional-js = ["book-theme/site-link.js"]
+additional-css = ["book-theme/site-link.css"]

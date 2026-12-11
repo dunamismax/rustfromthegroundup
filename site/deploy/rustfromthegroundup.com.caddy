@@ -1,0 +1,94 @@
+# rustfromthegroundup.com: installed as /etc/caddy/sites/rustfromthegroundup.com.caddy
+# by site/deploy/cutover.sh and loaded by the host's main Caddyfile
+# (`import /etc/caddy/sites/*.caddy`), which this file never replaces.
+#
+# The site is a SvelteKit 3 app built with adapter-node
+# (rustfromthegroundup.service on 127.0.0.1:4331). Caddy serves prerendered
+# lesson source files and client assets straight from the live release on disk
+# (with their .br/.gz variants) and proxies everything else to Node.
+# Automatic HTTPS: DNS for both names points straight at the host (Cloudflare
+# "DNS only"), so Caddy obtains and renews the certificates itself (BUILD.md Q-2).
+#
+# Change it only through the deploy (cutover.sh runs caddy-apply when this
+# file differs from the installed one); never reload Caddy by hand.
+
+www.rustfromthegroundup.com {
+	redir https://rustfromthegroundup.com{uri} permanent
+}
+
+rustfromthegroundup.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# SvelteKit fingerprints everything under /_app/immutable/, so it can be
+	# cached forever. Everything else revalidates (cheap, ETags); /healthz sets
+	# its own Cache-Control: no-store.
+	@immutable path /_app/immutable/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@fresh {
+		not path /_app/immutable/*
+		not path /healthz
+	}
+	header @fresh ?Cache-Control "public, max-age=0, must-revalidate"
+
+	# Lesson source files (/lessons/<slug>/files/<path>, e.g. src/main.rs,
+	# Cargo.toml, c_host/main.c) are prerendered, but adapter-node serves files
+	# without a known extension or with .rs as a download. Serve them from disk
+	# as UTF-8 plain text instead; any missing name falls through to Node and
+	# its 404 page.
+	@lesson_file {
+		path_regexp ^/lessons/[^/]+/files/.+$
+		file {
+			root /srv/www/rustfromthegroundup.com/current/build/prerendered
+			try_files {path}
+		}
+	}
+	handle @lesson_file {
+		root * /srv/www/rustfromthegroundup.com/current/build/prerendered
+		header Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
+
+	# Client assets: static/ files (robots.txt), the Vite bundles and version.txt.
+	# Paths ending in / are pages, which Node renders.
+	@asset {
+		not path */
+		file {
+			root /srv/www/rustfromthegroundup.com/current/build/client
+			try_files {path}
+		}
+	}
+	handle @asset {
+		root * /srv/www/rustfromthegroundup.com/current/build/client
+		file_server {
+			precompressed br gzip
+		}
+	}
+
+	# Everything else: SvelteKit (prerendered pages, zip downloads, OG PNGs,
+	# /healthz, the 404 page).
+	handle {
+		reverse_proxy 127.0.0.1:4331
+	}
+
+	handle_errors 502 503 504 {
+		header Cache-Control "no-store"
+		respond "Rust From The Ground Up is restarting. Try again in a few seconds." 503
+	}
+
+	log {
+		output file /var/log/caddy/rustfromthegroundup-access.log {
+			roll_size 10MiB
+			roll_keep 7
+			roll_keep_for 168h
+		}
+	}
+}
